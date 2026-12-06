@@ -5,7 +5,11 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 **Versão atual · Beta 0.12.88**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
-## Guia rápido — do arquivo à primeira folha
+![Arte do Ranma no gabarito de coração com guias e painel de camadas](docs/imagens/editor-camadas.webp)
+
+[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback)
+
+## Guia rápido
 
 1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
 2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
@@ -14,7 +18,20 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa: ela deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
-## O que mudou da 0.11.5 para a 0.12.88
+<details>
+<summary>Ver as telas de início e configuração</summary>
+
+![Tela inicial com Novo botton, Abrir, Continuar edição e Recentes](docs/imagens/tela-inicial.webp)
+
+Na tela inicial, **Novo botton** começa um arquivo. **Abrir** carrega um trabalho salvo.
+
+![Janela Novo botton com nome do arquivo e seleção dos modos Silhouette e manual](docs/imagens/novo-botton.webp)
+
+Escolha **Corte pela Silhouette** para trabalhar com sangria ou **Corte manual** para preparar a folha para tesoura.
+
+</details>
+
+## Funcionalidades
 
 A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A 0.12.88 amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
 
@@ -43,7 +60,11 @@ O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamen
 
 **Já tem várias artes prontas?** Use **Arte → Imagens slot** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
 
+![Folha A4 com três cópias e painel Peças com controles de quantidade, impressão e exportação](docs/imagens/folha-a4.webp)
+
 Na aba **Impressão**, ajuste as quantidades por peça. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
+
+![Janela Exportar folha com formatos PNG, JPEG, BMP e PDF, marcas da Silhouette e exportação de contornos em SVG](docs/imagens/exportar-folha.webp)
 
 | Saída | Quando usar |
 |---|---|
@@ -58,6 +79,8 @@ Na aba **Impressão**, ajuste as quantidades por peça. Clique em uma peça na f
 **Tesoura:** no modo manual, ative as linhas de corte se quiser um traço no papel. Ao imprimir pelo navegador, use A4, escala de 100% e margens “Nenhuma” para preservar o tamanho do gabarito.
 
 ## Guias do gabarito
+
+![Gabarito vazio com sangria, corte, risco, área segura e área visível marcados por cores](docs/imagens/guias-do-gabarito.webp)
 
 | Guia | Significado |
 |---|---|
