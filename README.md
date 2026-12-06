@@ -1,81 +1,82 @@
-# Gabarito Bottons De Coração
+# Gabarito Bottons de Coração
 
-Ferramenta gratuita para criação, ajuste e impressão de artes para bottons em formato de coração.
+Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-Desenvolvida para facilitar a preparação de artes, organização de cópias e impressão de folhas, com suporte a corte em máquinas Silhouette ou corte manual.
+**Versão atual · Beta 0.12.88**  
+**Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
-**Status:** Beta · Versão 0.11
+## Guia rápido — do arquivo à primeira folha
 
-## ✨ Funcionalidades
+1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
+2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
+3. Posicione a arte e acompanhe as guias. Deixe o assunto principal dentro da área segura e, no modo Silhouette, estenda o fundo até a sangria.
+4. Escolha a quantidade de cópias e clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha.
+5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa: ela deve ter **50 mm**.
+6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
-- **Dois modos de corte:** preparação para Silhouette ou corte manual com tesoura.
-- **Importação de imagens:** PNG, JPG, WEBP, SVG e PDF.
-- **Ajuste de arte:** redimensionamento, rotação, posicionamento e espelhamento.
-- **Encaixe inteligente:** ferramentas para preencher a sangria, centralizar e respeitar a área segura.
-- **Pré-visualização:** visualização das guias de corte e áreas de impressão.
-- **Organização de peças:** distribuição e gerenciamento de múltiplas cópias nas folhas.
-- **Exportação:** geração de arquivos PNG, JPEG e PDF.
-- **Alta resolução:** opções de exportação de 300 a 600 DPI.
-- **Impressão:** preparação de folhas com marcas de registro para Silhouette ou linhas de corte para tesoura.
-- **Interface adaptável:** temas claro e escuro.
+## O que mudou da 0.11.5 para a 0.12.88
 
-## 📐 Compatibilidade
+A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A 0.12.88 amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
 
-O gabarito foi desenvolvido para atender ao padrão de bottons em formato de coração utilizado em prensas manuais.
+### Arquivos, recentes e recuperação
 
-- **Prensas compatíveis:** Mecolour e modelos importados.
-- **Série:** DC 108.
-- **Formato da matriz:** Coração.
-- **Dimensões da matriz:** 57 × 53 mm.
+- **Abrir** carrega um arquivo de trabalho `.btz`. Em **Recentes**, clique na miniatura para reabrir ou no **×** para retirar a entrada do histórico.
+- **Arquivo** reúne o nome do arquivo, **Abrir**, **Salvar** e **Salvar uma cópia**. Na tela de impressão também há um botão para salvar uma cópia sem sair da folha.
+- Ao voltar ao início com alterações pendentes, o app oferece a opção de salvar. Se uma sessão for interrompida e houver um rascunho disponível, use **Recuperar rascunho** na tela inicial. O rascunho fica nos dados locais do navegador. Guarde o `.btz` para levar o trabalho a outro computador ou preservá-lo ao limpar esses dados.
 
-## 🖥️ Como utilizar
+### Edição em camadas
 
-1. Acesse a aplicação pelo GitHub Pages.
-2. Escolha entre **Corte pela Silhouette** ou **Corte manual**.
-3. Importe sua arte ou cole uma imagem usando `Ctrl + V`.
-4. Ajuste o tamanho, a posição e a rotação.
-5. Utilize as linhas de referência para posicionar corretamente os elementos.
-6. Envie a arte para a folha de impressão.
-7. Organize as cópias e exporte o resultado.
+| Quero… | Como fazer |
+|---|---|
+| Criar ou organizar camadas | Abra **Posição**. No rodapé, os cinco ícones criam texto, imagem, degradê, cor sólida e padrão. Arraste uma camada na lista para reordenar e dê dois cliques no nome para renomear. |
+| Trabalhar com várias peças da composição | Use **Selecionar várias**, escolha as camadas e clique em **Agrupar** (`Ctrl + G`). Use o cadeado para proteger uma camada ou grupo e selecionar o que estiver por baixo na arte. Para separar, use `Ctrl + Shift + G`. |
+| Misturar cores e texturas | Em **Posição**, selecione a camada e ajuste **Opacidade** e **Modo de mesclagem**. Há 33 modos, incluindo Multiplicar, Tela, Sobrepor e Luz suave. Experimente aplicar um padrão sobre uma cor de fundo e reduzir sua opacidade. |
+| Alinhar ou espelhar | Use **Alinhar e distribuir** para escolher a referência de alinhamento. O menu flutuante da seleção dá acesso rápido a duplicar, bloquear e espelhar na horizontal ou vertical. |
+| Compor um texto | Em **Texto**, ajuste fonte, tamanho, espaçamento entre letras e linhas, curvatura, contornos e sombra. Para editar novamente, dê dois cliques no texto. |
+| Criar fundos | Em **Cor**, escolha uma cor, use o conta-gotas ou reutilize cores do design. Em **Degradê**, ajuste as paradas de cor e o ângulo. Em **Padrões**, escolha uma miniatura e ajuste cores, tamanho e rotação. |
+| Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma: arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
+| Recortar ou retocar uma imagem | Selecione uma imagem desbloqueada e abra **Cortar imagem**. Escolha corte livre, quadrado (1:1) ou proporcional à imagem. Arraste as alças para redimensionar, arraste o centro para mover e clique em **Aplicar corte**. Para apagar trechos manualmente, use **Borracha**. |
 
-## 🎨 Arquivos e gabaritos
+O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto. Ao colar uma imagem com menos de 1.000 px em alguma dimensão, o editor avisa sobre a resolução para você conferir a nitidez.
 
-Além da ferramenta online, o projeto disponibiliza os arquivos de gabarito utilizados no fluxo de trabalho, permitindo personalização e edição em diferentes programas.
+### Lotes, impressão e arquivos de corte
 
-**Formatos disponíveis no app:**
-- PSD — Adobe Photoshop
-- AI — Adobe Illustrator
-- Affinity — Affinity Designer
-- CDR — CorelDRAW
+**Já tem várias artes prontas?** Use **Arte → Imagens slot** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
 
-## 📏 Guias do gabarito
+Na aba **Impressão**, ajuste as quantidades por peça. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
 
-O editor utiliza linhas de referência para auxiliar na preparação da arte:
+| Saída | Quando usar |
+|---|---|
+| **PNG / JPEG** | Uma imagem RGB da folha. PNG preserva detalhes sem perdas. JPEG permite escolher a qualidade. |
+| **BMP** · novo | Folha RGB de 24 bits sem compressão, com a resolução escolhida gravada no arquivo. Uma A4 a 300 dpi ocupa cerca de 26 MB. |
+| **PDF** | Uma folha ou todas em um arquivo. Permite RGB ou CMYK. A saída CMYK usa DeviceCMYK sem perfil ICC. |
+| **Exportar contornos de corte** · novo | Baixa um **SVG A4 da folha selecionada**, em tamanho real, com uma curva por espaço ocupado. Use para levar os contornos ao seu software de corte. Baixe a folha impressa separadamente. |
+| **Folha de teste** · nova | PDF A4 com uma peça e uma régua de 50 mm para conferir a escala. |
+
+**Silhouette:** ative as marcas de registro para o fluxo de leitura da máquina. O botão **Baixar arquivo de corte para Silhouette** abre o gabarito de corte. A exportação SVG é uma opção separada, gerada a partir das peças da folha atual. A importação e a sobreposição do SVG foram conferidas no Silhouette Studio. Para outras máquinas, configure o registro no software correspondente e valide o alinhamento antes de produzir o lote.
+
+**Tesoura:** no modo manual, ative as linhas de corte se quiser um traço no papel. Ao imprimir pelo navegador, use A4, escala de 100% e margens “Nenhuma” para preservar o tamanho do gabarito.
+
+## Guias do gabarito
 
 | Guia | Significado |
 |---|---|
-| Vermelha | Sangria |
-| Preta | Linha de corte |
-| Laranja | Área de risco |
-| Amarela | Área segura |
-| Verde | Área visível |
+| Vermelha | Sangria. Estenda o fundo até aqui no modo Silhouette. |
+| Preta | Contorno de corte. |
+| Laranja | Área de risco na montagem. |
+| Amarela | Área segura para textos e detalhes importantes. |
+| Verde | Referência da área visível do botton montado. |
 
-## 🛠️ Tecnologias
+## Arquivos e gabaritos
 
-- HTML5
-- CSS3
-- JavaScript
-- SVG
-- GitHub Pages
+Na tela inicial, **Baixar gabaritos (PSD, AI e mais)** dá acesso aos modelos para Photoshop, Illustrator, Affinity Designer e CorelDRAW. Para editar dentro do Gabarito, salve o trabalho como `.btz`.
 
-## 📦 Sobre o projeto
+## Ajuda e feedback
 
-O Gabarito Bottons De Coração é uma ferramenta gratuita, desenvolvida com foco na comunidade de produtores de bottons e materiais personalizados.
+Abra **Dicas** no editor para consultar as guias, as dicas de arquivo e os atalhos. Encontrou um problema na beta? Informe o navegador, a versão do app e os passos para reproduzir. O formulário também recebe sugestões e agradecimentos. [Enviar feedback](https://forms.gle/VfTTFaaRtmxwpC6M7)
 
-O projeto continua em desenvolvimento e aprimoramento.
+## Tecnologias
 
-**Versão atual:** 0.11.5 (Beta)
-
----
+HTML, CSS, JavaScript, SVG e Canvas. A aplicação está reunida em `index.html` e pode ser publicada no GitHub Pages.
 
 Desenvolvido por **Nerdverso**.
