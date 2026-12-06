@@ -7,7 +7,7 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 
 ![Arte do Ranma no gabarito de coração com guias e painel de camadas](docs/imagens/editor-camadas.webp)
 
-[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback)
+[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Do arquivo à peça pronta](#do-arquivo-à-peça-pronta) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback)
 
 ## Guia rápido
 
@@ -54,6 +54,13 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 | Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma: arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
 | Recortar ou retocar uma imagem | Selecione uma imagem desbloqueada e abra **Cortar imagem**. Escolha corte livre, quadrado (1:1) ou proporcional à imagem. Arraste as alças para redimensionar, arraste o centro para mover e clique em **Aplicar corte**. Para apagar trechos manualmente, use **Borracha**. |
 
+<details>
+<summary>Ver um exemplo de padrão personalizado</summary>
+
+![Estampa floral aplicada no gabarito, com controles de repetição, ângulo e cores](docs/imagens/padrao-floral.webp)
+
+</details>
+
 O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto. Ao colar uma imagem com menos de 1.000 px em alguma dimensão, o editor avisa sobre a resolução para você conferir a nitidez.
 
 ### Lotes, impressão e arquivos de corte
@@ -77,6 +84,41 @@ Na aba **Impressão**, ajuste as quantidades por peça. Clique em uma peça na f
 **Silhouette:** ative as marcas de registro para o fluxo de leitura da máquina. O botão **Baixar arquivo de corte para Silhouette** abre o gabarito de corte. A exportação SVG é uma opção separada, gerada a partir das peças da folha atual. A importação e a sobreposição do SVG foram conferidas no Silhouette Studio. Para outras máquinas, configure o registro no software correspondente e valide o alinhamento antes de produzir o lote.
 
 **Tesoura:** no modo manual, ative as linhas de corte se quiser um traço no papel. Ao imprimir pelo navegador, use A4, escala de 100% e margens “Nenhuma” para preservar o tamanho do gabarito.
+
+## Do arquivo à peça pronta
+
+O mesmo projeto do Ranma mostrado no editor foi impresso, cortado e montado na prensa Mecolour.
+
+### Confira a escala antes de imprimir o lote
+
+Em **Impressão → Folha de teste**, gere o PDF com uma peça. Imprima em A4, em **tamanho real (100%)**, e confira com uma régua a distância entre o primeiro e o último traço. Ela deve ser de **50 mm**.
+
+| Folha de teste impressa | Medição com régua |
+| :---: | :---: |
+| <img src="docs/imagens/folha-de-teste-impressa.webp" alt="Folha de teste impressa com uma arte e a escala de 50 mm no rodapé" width="300"> | <img src="docs/imagens/conferencia-com-regua.webp" alt="Régua metálica alinhada aos traços impressos para conferir a escala" width="300"> |
+
+### Imprima com as marcas e confira o corte
+
+No modo Silhouette, use **Imprimir → Sim, com marcas**. Nas configurações do navegador, confira **A4**, **margens Nenhuma** e **escala 100%**. Antes de enviar o corte, confira se os contornos estão alinhados às posições das artes na folha.
+
+| Folha A4 com marcas de registro | Peças após o corte |
+| :---: | :---: |
+| <img src="docs/imagens/folha-com-marcas.webp" alt="Folha A4 impressa com seis corações e as três marcas de registro da Silhouette" width="300"> | <img src="docs/imagens/pecas-recortadas.webp" alt="Corações recortados na base de corte enquanto o excesso de papel é retirado" width="300"> |
+
+<details>
+<summary>Ver a prévia de impressão e a conferência do SVG</summary>
+
+![Prévia do navegador com seis peças, marcas de registro, papel A4 e margens Nenhuma](docs/imagens/previa-impressao.webp)
+
+![Detalhe do contorno SVG sobreposto ao gabarito no Silhouette Studio, junto à marca de registro](docs/imagens/svg-sobreposto-silhouette.webp)
+
+</details>
+
+### Da prensa ao botton acabado
+
+| Peça na matriz | Botton montado |
+| :---: | :---: |
+| <img src="docs/imagens/peca-na-prensa.webp" alt="Arte encaixada na matriz de coração da prensa Mecolour" width="300"> | <img src="docs/imagens/botton-pronto.webp" alt="Botton de coração com a arte do Ranma, mostrado de frente após a montagem" width="300"> |
 
 ## Guias do gabarito
 
