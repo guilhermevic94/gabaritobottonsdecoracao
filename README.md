@@ -2,7 +2,7 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.12.88**  
+**Versão atual · Beta 0.12.89**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
 ## Guia rápido — do arquivo à primeira folha
@@ -14,9 +14,9 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa: ela deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
-## O que mudou da 0.11.5 para a 0.12.88
+## O que mudou da 0.11.5 para a 0.12.89
 
-A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A 0.12.88 amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
+A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A 0.12.89 amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
 
 ### Arquivos, recentes e recuperação
 
