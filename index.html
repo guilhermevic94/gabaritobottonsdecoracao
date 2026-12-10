@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.94</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.95</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -446,6 +446,8 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 #slotProgress::backdrop{background:#131b2b66}#slotProgress h2{font-size:1.15rem;margin:0}
 #slotDetail{color:var(--mut);overflow-wrap:anywhere}#slotBar{display:block;width:100%;height:10px;accent-color:var(--acc);margin-bottom:8px}
 #slotCount{color:var(--mut)}
+body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
+#inlineText{position:fixed;z-index:1000;box-sizing:border-box;resize:none;white-space:pre;overflow:auto;scrollbar-width:none;padding:5px 8px;border:2px solid #2563eb;border-radius:6px;background:var(--panel,#fff);color:var(--txt);outline:none;box-shadow:0 2px 10px #0002}
 </style></head><body>
 <div id="app">
 <div id="actionMenu" role="group" aria-label="Ações da seleção" hidden></div>
@@ -679,7 +681,7 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.94</div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.95</div>
 <div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o projeto antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
@@ -1438,7 +1440,9 @@ function drawStyledGroup(x,layers,style){
 function drawDoc(x,d,bg=true){
  x.save();
  if(bg&&d.bg){x.fillStyle=d.bg;x.fillRect(0,0,W,H)}
- const order=layerStack(d);
+ const stack=layerStack(d);
+ // Só a prévia omite a camada coberta pelo editor.
+ const order=inlineLayer&&x.canvas.id==="cv2"?stack.filter(l=>l!==inlineLayer):stack;
  for(let i=0;i<order.length;i++){
   const layer=order[i],id=layer.groupId,style=id&&groupStyle(d,id);
   if(style?.vis===false)continue;
@@ -1449,6 +1453,7 @@ function drawDoc(x,d,bg=true){
  }
  x.restore();
 }
+let inlineLayer=null;
 function paint(){const c=$('cv2');if(!c)return;const k=Math.min(5,4096/(W+24),(board.getScreenCTM()?.a||1)*(devicePixelRatio||1)),w=Math.round((W+24)*k),h=Math.round((H+24)*k);
  if(c.width!=w||c.height!=h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);if(!st)return;
  x.setTransform(k,0,0,k,12*k,12*k);x.imageSmoothingQuality='high';x.globalAlpha=.25;drawDoc(x,st,false);x.globalAlpha=1;x.save();x.clip(new Path2D(P.mask));drawDoc(x,st);x.restore();
@@ -2229,9 +2234,66 @@ lst.ondblclick=e=>{
  if(!row||e.target.closest('button,.lgrip'))return;
  openLayerEditor(row.dataset.id==='art'?st:ovs().find(o=>o.id===row.dataset.id));
 };
+function editTextOnBoard(layer){
+ if(inlineLayer||layerLocked(layer))return;
+ const field=document.createElement('textarea'),events=new AbortController(),signal=events.signal;
+ field.id='inlineText';field.wrap='off';field.lang='pt-BR';
+ field.setAttribute('aria-label','Editar texto no gabarito. Enter quebra a linha. Ctrl + Enter ou Esc encerra a edição.');
+ field.value=displayedText(layer);
+ inlineLayer=layer;
+ document.body.classList.add('editingText');
+ document.body.append(field);
+ let changed=false;
+ // A curva e o espelhamento ficam apenas na arte, para manter o cursor legível.
+ function position(){
+  const m=board.getScreenCTM();if(!m)return;
+  const center=new DOMPoint(layer.cx,layer.cy).matrixTransform(m);
+  const k=Math.hypot(m.a,m.b)*Math.abs(scaleY(layer));
+  const fs=Math.max(14,Math.min(108,layer.fs*k)),ratio=fs/layer.fs;
+  const layout=tl(textCurve(layer)?{...layer,arc:0}:layer);
+  const line=Math.max(fs,layout.lh*ratio);
+  const w=Math.min(innerWidth-16,Math.max(96,Math.ceil(layout.w*ratio)+30));
+  const h=Math.min(innerHeight-16,Math.ceil(line*layout.ln.length)+16);
+  const angle=layer.rot*Math.PI/180,c=Math.abs(Math.cos(angle)),a=Math.abs(Math.sin(angle));
+  const rotate=w*c+h*a<innerWidth-16&&w*a+h*c<innerHeight-16;
+  const dx=(rotate?w*c+h*a:w)/2+6,dy=(rotate?w*a+h*c:h)/2+6;
+  Object.assign(field.style,{font:fnt({...layer,fs}),lineHeight:line+'px',letterSpacing:fs*(layer.tracking??0)/100+'px',
+   textAlign:layer.al||'center',textTransform:layer.textCase==='upper'?'uppercase':'none',
+   width:w+'px',height:h+'px',left:Math.max(dx,Math.min(innerWidth-dx,center.x))+'px',
+   top:Math.max(dy,Math.min(innerHeight-dy,center.y))+'px',transform:'translate(-50%,-50%) rotate('+(rotate?layer.rot:0)+'deg)'});
+ }
+ function finish(){
+  if(signal.aborted)return;
+  events.abort();observer?.disconnect();inlineLayer=null;
+  field.remove();document.body.classList.remove('editingText');
+  if(changed)hT=0;
+  draw();
+ }
+ const observer=window.ResizeObserver?new ResizeObserver(position):null;
+ observer?.observe(board);
+ addEventListener('resize',position,{signal});
+ $('stage').addEventListener('scroll',position,{signal});
+ document.addEventListener('pointerdown',e=>{if(e.target!==field)finish()},{capture:true,signal});
+ field.onblur=finish;
+ field.onpaste=e=>e.stopPropagation();
+ field.onkeydown=e=>{
+  e.stopPropagation();
+  if(!e.isComposing&&(e.key==='Escape'||e.key==='Enter'&&(e.ctrlKey||e.metaKey))){e.preventDefault();finish()}
+ };
+ field.oninput=()=>{
+  if(cur()!==layer||layerLocked(layer))return finish();
+  if(!changed){pushH(true);changed=true}else btChanged();
+  if(layer.textCase==='lower')layer.textCase='original';
+  layer.txt=field.value;st.dirty=true;
+  $('tTxt').value=displayedText(layer);
+  position();
+ };
+ paint();position();field.focus({preventScroll:true});field.select();
+}
 board.addEventListener('dblclick',e=>{
  if(!st||e.altKey||pick||space||tool!=='move'||e.target.closest('[data-h]'))return;
  const layer=hit(bpt(e));if(frameItem(layer)){startCrop(layer);return}openLayerEditor(layer);
+ if(layer?.t==="text")editTextOnBoard(layer);
 });
 lst.onclick=e=>{
  if(!st||e.target.matches('[data-layer-name]:not([readonly])'))return;
@@ -4161,7 +4223,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.94',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.95',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
