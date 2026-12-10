@@ -2,7 +2,7 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.12.89**  
+**Versão atual · Beta 0.12.95**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
 ## Guia rápido — do arquivo à primeira folha
@@ -10,19 +10,20 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
 2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
 3. Posicione a arte e acompanhe as guias. Deixe o assunto principal dentro da área segura e, no modo Silhouette, estenda o fundo até a sangria.
-4. Escolha a quantidade de cópias e clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha.
-5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa: ela deve ter **50 mm**.
+4. Escolha a quantidade de cópias digitando o número ou usando os botões **−** e **+**. Clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha.
+5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa, que deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
-## O que mudou da 0.11.5 para a 0.12.89
+## Recursos e evolução do app desde a versão 0.11.5
 
-A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A 0.12.89 amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
+A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A versão atual amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
 
 ### Arquivos, recentes e recuperação
 
 - **Abrir** carrega um arquivo de trabalho `.btz`. Em **Recentes**, clique na miniatura para reabrir ou no **×** para retirar a entrada do histórico.
 - **Arquivo** reúne o nome do arquivo, **Abrir**, **Salvar** e **Salvar uma cópia**. Na tela de impressão também há um botão para salvar uma cópia sem sair da folha.
 - Ao voltar ao início com alterações pendentes, o app oferece a opção de salvar. Se uma sessão for interrompida e houver um rascunho disponível, use **Recuperar rascunho** na tela inicial. O rascunho fica nos dados locais do navegador. Guarde o `.btz` para levar o trabalho a outro computador ou preservá-lo ao limpar esses dados.
+- **Importar de outro projeto**, disponível em **Arte** e **Impressão**, permite reunir trabalhos salvos em uma mesma folha, preservando as camadas editáveis das artes importadas.
 
 ### Edição em camadas
 
@@ -32,26 +33,35 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 | Trabalhar com várias peças da composição | Use **Selecionar várias**, escolha as camadas e clique em **Agrupar** (`Ctrl + G`). Use o cadeado para proteger uma camada ou grupo e selecionar o que estiver por baixo na arte. Para separar, use `Ctrl + Shift + G`. |
 | Misturar cores e texturas | Em **Posição**, selecione a camada e ajuste **Opacidade** e **Modo de mesclagem**. Há 33 modos, incluindo Multiplicar, Tela, Sobrepor e Luz suave. Experimente aplicar um padrão sobre uma cor de fundo e reduzir sua opacidade. |
 | Alinhar ou espelhar | Use **Alinhar e distribuir** para escolher a referência de alinhamento. O menu flutuante da seleção dá acesso rápido a duplicar, bloquear e espelhar na horizontal ou vertical. |
-| Compor um texto | Em **Texto**, ajuste fonte, tamanho, espaçamento entre letras e linhas, curvatura, contornos e sombra. Para editar novamente, dê dois cliques no texto. |
+| Compor um texto | Em **Texto**, ajuste fonte, tamanho, espaçamento entre letras e linhas, curvatura, contornos e sombra. Dê dois cliques no texto sobre o gabarito para editar diretamente ou use a caixa de texto lateral. |
+| Alternar maiúsculas e minúsculas | Na ferramenta **Texto**, use o ícone de caixa alta. Quando marcado, o texto fica em maiúsculas. Ao desmarcá-lo, o texto é convertido em minúsculas e você pode digitar novamente as maiúsculas desejadas. |
 | Criar fundos | Em **Cor**, escolha uma cor, use o conta-gotas ou reutilize cores do design. Em **Degradê**, ajuste as paradas de cor e o ângulo. Em **Padrões**, escolha uma miniatura e ajuste cores, tamanho e rotação. |
-| Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma: arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
+| Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma. Arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
 | Recortar ou retocar uma imagem | Selecione uma imagem desbloqueada e abra **Cortar imagem**. Escolha corte livre, quadrado (1:1) ou proporcional à imagem. Arraste as alças para redimensionar, arraste o centro para mover e clique em **Aplicar corte**. Para apagar trechos manualmente, use **Borracha**. |
 
 O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto. Ao colar uma imagem com menos de 1.000 px em alguma dimensão, o editor avisa sobre a resolução para você conferir a nitidez.
 
+### Fontes do sistema
+
+Em **Texto**, clique em **Carregar fontes do sistema** e autorize o acesso quando o navegador solicitar. Escolha uma fonte na lista disponibilizada.
+
+A disponibilidade desse recurso depende do navegador e das permissões da página. Se a listagem de fontes locais estiver indisponível, use **Importar arquivo de fonte**, que aceita TTF, OTF, WOFF e WOFF2. Essa alternativa também é útil em navegadores como Firefox e Zen Browser. As fontes importadas manualmente ficam disponíveis durante a sessão. Guarde os arquivos de fonte para poder carregá-los novamente, se necessário.
+
 ### Lotes, impressão e arquivos de corte
 
-**Já tem várias artes prontas?** Use **Arte → Imagens slot** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
+**Já tem várias artes prontas?** Use **Arte → Importar artes em lote** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
 
-Na aba **Impressão**, ajuste as quantidades por peça. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
+**Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro projeto**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
+
+Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
 
 | Saída | Quando usar |
 |---|---|
 | **PNG / JPEG** | Uma imagem RGB da folha. PNG preserva detalhes sem perdas. JPEG permite escolher a qualidade. |
-| **BMP** · novo | Folha RGB de 24 bits sem compressão, com a resolução escolhida gravada no arquivo. Uma A4 a 300 dpi ocupa cerca de 26 MB. |
+| **BMP** | Folha RGB de 24 bits sem compressão, com a resolução escolhida gravada no arquivo. Uma A4 a 300 dpi ocupa cerca de 26 MB. |
 | **PDF** | Uma folha ou todas em um arquivo. Permite RGB ou CMYK. A saída CMYK usa DeviceCMYK sem perfil ICC. |
-| **Exportar contornos de corte** · novo | Baixa um **SVG A4 da folha selecionada**, em tamanho real, com uma curva por espaço ocupado. Use para levar os contornos ao seu software de corte. Baixe a folha impressa separadamente. |
-| **Folha de teste** · nova | PDF A4 com uma peça e uma régua de 50 mm para conferir a escala. |
+| **Exportar contornos de corte** | Baixa um **SVG A4 da folha selecionada**, em tamanho real, com uma curva por espaço ocupado. Use para levar os contornos ao seu software de corte. Baixe a folha impressa separadamente. |
+| **Folha de teste** | PDF A4 com uma peça e uma régua de 50 mm para conferir a escala. |
 
 **Silhouette:** ative as marcas de registro para o fluxo de leitura da máquina. O botão **Baixar arquivo de corte para Silhouette** abre o gabarito de corte. A exportação SVG é uma opção separada, gerada a partir das peças da folha atual. A importação e a sobreposição do SVG foram conferidas no Silhouette Studio. Para outras máquinas, configure o registro no software correspondente e valide o alinhamento antes de produzir o lote.
 
@@ -80,3 +90,40 @@ Abra **Dicas** no editor para consultar as guias, as dicas de arquivo e os atalh
 HTML, CSS, JavaScript, SVG e Canvas. A aplicação está reunida em `index.html` e pode ser publicada no GitHub Pages.
 
 Desenvolvido por **Nerdverso**.
+
+## Histórico de atualizações — da Beta 0.12.89 à 0.12.95
+
+### Beta 0.12.95 — Edição direta de texto
+
+- Edição de texto por duplo clique diretamente no gabarito, com um campo sobre a camada selecionada e sincronização com a caixa lateral.
+- Use `Enter` para inserir uma quebra de linha e `Esc`, `Ctrl + Enter` ou um clique fora do campo para concluir a edição. Para desfazer a edição após sair do campo, use `Ctrl + Z`.
+- Textos curvos ou espelhados são exibidos em formato legível durante a digitação e recuperam sua aparência ao finalizar. Camadas bloqueadas continuam protegidas.
+
+### Beta 0.12.94 — Importação de artes de outros projetos
+
+- Novo botão **Importar de outro projeto** nas ferramentas **Arte** e **Impressão**.
+- Importação de uma ou várias artes de um arquivo `.btz` compatível com o modo de corte atual, com seleção por miniaturas e confirmação antes de adicionar à folha.
+- Cada arte importada entra com uma cópia, sem substituir as artes já existentes. As camadas editáveis são preservadas.
+- O botão **Carregar arte** também aceita um arquivo `.btz` para esse fluxo, um projeto por vez.
+- Ajuste na atualização do painel de edição ao reabrir uma arte pela folha de impressão.
+
+### Beta 0.12.93 — Controle de maiúsculas e minúsculas
+
+- Substituição do seletor de maiúsculas e minúsculas por um único ícone junto aos botões de negrito e itálico.
+- O ícone sinaliza quando a caixa alta está ativa. Ao desativá-la, o conteúdo é convertido em minúsculas.
+- Sincronização com a caixa de digitação e integração com o histórico de desfazer.
+
+### Beta 0.12.92 — Nomes mais intuitivos
+
+- O botão **Listar fontes do sistema** passou a se chamar **Carregar fontes do sistema**.
+- Mantida a alternativa de importação manual de arquivos de fonte para navegadores sem acesso à listagem de fontes locais.
+
+### Beta 0.12.91 — Quantidades e importação em lote
+
+- Agora é possível clicar no número de cópias e digitar a quantidade desejada, tanto no gabarito quanto na lista de peças da aba **Impressão**.
+- Os botões **−** e **+** continuam disponíveis. O app valida a quantidade e atualiza a organização das folhas ao confirmar a alteração.
+- O botão **Imagens slot** foi renomeado para **Importar artes em lote**.
+
+### Beta 0.12.90 — Ajuste na apresentação
+
+- Removida a informação de versão desatualizada da janela **Quem fez o app**. A build atual continua indicada na tela inicial.
