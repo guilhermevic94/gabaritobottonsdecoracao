@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.93</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.94</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -435,6 +435,13 @@ body:has(#projectLoading[open]) #btDialog{visibility:hidden}
 #replaceDialog{position:fixed;inset:0;margin:auto;padding:24px;width:min(390px,calc(100vw - 32px));height:fit-content;box-sizing:border-box;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 56px #12192b44}
 #replaceDialog::backdrop{background:#12192b75}#replaceDialog h2{font-size:1.15rem;margin:14px 0 6px}#replaceDialog p{margin:0 0 20px;color:var(--mut);overflow-wrap:anywhere}#replaceDialog svg{display:block;background:var(--soft);color:var(--acc);padding:9px;border-radius:12px;width:40px;height:40px;box-sizing:border-box}#replaceDialog form{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
+#projectImport{padding:0;margin:auto;color:var(--txt);width:min(480px,94vw)}
+#projectImport:not([open]){display:none}
+#projectImport::backdrop{background:#18233766}
+#projectChoices label{cursor:pointer;overflow-wrap:anywhere}
+#projectChoices label:has(:checked){border-color:var(--acc);background:var(--soft)}
+#projectChoices img{width:64px;height:60px;object-fit:contain;flex:none}
+#projectChoices input{flex:none;accent-color:var(--acc);width:17px;height:17px}
 #slotProgress{margin:auto;width:min(360px,88vw);padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--txt);box-shadow:0 12px 48px #0003}
 #slotProgress::backdrop{background:#131b2b66}#slotProgress h2{font-size:1.15rem;margin:0}
 #slotDetail{color:var(--mut);overflow-wrap:anywhere}#slotBar{display:block;width:100%;height:10px;accent-color:var(--acc);margin-bottom:8px}
@@ -459,7 +466,7 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 <div class="pill ed" id="legend"><button type="button" id="legendToggle" aria-controls="guides legendChecks">Ocultar linhas</button><div id="legendChecks"></div></div>
 <details class="pill" id="pillZ"><summary aria-label="Zoom da vista" title="Zoom da vista">⌕ <span id="zoomReadout">100%</span></summary><div class="zoomControls"><input type="range" id="zoom" min="1" max="4" step=".05" value="1" aria-label="Zoom da vista"><button class="tipb up" id="zv" data-tip="Voltar ao ajuste (Ctrl+0)">Redefinir</button></div></details>
 </div>
-<input type="file" id="file" accept="image/*,.svg,.pdf,.ai,application/pdf" multiple hidden><div id="sheets" class="pr"></div>
+<input type="file" id="file" accept="image/*,.svg,.pdf,.ai,application/pdf,.btz" multiple hidden><div id="sheets" class="pr"></div>
 </main>
 <aside id="panel" class="ed" data-view="arte">
 <nav class="rail" aria-label="Seções do painel">
@@ -486,6 +493,8 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 
 <button class="loadbtn" id="bSlots" type="button" aria-describedby="slotsHint"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3v18M3 12h18"/></svg>Importar artes em lote</button>
 <p class="lbl" id="slotsHint">Selecione várias artes prontas no formato do gabarito. Cada arquivo ocupa um espaço e o app cria quantas folhas A4 forem necessárias.</p>
+<button type="button" class="loadbtn importProject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h9M14 2v6h6l-6-6M12 15h10m-4-4 4 4-4 4"/></svg>Importar de outro projeto</button>
+<p class="lbl">Escolha artes de um arquivo .btz para adicionar à folha com as camadas editáveis.</p>
 <p class="lbl" id="slotsStatus" role="status"></p>
 <input type="file" id="fileSlots" accept="image/*,.svg,.pdf,application/pdf" multiple hidden>
 </div>
@@ -651,7 +660,7 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 <span style="flex:1"></span>
 <button class="rbtn" id="p2" data-tip="Ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></button></nav>
 <div class="pcont"><div class="phead"><h2 id="ptitleP">Peças</h2><div class="psub" id="psubP">Artes e cópias na folha</div></div>
-<div class="pg" id="pp1"><div id="sumP" class="al info" style="display:block;font-weight:600"></div><div id="pieces"></div></div>
+<div class="pg" id="pp1"><div id="sumP" class="al info" style="display:block;font-weight:600"></div><button type="button" class="loadbtn importProject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h9M14 2v6h6l-6-6M12 15h10m-4-4 4 4-4 4"/></svg>Importar de outro projeto</button><div id="pieces" style="margin-top:12px"></div></div>
 <div id="xmodal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mhead"><b id="mt">Exportar folha</b><button id="xclose" aria-label="Fechar">×</button></div><div class="mbody">
 <h3>Formato</h3><div class="chips" id="fmt"><button data-v="png" class="on">PNG</button><button data-v="jpg">JPEG</button><button data-v="bmp">BMP</button><button data-v="pdf">PDF</button></div>
 <h3>Modo de cor</h3><div class="chips" id="clr"><button data-v="rgb" class="on">RGB</button><button data-v="cmyk" disabled>CMYK</button></div>
@@ -670,11 +679,21 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.93</div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.94</div>
 <div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o projeto antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
 <dialog id="replaceDialog" aria-labelledby="replaceTitle" aria-describedby="replaceMessage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9zM13 3v6h6M9 13h6M9 17h4"/></svg><h2 id="replaceTitle">Substituir a edição atual?</h2><p id="replaceMessage"></p><form method="dialog"><button class="soft" value="cancel" autofocus>Cancelar</button><button class="btn" id="replaceAction" value="replace">Substituir</button></form></dialog>
+<input id="projectSource" type="file" accept=".btz" hidden>
+<dialog id="projectImport" class="mbox" aria-labelledby="importHeading">
+ <div class="mhead"><b id="importHeading">Importar de outro projeto</b><button id="closeImport" aria-label="Fechar">×</button></div>
+ <div class="mbody">
+  <p id="importInfo" class="lbl" style="overflow-wrap:anywhere;margin:0 0 12px"></p>
+  <div id="projectChoices"></div>
+  <p id="importWarning" role="status" class="lbl"></p>
+ </div>
+ <div class="mfoot"><button class="soft" id="cancelImport">Cancelar</button><button class="btn" id="confirmImport">Adicionar à folha</button></div>
+</dialog>
 <dialog id="slotProgress" aria-labelledby="slotTitle"><h2 id="slotTitle">Importando artes</h2><p id="slotDetail" role="status"></p><progress id="slotBar" aria-label="Arquivos processados"></progress><small id="slotCount"></small></dialog>
 <dialog id="projectLoading" aria-labelledby="loadingTitle" aria-describedby="loadingName"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="24" cy="24" r="17" opacity=".18"/><circle class="trace" cx="24" cy="24" r="17" pathLength="100" stroke-linecap="round" stroke-dasharray="28 72"/></svg><h2 id="loadingTitle">Abrindo o arquivo…</h2><span id="loadingName"></span></dialog>
 <dialog id="btDialog" class="mbox" aria-labelledby="btTitle"><div class="mhead"><b id="btTitle">Arquivo</b><button id="btClose" aria-label="Fechar">×</button></div><div class="mbody"><label class="lbl" for="btName">Nome do Arquivo</label><input id="btName" class="inp" maxlength="120"><p class="lbl"><span id="fileMeta"></span></p><p id="btStatus" role="status"></p><input type="file" accept=".btz" hidden id="btFile"></div><div class="mfoot"><button class="soft" id="makeCopy">Salvar uma cópia</button><button class="soft" id="btOpen">Abrir</button><button class="btn" id="btSave">Salvar</button></div></dialog>
@@ -2965,7 +2984,13 @@ $('pieces').onclick=e=>{const b=e.target.closest('button[data-a]'),c=e.target.cl
  if(a=='plus'){addTo(id)}else if(a=='minus'){removeOne(id);trim()}
  else if(a=='del'){pages.forEach(pg=>pg.forEach((x,i)=>{if(x===id)pg[i]=null}));trim();pieces=pieces.filter(q=>q.id!=id);if(editId==id)editId=null;psel=null}
  else if(a=='edit'){if(st&&st.dirty)return toast('Envie a arte atual ou use Nova arte no gabarito antes de editar outra.');
-  pushH(true);st=cl(pc.src);editId=id;base=st.img?Math.max(W/st.iw,H/st.ih):1;copies=Math.max(1,count(id));setMode('edit');draw();st.dirty=false;return}
+  pushH(true);st=cl(pc.src);editId=id;base=st.img?Math.max(W/st.iw,H/st.ih):1;copies=Math.max(1,count(id));
+  lsig='';
+  setMode('edit');
+  draw();
+  objUI();
+  st.dirty=false;
+  return}
  renderAll()};
 $('pieces').onchange=e=>{if(e.target.dataset.a=='name'){const pc=pieces.find(q=>q.id==e.target.closest('.pc').dataset.id);if(pc){btChanged();pc.name=e.target.value||pc.name}}};
 /* ===== EXPORTAR ===== */
@@ -3475,6 +3500,10 @@ slotButton.onclick=()=>slotPicker.click();
 slotPicker.onchange=()=>{importSheetArt([...slotPicker.files],1,true);slotPicker.value=''};
 function loadMany(list){
  const files=[...list];
+ if(files.some(file=>/\.btz$/i.test(file.name))){
+  if(files.length!==1)return toast('Selecione um projeto .btz por vez, separado das imagens.');
+  return importProjectArt(files[0]);
+ }
  if(files.length===1&&isArtFile(files[0])){
   if(mode==='print')setMode('edit');
   return load(files[0]);
@@ -3520,14 +3549,7 @@ async function importSheetArt(files,quantity,fromSlots=false){
    if(fromSlots)slotStatus.textContent=firstError;
    return toast(firstError);
   }
-  pushS();
-  const names=new Set(pieces.map(pc=>pc.name));
-  for(const pc of ready){
-   const name=pc.name;
-   for(let suffix=2;names.has(pc.name);suffix++)pc.name=name+' '+suffix;
-   names.add(pc.name);pc.id=++uid;pieces.push(pc);setCopies(pc.id,quantity);
-  }
-  psel=null;setMode('print');
+  appendSheetArt(ready,quantity);
   toast(`${ready.length} de ${files.length} artes adicionadas. ${pages.length} folha(s) A4.`+(failed?' '+firstError:''));
  }finally{
   if(dialog.open)dialog.close();
@@ -4139,7 +4161,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.93',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.94',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
@@ -4166,7 +4188,7 @@ function btValidate(l,base){
  if(l.name!=null)btCheck(typeof l.name==='string');
  if(l.adj)btCheck(Object.values(l.adj).every(Number.isFinite));
 }
-async function btUnpack(file){
+async function btUnpack(file,importCut=null){
  const read=await btArchive(file),json=async key=>JSON.parse(btDecode.decode(await read(key,16*1024*1024)));
  btCheck(btDecode.decode(await read('mimetype',100))===BTZ_TYPE,'Este arquivo não é um projeto do Gabarito.');
  const manifest=await json('manifest.json');btCheck(manifest.format==='gabarito-btz'&&manifest.formatVersion===1,'Versão de projeto incompatível.');
@@ -4225,7 +4247,9 @@ async function btUnpack(file){
   btCheck(new Set(d.ov.map(l=>l.id)).size===d.ov.length);return d;
  }
  try{
+  if(importCut)btCheck(data.modes[importCut], 'Este projeto usa outro modo de corte. Abra um gabarito com o mesmo corte da arte.');
   for(const [cut,s] of Object.entries(data.modes)){
+   if(importCut && cut!==importCut)continue;
    btCheck(goodCut(cut)&&Array.isArray(s.arts)&&s.arts.length<=2000&&Array.isArray(s.pages)&&s.pages.length>0&&s.pages.length<=2000);
    const ids=new Set(),pieces=[];
    for(const pc of s.arts){
@@ -4236,6 +4260,14 @@ async function btUnpack(file){
    btCheck(s.editing==null||ids.has(s.editing));btCheck(btInt(s.copies,20000)&&s.copies>0);
    const st=await doc(s.draft);if(st)st.dirty=!!s.draftChanged;
    worlds[cut]={st,pieces,pages:s.pages,editId:s.editing,uid:Math.max(0,...ids),copies:s.copies,base:st?.img?Math.max((cut==='sil'?207.702:199.181)/st.iw,(cut==='sil'?189.254:180.756)/st.ih):1};
+  }
+  if(importCut){
+   const source=worlds[importCut];
+   if(hasDesign(source.st)&&(source.editId==null||source.st.dirty||!source.pieces.length)){
+    source.pieces.push({name:typeof manifest.name==='string'&&manifest.name||'Arte',src:source.st,fromEditor:true});
+   }
+   source.st=null;
+   btCheck(source.pieces.length,'O projeto não contém artes para este modo de corte.');
   }
   // Só os recursos temporários e as dimensões de desenho mudam durante cada renderização síncrona.
   for(const [cut,state] of Object.entries(worlds))for(const pc of [...state.pieces,...(state.st?[{src:state.st,draft:true}]:[])]){
@@ -4250,6 +4282,117 @@ async function btUnpack(file){
   return {projectKey:typeof manifest.projectKey==='string'?manifest.projectKey:null,worlds,tiles,data,maxLayer,maxGroup,warnings,urls};
  }catch(e){urls.forEach(u=>URL.revokeObjectURL(u));throw e}
 }
+function appendSheetArt(ready,quantity){
+ pushS();
+ const names=new Set(pieces.map(pc=>pc.name));
+ for(const pc of ready){
+  const name=pc.name;
+  for(let suffix=2;names.has(pc.name);suffix++)pc.name=name+' '+suffix;
+  names.add(pc.name);
+  pc.id=++uid;
+  pieces.push(pc);
+  setCopies(pc.id,quantity);
+ }
+ psel=null;
+ setMode('print');
+}
+
+const projectImport=$('projectImport'),projectSource=$('projectSource'),projectChoices=$('projectChoices');
+for(const button of document.querySelectorAll('.importProject'))button.onclick=()=>projectSource.click();
+projectSource.onchange=()=>{
+ const file=projectSource.files[0];
+ projectSource.value='';
+ if(file)importProjectArt(file);
+};
+$('closeImport').onclick=$('cancelImport').onclick=()=>projectImport.close();
+
+function chooseProjectArt(file,items,warnings){
+ const confirm=$('confirmImport');
+ $('importInfo').textContent=file.name+' · Escolha as artes. Cada uma entra com uma cópia no próximo espaço livre.';
+ $('importWarning').textContent=[...warnings].join(' · ');
+ const inputs=items.map(item=>{
+  const row=document.createElement('label'),check=document.createElement('input');
+  const preview=new Image(),name=document.createElement('span');
+  row.className='pc';
+  check.type='checkbox';
+  check.checked=items.length===1;
+  preview.src=item.url;
+  preview.alt='';
+  name.textContent=item.name+(item.fromEditor?' (no editor)':'');
+  row.append(check,preview,name);
+  projectChoices.append(row);
+  return check;
+ });
+ const selected=()=>items.filter((item,index)=>inputs[index].checked);
+ projectChoices.onchange=()=>{
+  const n=selected().length;
+  confirm.disabled=!n;
+  confirm.textContent=n?'Adicionar à folha ('+n+')':'Adicionar à folha';
+ };
+ projectChoices.onchange();
+ return new Promise(resolve=>{
+  projectImport.returnValue='';
+  confirm.onclick=()=>projectImport.close('add');
+  projectImport.onclose=()=>{
+   const result=projectImport.returnValue==='add'?selected():[];
+   projectChoices.replaceChildren();
+   projectChoices.onchange=projectImport.onclose=null;
+   resolve(result);
+  };
+  projectImport.showModal();
+ });
+}
+
+async function importProjectArt(file){
+ if(btBusy||loadingDialog.open||projectImport.open||slotButton.disabled)return;
+ const revision=btRevision,cut=CM,cutVersion=cutRevision;
+ let result;
+ const keep=new Set();
+ try{
+  showLoading(file.name);
+  try{result=await btUnpack(file,cut)}finally{loadingDialog.close()}
+  const selected=await chooseProjectArt(file,result.worlds[cut].pieces,result.warnings);
+  if(!selected.length)return;
+  btCheck(revision===btRevision&&cutVersion===cutRevision,'O projeto mudou. Importe as artes novamente.');
+  const free=pages.length*SPP-total();
+  btCheck(pieces.length+selected.length<=2000&&selected.length<=free+(2000-pages.length)*SPP,'Limite do projeto atingido. Selecione menos artes.');
+  const ready=selected.map(({name,url,src})=>({name,url,src}));
+  const resources=new Set(),patterns=new Map();
+  for(const pc of ready){
+   resources.add(pc.url);
+   pc.src.dirty=false;
+   for(const layer of [pc.src,...pc.src.ov]){
+    if(layer.url)resources.add(layer.url);
+    const id=layer.pattern,tile=result.tiles[id];
+    if(!tile)continue;
+    if(!patterns.has(id)){
+     let key=id;
+     if((patternNames.has(id)||Object.hasOwn(textileTiles,id))&&JSON.stringify(textileTiles[id])!==JSON.stringify(tile)){
+      key='import'+crypto.randomUUID().replaceAll('-','');
+     }
+     patterns.set(id,key);
+    }
+    layer.pattern=patterns.get(id);
+   }
+  }
+  for(const [id,key] of patterns){
+   if(!Object.hasOwn(textileTiles,key)){
+    btOriginalTiles.set(key,undefined);
+    textileTiles[key]=result.tiles[id];
+   }
+  }
+  lid=Math.max(lid,result.maxLayer);
+  gid=Math.max(gid,result.maxGroup);
+  for(const url of resources){keep.add(url);btProjectUrls.push(url)}
+  appendSheetArt(ready,1);
+  toast(ready.length===1?'Arte adicionada à folha.':ready.length+' artes adicionadas à folha.');
+ }catch(error){
+  toast(error.message||'Não foi possível importar o projeto.');
+ }finally{
+  for(const url of result?.urls||[])if(!keep.has(url))URL.revokeObjectURL(url);
+ }
+}
+
 const leaveDialog=$('leaveDialog'),leaveStatus=$('leaveStatus');
 const btDialog=$('btDialog'),btStatus=$('btStatus'),btOriginalTiles=new Map();
 let btProjectUrls=[];
@@ -4359,7 +4502,7 @@ $('btFile').onchange=e=>{const file=e.target.files[0];e.target.value='';btOpen(f
 document.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()});
 document.addEventListener('drop',e=>{const f=e.dataTransfer?.files[0];if(f&&/\.btz$/i.test(f.name)){e.preventDefault();e.stopImmediatePropagation();btOpen(f)}},true);
 document.addEventListener('keydown',e=>{
- if($('replaceDialog').open||btDialog.open||leaveDialog.open||$('createStep').open){e.stopImmediatePropagation();return}
+ if(projectImport.open||loadingDialog.open||$('replaceDialog').open||btDialog.open||leaveDialog.open||$('createStep').open){e.stopImmediatePropagation();return}
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&['s','o'].includes(e.key.toLowerCase())){
   e.preventDefault();e.stopImmediatePropagation();btShow();if(e.key.toLowerCase()==='o')$('btFile').click();
  }
