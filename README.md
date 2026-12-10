@@ -2,12 +2,12 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.12.95**  
+**Versão atual · Beta 0.12.96**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
 ![Arte do Ranma no gabarito de coração com guias e painel de camadas](docs/imagens/editor-camadas.webp)
 
-[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Do arquivo à peça pronta](#do-arquivo-à-peça-pronta) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback) · [Últimas atualizações](#últimas-atualizações)
+[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Do arquivo à peça pronta](#do-arquivo-à-peça-pronta) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback) · [Termos de uso](#termos-de-uso) · [Últimas atualizações](#últimas-atualizações)
 
 ## Guia rápido
 
@@ -156,18 +156,90 @@ HTML, CSS, JavaScript, SVG e Canvas. A aplicação está reunida em `index.html`
 
 Desenvolvido por **Nerdverso**.
 
+## Termos de uso
+
+### 1. Finalidade da aplicação
+
+O Gabarito Bottons de Coração é uma aplicação gratuita, desenvolvida pela Nerdverso e disponibilizada à comunidade com a finalidade de auxiliar na criação, organização, impressão e preparação de artes para a fabricação de bottons personalizados.
+
+A aplicação possui caráter auxiliar e encontra-se em fase beta de desenvolvimento.
+
+### 2. Disponibilidade e funcionamento
+
+A aplicação é disponibilizada em seu estado atual, podendo apresentar erros, limitações, instabilidades, incompatibilidades e comportamentos inesperados.
+
+Embora sejam realizados testes e melhorias, a Nerdverso não oferece garantias adicionais de funcionamento ininterrupto, ausência de erros, compatibilidade universal ou adequação a todas as necessidades de produção.
+
+### 3. Responsabilidade do usuário
+
+Cabe ao usuário verificar a compatibilidade dos gabaritos com seus equipamentos, matrizes e insumos, assim como conferir as dimensões, configurações de impressão, resolução, posicionamento das artes, linhas de corte e demais parâmetros utilizados.
+
+É responsabilidade do usuário operar corretamente suas impressoras, máquinas de corte, prensas e demais equipamentos, seguindo as orientações dos respectivos fabricantes. Confira também a gramatura, espessura e qualidade do papel, das películas e dos componentes metálicos utilizados.
+
+Recomenda-se realizar testes individuais antes de iniciar produções em maior quantidade.
+
+### 4. Limitação de responsabilidade
+
+A Nerdverso não se responsabiliza por perdas, danos ou prejuízos decorrentes de erros de operação, configurações inadequadas, incompatibilidade de equipamentos, falhas de terceiros ou outras condições externas à aplicação, incluindo:
+
+- Desperdício de papel, tinta, películas, componentes metálicos e demais insumos.
+- Erros de impressão, dimensionamento, escala ou reprodução de cores.
+- Falhas de corte, calibração e alinhamento.
+- Erros de montagem, prensagem e acabamento.
+- Utilização de equipamentos, matrizes ou insumos incompatíveis, inclusive papel com gramatura ou espessura inadequada.
+- Alterações nos arquivos exportados por outros programas.
+- Retrabalho, atrasos na produção e prejuízos financeiros.
+
+Recomendamos realizar testes antes de iniciar qualquer produção em quantidade, conferindo as medidas e a compatibilidade dos materiais utilizados.
+
+### 5. Armazenamento e preservação de arquivos
+
+O usuário é responsável por salvar seus projetos, manter cópias de segurança e preservar seus arquivos de trabalho.
+
+Dados armazenados localmente no navegador podem ser perdidos em decorrência de limpeza de dados, falhas do dispositivo, reinstalação do navegador ou outras circunstâncias externas.
+
+Recomenda-se salvar regularmente os projetos no formato de trabalho disponibilizado pela aplicação.
+
+### 6. Propriedade intelectual
+
+O usuário é responsável por possuir as autorizações necessárias para utilizar imagens, ilustrações, fontes, marcas, fotografias e demais conteúdos inseridos em seus projetos.
+
+A utilização da aplicação não concede direitos sobre conteúdos protegidos pertencentes a terceiros.
+
+### 7. Gratuidade e comercialização
+
+O Gabarito Bottons de Coração é uma aplicação gratuita, desenvolvida pela Nerdverso e disponibilizada para a comunidade.
+
+É permitida sua utilização para fins pessoais e comerciais na produção de bottons personalizados.
+
+Não é permitida a comercialização da aplicação, a cobrança pelo seu acesso, sua revenda ou distribuição comercial sem autorização da Nerdverso, bem como a remoção dos créditos de autoria ou a apresentação do projeto como sendo de autoria própria.
+
+Uma licença específica de uso, modificação e distribuição poderá ser definida posteriormente.
+
+### 8. Atualizações e continuidade
+
+A Nerdverso poderá modificar, corrigir, atualizar, adicionar ou remover funcionalidades da aplicação, assim como revisar estes termos ou interromper a disponibilização do projeto.
+
+### 9. Ciência dos termos
+
+Ao utilizar a aplicação, o usuário declara estar ciente de sua finalidade, das limitações da versão beta e da necessidade de conferir os resultados antes de iniciar a produção física dos materiais.
+
+Nenhuma disposição destes termos deverá ser interpretada como renúncia a direitos assegurados pela legislação aplicável.
+
+**Desenvolvido por Nerdverso.**
+
+Aplicação gratuita, desenvolvida e voltada para a comunidade.
+
 ## Últimas atualizações
+
+### Beta 0.12.96 — Termos de uso
+
+- Aviso de primeiro acesso com aceite dos termos e leitura integral dentro do aplicativo.
+- Consulta permanente pelo rodapé e pela janela **Quem fez o app**.
+- Termos disponíveis também neste README.
 
 ### Beta 0.12.95 — Edição direta de texto
 
 - Edição de texto por duplo clique diretamente no gabarito, com um campo sobre a camada selecionada e sincronização com a caixa lateral.
 - Use `Enter` para inserir uma quebra de linha e `Esc`, `Ctrl + Enter` ou um clique fora do campo para concluir a edição. Para desfazer a edição após sair do campo, use `Ctrl + Z`.
 - Textos curvos ou espelhados são exibidos em formato legível durante a digitação e recuperam sua aparência ao finalizar. Camadas bloqueadas continuam protegidas.
-
-### Beta 0.12.94 — Importação de artes de outros projetos
-
-- Novo botão **Importar de outro projeto** nas ferramentas **Arte** e **Impressão**.
-- Importação de uma ou várias artes de um arquivo `.btz` compatível com o modo de corte atual, com seleção por miniaturas e confirmação antes de adicionar à folha.
-- Cada arte importada entra com uma cópia, sem substituir as artes já existentes. As camadas editáveis são preservadas.
-- O botão **Carregar arte** também aceita um arquivo `.btz` para esse fluxo, um projeto por vez.
-- Ajuste na atualização do painel de edição ao reabrir uma arte pela folha de impressão.

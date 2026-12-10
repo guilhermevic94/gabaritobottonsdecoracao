@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.95</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.96</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -448,6 +448,28 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 #slotCount{color:var(--mut)}
 body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 #inlineText{position:fixed;z-index:1000;box-sizing:border-box;resize:none;white-space:pre;overflow:auto;scrollbar-width:none;padding:5px 8px;border:2px solid #2563eb;border-radius:6px;background:var(--panel,#fff);color:var(--txt);outline:none;box-shadow:0 2px 10px #0002}
+
+#appTerms:not([open]){display:none}
+#appTerms{width:min(590px,calc(100% - 24px));padding:0;margin:auto;color:var(--txt);overflow:hidden;box-sizing:border-box}
+#appTerms::backdrop{background:#18233777}
+#appTerms [hidden]{display:none!important}
+#appTerms .mhead b{font-size:16px}
+#appTerms .mbody{padding:18px;overscroll-behavior:contain}
+#termsSummary>p{margin:0 0 14px;line-height:1.55}
+#termsNotice{display:flex;align-items:flex-start;gap:10px;padding:14px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);margin:0 0 16px}
+#termsNotice svg{width:23px;height:23px;color:var(--mut);flex:none}
+#termsNotice p{margin:6px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+#termsRead{width:100%;justify-content:center}
+#termsConsent{display:flex;align-items:flex-start;gap:10px;margin:16px 0 0;line-height:1.45;cursor:pointer}
+#termsConsent input{accent-color:var(--acc);flex:none;width:18px;height:18px;margin:2px 0 0}
+#termsFull{font-size:14px;line-height:1.55;max-height:55vh;max-height:55dvh;overflow:auto;padding-right:10px;overscroll-behavior:contain}
+#termsFull:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}
+#termsFull h3{font-size:15px;margin:18px 0 8px}#termsFull h3:first-child{margin-top:0}
+#termsFull p{margin:0 0 12px}#termsFull ul{padding-left:22px;margin:0 0 12px}#termsFull li{margin:4px 0}
+#appTerms .mfoot button{justify-content:center;flex:1}
+#homeTerms{background:none;border:0;color:var(--acc);font-size:13px;text-decoration:underline;text-underline-offset:3px;padding:3px 8px;cursor:pointer}
+#aboutTerms{margin-bottom:0}
+
 </style></head><body>
 <div id="app">
 <div id="actionMenu" role="group" aria-label="Ações da seleção" hidden></div>
@@ -681,8 +703,8 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.95</div>
-<div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a></div></div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.96</div>
+<div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a><button type="button" id="homeTerms">Termos de uso</button></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o projeto antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
 <dialog id="replaceDialog" aria-labelledby="replaceTitle" aria-describedby="replaceMessage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M13 3H5v18h14V9zM13 3v6h6M9 13h6M9 17h4"/></svg><h2 id="replaceTitle">Substituir a edição atual?</h2><p id="replaceMessage"></p><form method="dialog"><button class="soft" value="cancel" autofocus>Cancelar</button><button class="btn" id="replaceAction" value="replace">Substituir</button></form></dialog>
@@ -713,7 +735,56 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <a class="tog" href="https://www.instagram.com/nerdverso.loja/" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="4" y="4" width="20" height="20" rx="6" fill="none" stroke-width="2.2"/><circle cx="14" cy="14" r="4.5" fill="none" stroke-width="2.2"/><circle cx="19.6" cy="8.4" r="1.4" stroke="none"/></svg><span><b>@nerdverso.loja</b><small>Nosso perfil no Instagram</small></span><em>Abrir</em></a>
 <a class="tog" href="https://linktr.ee/nerdverso.loja" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M12 16a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2M16 12a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg><span><b>linktr.ee/nerdverso.loja</b><small>Contatos e todos os nossos links</small></span><em>Abrir</em></a>
 <a class="tog" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v13m0 0-5-5m5 5 5-5M5 23h18" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Gabaritos para baixar</b><small>PSD, AI e mais formatos</small></span><em>Baixar</em></a>
+<button type="button" class="tog" id="aboutTerms"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M7 3h10l5 5v17H7zM17 3v6h5M10 13h9m-9 4h9m-9 4h6" fill="none" stroke-width="2" stroke-linejoin="round"/></svg><span><b>Termos de uso</b><small>Condições de utilização da aplicação</small></span><em>Ler</em></button>
 </div></div></div>
+<dialog id="appTerms" class="mbox" aria-labelledby="termsHeading" data-terms-revision="fb6323a3a8873807">
+ <div class="mhead"><b id="termsHeading">Termos de uso</b><button type="button" id="termsClose" aria-label="Fechar termos" hidden>×</button></div>
+ <div class="mbody">
+  <div id="termsSummary">
+   <p>Esta aplicação é gratuita e encontra-se em fase beta.</p>
+   <div id="termsNotice"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 21h20L12 3zm0 6v5m0 3v1"/></svg><div><b>Antes de iniciar sua produção</b><p>Confira as medidas, as configurações de impressão e a compatibilidade dos equipamentos e materiais. Realize uma impressão de teste antes de produzir em quantidade.</p></div></div>
+   <p>O usuário é responsável pelas configurações e pela execução do processo de fabricação.</p>
+   <button type="button" class="soft" id="termsRead"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h7l1 2 1-2h7v16h-7l-1 2-1-2H4zM12 5v16"/></svg>Ler termos de uso completos</button>
+   <label id="termsConsent"><input type="checkbox" id="termsCheck">Li e estou de acordo com os termos de uso.</label>
+  </div>
+  <article id="termsFull" tabindex="0" aria-label="Conteúdo integral dos termos de uso" hidden>
+<h3>1. Finalidade da aplicação</h3>
+<p>O Gabarito Bottons de Coração é uma aplicação gratuita, desenvolvida pela Nerdverso e disponibilizada à comunidade com a finalidade de auxiliar na criação, organização, impressão e preparação de artes para a fabricação de bottons personalizados.</p>
+<p>A aplicação possui caráter auxiliar e encontra-se em fase beta de desenvolvimento.</p>
+<h3>2. Disponibilidade e funcionamento</h3>
+<p>A aplicação é disponibilizada em seu estado atual, podendo apresentar erros, limitações, instabilidades, incompatibilidades e comportamentos inesperados.</p>
+<p>Embora sejam realizados testes e melhorias, a Nerdverso não oferece garantias adicionais de funcionamento ininterrupto, ausência de erros, compatibilidade universal ou adequação a todas as necessidades de produção.</p>
+<h3>3. Responsabilidade do usuário</h3>
+<p>Cabe ao usuário verificar a compatibilidade dos gabaritos com seus equipamentos, matrizes e insumos, assim como conferir as dimensões, configurações de impressão, resolução, posicionamento das artes, linhas de corte e demais parâmetros utilizados.</p>
+<p>É responsabilidade do usuário operar corretamente suas impressoras, máquinas de corte, prensas e demais equipamentos, seguindo as orientações dos respectivos fabricantes. Confira também a gramatura, espessura e qualidade do papel, das películas e dos componentes metálicos utilizados.</p>
+<p>Recomenda-se realizar testes individuais antes de iniciar produções em maior quantidade.</p>
+<h3>4. Limitação de responsabilidade</h3>
+<p>A Nerdverso não se responsabiliza por perdas, danos ou prejuízos decorrentes de erros de operação, configurações inadequadas, incompatibilidade de equipamentos, falhas de terceiros ou outras condições externas à aplicação, incluindo:</p>
+<ul><li>Desperdício de papel, tinta, películas, componentes metálicos e demais insumos.</li><li>Erros de impressão, dimensionamento, escala ou reprodução de cores.</li><li>Falhas de corte, calibração e alinhamento.</li><li>Erros de montagem, prensagem e acabamento.</li><li>Utilização de equipamentos, matrizes ou insumos incompatíveis, inclusive papel com gramatura ou espessura inadequada.</li><li>Alterações nos arquivos exportados por outros programas.</li><li>Retrabalho, atrasos na produção e prejuízos financeiros.</li></ul>
+<p>Recomendamos realizar testes antes de iniciar qualquer produção em quantidade, conferindo as medidas e a compatibilidade dos materiais utilizados.</p>
+<h3>5. Armazenamento e preservação de arquivos</h3>
+<p>O usuário é responsável por salvar seus projetos, manter cópias de segurança e preservar seus arquivos de trabalho.</p>
+<p>Dados armazenados localmente no navegador podem ser perdidos em decorrência de limpeza de dados, falhas do dispositivo, reinstalação do navegador ou outras circunstâncias externas.</p>
+<p>Recomenda-se salvar regularmente os projetos no formato de trabalho disponibilizado pela aplicação.</p>
+<h3>6. Propriedade intelectual</h3>
+<p>O usuário é responsável por possuir as autorizações necessárias para utilizar imagens, ilustrações, fontes, marcas, fotografias e demais conteúdos inseridos em seus projetos.</p>
+<p>A utilização da aplicação não concede direitos sobre conteúdos protegidos pertencentes a terceiros.</p>
+<h3>7. Gratuidade e comercialização</h3>
+<p>O Gabarito Bottons de Coração é uma aplicação gratuita, desenvolvida pela Nerdverso e disponibilizada para a comunidade.</p>
+<p>É permitida sua utilização para fins pessoais e comerciais na produção de bottons personalizados.</p>
+<p>Não é permitida a comercialização da aplicação, a cobrança pelo seu acesso, sua revenda ou distribuição comercial sem autorização da Nerdverso, bem como a remoção dos créditos de autoria ou a apresentação do projeto como sendo de autoria própria.</p>
+<p>Uma licença específica de uso, modificação e distribuição poderá ser definida posteriormente.</p>
+<h3>8. Atualizações e continuidade</h3>
+<p>A Nerdverso poderá modificar, corrigir, atualizar, adicionar ou remover funcionalidades da aplicação, assim como revisar estes termos ou interromper a disponibilização do projeto.</p>
+<h3>9. Ciência dos termos</h3>
+<p>Ao utilizar a aplicação, o usuário declara estar ciente de sua finalidade, das limitações da versão beta e da necessidade de conferir os resultados antes de iniciar a produção física dos materiais.</p>
+<p>Nenhuma disposição destes termos deverá ser interpretada como renúncia a direitos assegurados pela legislação aplicável.</p>
+<p><strong>Desenvolvido por Nerdverso.</strong></p>
+<p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p>
+  </article>
+ </div>
+ <div class="mfoot"><button type="button" class="soft" id="termsBack" hidden>Voltar</button><button type="button" class="btn" id="termsAccept" disabled>Aceitar e continuar</button><button type="button" class="soft" id="termsDone" hidden>Fechar</button></div>
+</dialog>
 <div id="pmodal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pt" style="width:min(440px,100%)"><div class="mhead"><b id="pt">Imprimir folha</b><button id="pclose" aria-label="Fechar">×</button></div><div class="mbody">
 <div class="pq"><div class="pqi" id="pqi"></div><div><b id="pqt"></b><p id="pqp"></p></div></div>
 <a class="tog so cutFile shine" href="https://drive.google.com/file/d/1gIJZ476F6KBUR7ckX-fPSq1V-7nj0KlQ/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v13m0 0-5-5m5 5 5-5M5 23h18" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Baixar arquivo de corte para Silhouette</b><small>Abra no Silhouette Studio para cortar a folha.</small></span><em>Baixar</em></a>
@@ -4223,7 +4294,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.95',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.96',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
@@ -4895,4 +4966,64 @@ listRecent();
  };
  dialog.onclose=()=>{source=layer=start=rect=null;preview.width=preview.height=1};
 })();
+
+ /* Termos de uso: uma revisão do documento, independente da numeração da build. */
+ (function initAppTerms(){
+  const dialog=$('appTerms'),revision=dialog.dataset.termsRevision,key='gabaritoTermsAccepted';
+  const summary=$('termsSummary'),full=$('termsFull'),check=$('termsCheck'),accept=$('termsAccept');
+  const read=$('termsRead'),back=$('termsBack'),done=$('termsDone'),close=$('termsClose');
+  let required=false;
+  function showView(reading){
+   summary.hidden=reading;full.hidden=!reading;
+   back.hidden=!required||!reading;
+   accept.hidden=!required||reading;
+   done.hidden=required;
+   close.hidden=required;
+   if(reading){full.scrollTop=0;full.focus({preventScroll:true})}
+   else read.focus({preventScroll:true});
+  }
+  function openTerms(mustAccept){
+   if(dialog.open)return;
+   required=mustAccept;
+   if(required){check.checked=false;accept.disabled=true}
+   // A visualização deve estar pronta antes de abrir para que o foco fique no diálogo.
+   summary.hidden=!required;full.hidden=required;back.hidden=true;
+   accept.hidden=!required;done.hidden=required;close.hidden=required;
+   dialog.showModal();showView(!required);
+  }
+  read.onclick=()=>showView(true);
+  back.onclick=()=>showView(false);
+  check.onchange=()=>{accept.disabled=!check.checked};
+  accept.onclick=()=>{
+   if(!required||!check.checked||!dialog.open)return;
+   try{localStorage.setItem(key,revision)}catch{}
+   required=false;dialog.close();
+  };
+  done.onclick=close.onclick=()=>{if(!required)dialog.close()};
+  dialog.addEventListener('cancel',e=>{
+   if(!required)return;
+   e.preventDefault();
+   if(!full.hidden)showView(false);
+  });
+  $('homeTerms').onclick=$('aboutTerms').onclick=()=>openTerms(false);
+  // Impede que atalhos globais, colagem ou arquivos soltos abram o editor por trás do diálogo.
+  window.addEventListener('keydown',e=>{
+   if(!dialog.open)return;
+   e.stopPropagation();
+   if(e.key==='Escape'){
+    e.preventDefault();
+    if(!required)dialog.close();
+    else if(!full.hidden)showView(false);
+   }
+  },true);
+  for(const type of ['drop','dragover','paste']){
+   window.addEventListener(type,e=>{
+    if(dialog.open){e.preventDefault();e.stopImmediatePropagation()}
+   },true);
+  }
+  let accepted=false;
+  try{accepted=localStorage.getItem(key)===revision}catch{}
+  if(!accepted)openTerms(true);
+ })();
+
 </script></body></html>
