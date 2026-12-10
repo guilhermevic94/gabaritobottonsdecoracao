@@ -5,7 +5,11 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 **Versão atual · Beta 0.12.95**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
-## Guia rápido — do arquivo à primeira folha
+![Arte do Ranma no gabarito de coração com guias e painel de camadas](docs/imagens/editor-camadas.webp)
+
+[Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Do arquivo à peça pronta](#do-arquivo-à-peça-pronta) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback) · [Últimas atualizações](#últimas-atualizações)
+
+## Guia rápido
 
 1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
 2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
@@ -14,7 +18,20 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa, que deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
-## Recursos e evolução do app desde a versão 0.11.5
+<details>
+<summary>Ver as telas de início e configuração</summary>
+
+![Tela inicial com Novo botton, Abrir, Continuar edição e Recentes](docs/imagens/tela-inicial.webp)
+
+Na tela inicial, **Novo botton** começa um arquivo. **Abrir** carrega um trabalho salvo.
+
+![Janela Novo botton com nome do arquivo e seleção dos modos Silhouette e manual](docs/imagens/novo-botton.webp)
+
+Escolha **Corte pela Silhouette** para trabalhar com sangria ou **Corte manual** para preparar a folha para tesoura.
+
+</details>
+
+## Funcionalidades
 
 A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o corte, organizar cópias e imprimir ou exportar em PNG, JPEG e PDF. A versão atual amplia esse fluxo com edição em camadas, arquivos de trabalho recuperáveis e novos recursos de produção.
 
@@ -39,6 +56,13 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 | Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma. Arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
 | Recortar ou retocar uma imagem | Selecione uma imagem desbloqueada e abra **Cortar imagem**. Escolha corte livre, quadrado (1:1) ou proporcional à imagem. Arraste as alças para redimensionar, arraste o centro para mover e clique em **Aplicar corte**. Para apagar trechos manualmente, use **Borracha**. |
 
+<details>
+<summary>Ver um exemplo de padrão personalizado</summary>
+
+![Estampa floral aplicada no gabarito, com controles de repetição, ângulo e cores](docs/imagens/padrao-floral.webp)
+
+</details>
+
 O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto. Ao colar uma imagem com menos de 1.000 px em alguma dimensão, o editor avisa sobre a resolução para você conferir a nitidez.
 
 ### Fontes do sistema
@@ -53,7 +77,11 @@ A disponibilidade desse recurso depende do navegador e das permissões da págin
 
 **Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro projeto**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
 
+![Folha A4 com três cópias e painel Peças com controles de quantidade, impressão e exportação](docs/imagens/folha-a4.webp)
+
 Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
+
+![Janela Exportar folha com formatos PNG, JPEG, BMP e PDF, marcas da Silhouette e exportação de contornos em SVG](docs/imagens/exportar-folha.webp)
 
 | Saída | Quando usar |
 |---|---|
@@ -67,7 +95,44 @@ Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−**
 
 **Tesoura:** no modo manual, ative as linhas de corte se quiser um traço no papel. Ao imprimir pelo navegador, use A4, escala de 100% e margens “Nenhuma” para preservar o tamanho do gabarito.
 
+## Do arquivo à peça pronta
+
+O mesmo projeto do Ranma mostrado no editor foi impresso, cortado e montado na prensa Mecolour.
+
+### Confira a escala antes de imprimir o lote
+
+Em **Impressão → Folha de teste**, gere o PDF com uma peça. Imprima em A4, em **tamanho real (100%)**, e confira com uma régua a distância entre o primeiro e o último traço. Ela deve ser de **50 mm**.
+
+| Folha de teste impressa | Medição com régua |
+| :---: | :---: |
+| <img src="docs/imagens/folha-de-teste-impressa.webp" alt="Folha de teste impressa com uma arte e a escala de 50 mm no rodapé" width="300"> | <img src="docs/imagens/conferencia-com-regua.webp" alt="Régua metálica alinhada aos traços impressos para conferir a escala" width="300"> |
+
+### Imprima com as marcas e confira o corte
+
+No modo Silhouette, use **Imprimir → Sim, com marcas**. Nas configurações do navegador, confira **A4**, **margens Nenhuma** e **escala 100%**. Antes de enviar o corte, confira se os contornos estão alinhados às posições das artes na folha.
+
+| Folha A4 com marcas de registro | Peças após o corte |
+| :---: | :---: |
+| <img src="docs/imagens/folha-com-marcas.webp" alt="Folha A4 impressa com seis corações e as três marcas de registro da Silhouette" width="300"> | <img src="docs/imagens/pecas-recortadas.webp" alt="Corações recortados na base de corte enquanto o excesso de papel é retirado" width="300"> |
+
+<details>
+<summary>Ver a prévia de impressão e a conferência do SVG</summary>
+
+![Prévia do navegador com seis peças, marcas de registro, papel A4 e margens Nenhuma](docs/imagens/previa-impressao.webp)
+
+![Detalhe do contorno SVG sobreposto ao gabarito no Silhouette Studio, junto à marca de registro](docs/imagens/svg-sobreposto-silhouette.webp)
+
+</details>
+
+### Da prensa ao botton acabado
+
+| Peça na matriz | Botton montado |
+| :---: | :---: |
+| <img src="docs/imagens/peca-na-prensa.webp" alt="Arte encaixada na matriz de coração da prensa Mecolour" width="300"> | <img src="docs/imagens/botton-pronto.webp" alt="Botton de coração com a arte do Ranma, mostrado de frente após a montagem" width="300"> |
+
 ## Guias do gabarito
+
+![Gabarito vazio com sangria, corte, risco, área segura e área visível marcados por cores](docs/imagens/guias-do-gabarito.webp)
 
 | Guia | Significado |
 |---|---|
@@ -91,7 +156,7 @@ HTML, CSS, JavaScript, SVG e Canvas. A aplicação está reunida em `index.html`
 
 Desenvolvido por **Nerdverso**.
 
-## Histórico de atualizações — da Beta 0.12.89 à 0.12.95
+## Últimas atualizações
 
 ### Beta 0.12.95 — Edição direta de texto
 
@@ -106,24 +171,3 @@ Desenvolvido por **Nerdverso**.
 - Cada arte importada entra com uma cópia, sem substituir as artes já existentes. As camadas editáveis são preservadas.
 - O botão **Carregar arte** também aceita um arquivo `.btz` para esse fluxo, um projeto por vez.
 - Ajuste na atualização do painel de edição ao reabrir uma arte pela folha de impressão.
-
-### Beta 0.12.93 — Controle de maiúsculas e minúsculas
-
-- Substituição do seletor de maiúsculas e minúsculas por um único ícone junto aos botões de negrito e itálico.
-- O ícone sinaliza quando a caixa alta está ativa. Ao desativá-la, o conteúdo é convertido em minúsculas.
-- Sincronização com a caixa de digitação e integração com o histórico de desfazer.
-
-### Beta 0.12.92 — Nomes mais intuitivos
-
-- O botão **Listar fontes do sistema** passou a se chamar **Carregar fontes do sistema**.
-- Mantida a alternativa de importação manual de arquivos de fonte para navegadores sem acesso à listagem de fontes locais.
-
-### Beta 0.12.91 — Quantidades e importação em lote
-
-- Agora é possível clicar no número de cópias e digitar a quantidade desejada, tanto no gabarito quanto na lista de peças da aba **Impressão**.
-- Os botões **−** e **+** continuam disponíveis. O app valida a quantidade e atualiza a organização das folhas ao confirmar a alteração.
-- O botão **Imagens slot** foi renomeado para **Importar artes em lote**.
-
-### Beta 0.12.90 — Ajuste na apresentação
-
-- Removida a informação de versão desatualizada da janela **Quem fez o app**. A build atual continua indicada na tela inicial.
