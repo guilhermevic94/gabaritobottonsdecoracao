@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.12.98</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.13.2</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -672,7 +672,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <button class="line" data-k="vis" style="--c:#00d000"><b>Verde: área visível</b><span>O foco do topo. Centralize aqui o ponto principal da arte.</span></button>
 <h3>Dicas de arquivo</h3>
 <div class="tips">
-<div class="tip"><i></i><span>Use imagens com 300 dpi ou mais. <span class="so">O gabarito mede cerca de 73 × 67 mm com a sangria.</span><span class="mo">O gabarito mede cerca de 70 × 64 mm.</span></span></div>
+<div class="tip"><i></i><span>Para aproveitar a resolução escolhida, use SVG ou imagens com 600 ou 800 ppi no tamanho final. <span class="so">O gabarito mede cerca de 73 × 67 mm com a sangria.</span><span class="mo">O gabarito mede cerca de 70 × 64 mm.</span></span></div>
 <div class="tip"><i></i><span>Fundo preenchido até a <span class="so">sangria</span><span class="mo">linha preta</span> evita bordas brancas.</span></div>
 <div class="tip"><i></i><span>Arte do Illustrator? Exporte em SVG ou PDF: fica nítida em qualquer tamanho. Colar a imagem copiada costuma sair em baixa resolução.</span></div>
 <div class="tip"><i></i><span>As linhas são só guias e não farão parte da arte salva.</span></div></div>
@@ -690,7 +690,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div id="xmodal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mhead"><b id="mt">Exportar folha</b><button id="xclose" aria-label="Fechar">×</button></div><div class="mbody">
 <h3>Formato</h3><div class="chips" id="fmt"><button data-v="png" class="on">PNG</button><button data-v="jpg">JPEG</button><button data-v="bmp">BMP</button><button data-v="pdf">PDF</button></div>
 <h3>Modo de cor</h3><div class="chips" id="clr"><button data-v="rgb" class="on">RGB</button><button data-v="cmyk" disabled>CMYK</button></div>
-<div class="g3"><div class="field"><label class="lbl" for="xdpi">Resolução</label><select id="xdpi"><option value="300">300 dpi (padrão)</option><option value="400">400 dpi</option><option value="450">450 dpi</option><option value="600">600 dpi</option></select></div>
+<div class="g3"><div class="field"><label class="lbl" for="xdpi">Resolução</label><select id="xdpi"><option value="600" selected>600 dpi (padrão)</option><option value="800">800 dpi</option></select></div>
 <div class="field"><label class="lbl" for="xq">Qualidade</label><select id="xq"><option value=".95">Alta (95%)</option><option value="1">Máxima (100%)</option><option value=".85">Média (85%)</option></select></div>
 <div class="field"><label class="lbl" for="xpg">Folhas</label><select id="xpg"></select></div></div>
 <button class="tog so" id="xmk" type="button"><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="none"/><path d="M17 4h7v7M4 17v7h7" fill="none" stroke-width="2"/></svg><span><b>Marcas de registro da Silhouette</b><small>Quadrado e dois cantos que a máquina lê para alinhar o corte. Valem para PDF, PNG, JPEG, BMP e impressão direta.</small></span><em>Desligadas</em></button>
@@ -701,11 +701,11 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <p class="lbl" style="margin:10px 0 6px">Imprimir direto: no diálogo do navegador, use escala 100% (tamanho real) e margens "Nenhuma", para as marcas e os cortes ficarem no lugar certo.</p>
 </div><div class="mfoot"><button class="soft tipb up" id="bPrintM" data-tip="Imprimir direto, sem salvar arquivo"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimir agora</button><button class="btn shine" id="bGo">Exportar arquivo</button></div></div></div>
 <div class="pg tut" id="pp2" hidden><div class="helpFeedback"><a class="soft feedbackLink" data-feedback="help" href="https://forms.gle/VfTTFaaRtmxwpC6M7" target="_blank" rel="noopener noreferrer">Enviar feedback <span aria-hidden="true">↗</span></a></div><div class="tips"><div class="tip"><i></i><span>Cada arte enviada do gabarito aparece aqui como uma peça. Use + e − para mudar quantas cópias vão para a folha.</span></div><div class="tip"><i></i><span>Toque em uma arte na folha e depois em outro espaço para trocar de lugar. O × remove só aquela cópia.</span></div><div class="tip"><i></i><span>Cada folha tem <b id="hSpp">6</b> espaços. Novas folhas são criadas sozinhas.</span></div><div class="tip"><i></i><span><b>Organizar</b> preenche os espaços vazios que sobram quando você remove cópias e agrupa as cópias de cada arte, uma depois da outra.</span></div><div class="tip"><i></i><span>O lápis reabre a peça no gabarito para ajustar e atualizar na folha.</span></div><div class="tip"><i></i><span>Os contornos tracejados dos espaços vazios são só guia e não ficam na impressão.</span></div><div class="tip"><i></i><span><b>Imprimir</b> manda as folhas direto para a impressora, sem exportar. No diálogo, use escala 100% e margens "Nenhuma".</span></div><div class="tip"><i></i><span>Ao imprimir, o app pergunta se você quer as <b>marcas de registro</b> (corte na Silhouette) ou as <b>linhas de tesoura</b> (corte manual).</span></div></div><div class="comm-slot"></div></div>
-<div class="foot"><button class="soft" id="bPrintSave">Salvar uma cópia</button><button class="soft" id="bPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimir</button><button class="soft" id="bProof">Folha de teste</button><button class="btn shine" id="bExp">Exportar</button></div></div></aside></div>
+<div class="foot"><div class="field" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0"><label for="sheetDpi">Resolução</label><select style="flex:1;min-width:0" id="sheetDpi"></select></div><button class="soft" id="bPrintSave">Salvar uma cópia</button><button class="soft" id="bPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimir</button><button class="soft" id="bProof">Folha de teste</button><button class="btn shine" id="bExp">Exportar</button></div></div></aside></div>
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.12.98</div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.13.2</div>
 <div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a><button type="button" id="homeTerms">Termos de uso</button></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o arquivo antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
@@ -788,6 +788,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
  <div class="mfoot"><button type="button" class="soft" id="termsBack" hidden>Voltar</button><button type="button" class="btn" id="termsAccept" disabled>Aceitar e continuar</button><button type="button" class="soft" id="termsDone" hidden>Fechar</button></div>
 </dialog>
 <div id="pmodal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="pt" style="width:min(440px,100%)"><div class="mhead"><b id="pt">Imprimir folha</b><button id="pclose" aria-label="Fechar">×</button></div><div class="mbody">
+<div class="field" style="margin-bottom:14px"><label class="lbl" for="printDpi">Resolução de impressão</label><select id="printDpi"></select><small id="dpiWarning" hidden>800 dpi exige mais memória. Para lotes grandes, prefira 600 dpi.</small></div>
 <div class="pq"><div class="pqi" id="pqi"></div><div><b id="pqt"></b><p id="pqp"></p></div></div>
 <a class="tog so cutFile shine" href="https://drive.google.com/file/d/1gIJZ476F6KBUR7ckX-fPSq1V-7nj0KlQ/view?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 4v13m0 0-5-5m5 5 5-5M5 23h18" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Baixar arquivo de corte para Silhouette</b><small>Abra no Silhouette Studio para cortar a folha.</small></span><em>Baixar</em></a>
 <p class="lbl" style="margin:14px 0 6px">No diálogo de impressão, use escala 100% (tamanho real) e margens "Nenhuma".</p>
@@ -864,7 +865,7 @@ function draw(){
  }
  paint();selUI();lyUI();colorUI();gradientUI();patternUI();elementUI();
  if(!cp.hidden)cSync();
- dzSet(st?.img?st:st?.ov?.find(isImg));
+ dzSet(isImg(cur())?cur():st?.img?st:st?.ov?.find(isImg));
  $('bgr').setAttribute('fill',st?.bg||'none');
  if(L){
   setRangeValue('sc',Math.round(L.s/bs(L)*100));
@@ -877,10 +878,19 @@ function draw(){
 function openBaseArt(art){
  pushH(true);st=art;editId=null;base=art.s;cover();
 }
+function effectiveDpi(l){
+ if(vectors.has(l.img)&&!l.bk&&!l.ab&&!l.gradient)return Infinity;
+ const src=imageWithMap(l),g=photoBox(l);
+ return 72/Math.max(Math.abs(scaleX(l))*g.w/(src.naturalWidth||src.width),Math.abs(scaleY(l))*g.h/(src.naturalHeight||src.height));
+}
 function pastedResolutionWarning(art){
- if(art.iw>=1000&&art.ih>=1000)return false;
+ if(vectors.has(art.img))return false;
+ const layer=st&&layerStack(st).find(l=>l.img===art.img)||art;
+ const dpi=effectiveDpi(layer);
+ if(dpi>=outputDpi){toast('Imagem colada em pixels · '+art.iw+' × '+art.ih+' px');return true}
  const notice=$('resolutionNotice');
- notice.querySelector('span').textContent=`${art.iw} × ${art.ih} px`;
+ notice.querySelector('strong').textContent='Imagem colada em pixels';
+ notice.querySelector('span').textContent=art.iw+' × '+art.ih+' px · '+Math.round(dpi)+' ppi neste tamanho. Para preservar vetores, abra o SVG.';
  notice.hidden=false;
  clearTimeout(pastedResolutionWarning.timer);
  pastedResolutionWarning.timer=setTimeout(()=>{notice.hidden=true},6500);
@@ -918,10 +928,9 @@ function analyze(){
  else L.push(['warn',mn?'A arte não cobre toda a área de corte':'A arte não cobre toda a sangria','Aumente a arte ou use "'+(mn?'Preencher área de corte':'Preencher sangria')+'" para evitar '+(mn?'partes brancas na borda.':'filetes brancos.')]);
  if(!st.img||!layerVisible(st,st)){render(L,pct);return}
  // resolução
- const dpi=72/Math.max(Math.abs(scaleX(st)),Math.abs(scaleY(st)));
- if(dpi>=280)L.push(['ok','Resolução boa','Cerca de '+Math.round(dpi)+' dpi neste tamanho.']);
- else if(dpi>=180)L.push(['warn','Resolução um pouco baixa','Cerca de '+Math.round(dpi)+' dpi. O ideal é 300 dpi ou mais. A impressão pode perder nitidez.']);
- else L.push(['err','Resolução baixa','Cerca de '+Math.round(dpi)+' dpi. A arte vai ficar pixelada. Use uma imagem maior ou reduza o tamanho.']);
+ const dpi=effectiveDpi(st);
+ if(dpi===Infinity)L.push(['ok','SVG preservado','O desenho é renderizado no tamanho de saída. Imagens incorporadas dependem da resolução original.']);
+ else L.push([dpi>=outputDpi?'ok':dpi>=180?'warn':'err',dpi>=outputDpi?'Resolução boa':'Abaixo de '+outputDpi+' ppi','Cerca de '+Math.round(dpi)+' ppi neste tamanho. Para mais detalhes, use uma imagem maior ou reduza a camada.']);
  // segurança
  if(st.alpha){const q=out/Math.max(1,cov)*100;
   if(sn===0)L.push(['warn','Arte fora do gabarito','Nenhuma parte visível da arte está dentro da sangria.']);
@@ -951,7 +960,7 @@ function cur(){
  if(!st)return null;
  return st.ov?.find(o=>o.id===st.sel)||(st.img?st:st.ov?.at(-1))||null;
 }
-const bs=L=>L===st?base:(L.b0||1),isImg=L=>!!L?.img,lsrc=L=>L.ab||L.bk||L.img;
+const bs=L=>L===st?base:(L.b0||1),isImg=L=>!!L?.img,lsrc=L=>L.ab||L.bk||originalImage(L);
 const cl=s=>({...s,multi:s.multi?.slice(),ov:(s.ov||[]).map(o=>({...o})),
  selectedGroups:s.selectedGroups?.slice(),groups:s.groups&&Object.fromEntries(Object.entries(s.groups).map(([id,group])=>[id,{...group}]))}),E2=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fontFamily=name=>CSS.escape(importedFonts.get(name)||localFontAliases.get(name)||name||'Segoe UI');
@@ -1527,7 +1536,21 @@ function drawDoc(x,d,bg=true){
  x.restore();
 }
 let inlineLayer=null;
-function paint(){const c=$('cv2');if(!c)return;const k=Math.min(5,4096/(W+24),(board.getScreenCTM()?.a||1)*(devicePixelRatio||1)),w=Math.round((W+24)*k),h=Math.round((H+24)*k);
+// Apenas a prévia do editor. Limita o bitmap a cerca de 16 MiB.
+let previewTimer=0,lastPreview=-Infinity;
+function paint(resizing=false,refine=false){
+ clearTimeout(previewTimer);
+ const c=$('cv2');if(!c)return;
+ const bw=W+24,bh=H+24,now=performance.now();
+ const target=Math.min(4096/Math.max(bw,bh),Math.sqrt(4000000/(bw*bh)),
+   (board.getScreenCTM()?.a||1)*(window.devicePixelRatio||1));
+ const quick=!refine&&(resizing||drag||now-lastPreview<80);
+ if(!refine)lastPreview=now;
+ const k=quick?Math.min(5,target):target;
+ if(k<target)previewTimer=setTimeout(()=>{
+   if(c.isConnected&&board.getClientRects().length)paint(false,true);
+ },150);
+ const w=Math.round((W+24)*k),h=Math.round((H+24)*k);
  if(c.width!=w||c.height!=h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);if(!st)return;
  x.setTransform(k,0,0,k,12*k,12*k);x.imageSmoothingQuality='high';x.globalAlpha=.25;drawDoc(x,st,false);x.globalAlpha=1;x.save();x.clip(new Path2D(P.mask));drawDoc(x,st);x.restore();
  if(cropLayer&&cur()===cropLayer&&mode==='edit'){
@@ -1536,7 +1559,12 @@ function paint(){const c=$('cv2');if(!c)return;const k=Math.min(5,4096/(W+24),(b
   x.globalAlpha=1;drawImageLayer(x,l);x.restore();
  }
 }
-if(window.ResizeObserver)new ResizeObserver(()=>{paint();selUI()}).observe(board);
+function watchPreviewDensity(){
+ const density=matchMedia('(resolution: '+window.devicePixelRatio+'dppx)');
+ density.addEventListener?.('change',()=>{watchPreviewDensity();paint(true)},{once:true});
+}
+watchPreviewDensity();
+if(window.ResizeObserver)new ResizeObserver(()=>{paint(true);selUI()}).observe(board);
 function cor(L){const[w,h]=dm(L),a=L.rot*Math.PI/180,c=Math.cos(a),s=Math.sin(a),sx=scaleX(L),sy=scaleY(L);return[[-1,-1],[1,-1],[1,1],[-1,1]].map(([u,v])=>{u*=w/2*sx;v*=h/2*sy;return[L.cx+u*c-v*s,L.cy+u*s+v*c]})}
 const SIDE_HANDLES=['n','e','s','w'];
 const sidePoints=corners=>corners.map(([x,y],i)=>{
@@ -1616,7 +1644,7 @@ function hit(p,skip=null){
  return null;
 }
 const bpt=e=>{const q=board.createSVGPoint();q.x=e.clientX;q.y=e.clientY;return q.matrixTransform(board.getScreenCTM().inverse())};
-function bkNew(L){const o=L.bk||L.img,m=Math.min(1,2048/Math.max(L.iw,L.ih)),c=document.createElement('canvas');c.width=L.bk?L.bk.width:Math.max(1,Math.round(L.iw*m));c.height=L.bk?L.bk.height:Math.max(1,Math.round(L.ih*m));c.getContext('2d').drawImage(o,0,0,c.width,c.height);L.bk=c}
+function bkNew(L){const o=L.bk||originalImage(L),m=pixelScale(o.naturalWidth||o.width,o.naturalHeight||o.height),c=document.createElement('canvas');c.width=L.bk?L.bk.width:Math.max(1,Math.round((o.naturalWidth||o.width)*m));c.height=L.bk?L.bk.height:Math.max(1,Math.round((o.naturalHeight||o.height)*m));c.getContext('2d').drawImage(o,0,0,c.width,c.height);L.bk=c}
 function eraseTo(L,p,last){
  const c=L.bk,x=c.getContext('2d'),box=photoBox(L),kx=c.width/box.w,ky=c.height/box.h;
  const loc=q=>{
@@ -1746,7 +1774,7 @@ $('bR90').onclick=()=>{pushH(true);const L=cur();L.rot=((L.rot+90+180)%360)-180;
 $('bReset').onclick=()=>{pushH(true);const L=cur();L.rot=0;L.fx=L.fy=1;delete L.stretchX;delete L.stretchY;if(L===st)cover();else{L.s=L.b0||1;L.cx=W/2;L.cy=H/2;draw()}};
 /*ADJ*/const AD=[['ex','Exposição',-3,3,.05,0],['ct','Contraste',-100,100,1,0],['hu','Matiz',-180,180,1,0],['sa','Saturação',-100,100,1,0],['li','Luminosidade',-100,100,1,0]];
 const adjOn=a=>!!a&&AD.some(d=>(a[d[0]]??d[5])!=d[5]);
-function bakeAdj(L,full){const a=L.adj;if(!adjOn(a)){L.ab=null;return}const s=L.bk||L.img,sw=s.naturalWidth||s.width,sh=s.naturalHeight||s.height,m=Math.min(1,(full?2048:640)/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*m));c.height=Math.max(1,Math.round(sh*m));
+function bakeAdj(L,full){const a=L.adj;if(!adjOn(a)){L.ab=null;return}const s=L.bk||originalImage(L),sw=s.naturalWidth||s.width,sh=s.naturalHeight||s.height,m=full?pixelScale(sw,sh):Math.min(1,640/Math.max(sw,sh)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(sw*m));c.height=Math.max(1,Math.round(sh*m));
  const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(s,0,0,c.width,c.height);
  const g=k=>a[k]??AD.find(d=>d[0]==k)[5],ex=2**g('ex'),ct=Math.max(-.95,Math.min(.95,g('ct')/100)),lut=new Uint8ClampedArray(256);
  for(let i=0;i<256;i++){let v=Math.pow(Math.pow(i/255,2.2)*ex,1/2.2);
@@ -3021,7 +3049,10 @@ function setView(v){if(v!=='frames'&&cropLayer){cropLayer=null;paint()}frameUI()
 $('panel').querySelector('.rail').onclick=e=>{const b=e.target.closest('.rbtn');if(b&&b.dataset.v)setView(b.dataset.v)};
 function dzSet(s){const im=$('dzimg'),m=$('dzmeta');if(!s){im.hidden=true;$('dzt').hidden=false;m.hidden=true;im.removeAttribute('src');delete im.dataset.u;return}
  if(im.dataset.u!=s.url){im.src=s.url;im.dataset.u=s.url}im.hidden=false;$('dzt').hidden=true;m.hidden=false;
- const k=(s.name||'Arte')+s.iw+s.ih;if(m.dataset.k!=k){m.dataset.k=k;m.innerHTML='<b></b><span>'+s.iw+' × '+s.ih+' px</span>';m.firstChild.textContent=s.name||'Arte'}}
+ const dpi=effectiveDpi(s),v=vectors.get(s.img);
+ const info=dpi===Infinity?(v.mixed?'SVG com imagem incorporada':'SVG · vetor preservado'):
+  Math.round(s.iw)+' × '+Math.round(s.ih)+' px · '+Math.round(dpi)+' ppi'+(dpi<outputDpi?' · abaixo de '+outputDpi+' ppi':'');
+ const k=(s.name||'Arte')+info;if(m.dataset.k!==k){m.dataset.k=k;m.innerHTML='<b></b><span></span>';m.firstChild.textContent=s.name||'Arte';m.lastChild.textContent=info}}
 const dz=$('dz'),openArtPicker=()=>$('fileEdit').click();
 dz.onclick=$('bLoad').onclick=openArtPicker;dz.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();openArtPicker()}};
 ['dragenter','dragover'].forEach(n=>dz.addEventListener(n,e=>{e.preventDefault();dz.classList.add('hot')}));
@@ -3136,7 +3167,7 @@ const closeX=()=>{$('xmodal').hidden=true;renderSheets()};
 $('xmodal').onclick=e=>{if(e.target.id=='xmodal')closeX()};addEventListener('keydown',e=>{if(e.key=='Escape')closeX()});
 const X={f:'png',c:'rgb',marks:false,cutline:false},MK=[[44.29,44.29,15.72,15.72],[511.65,44.29,39.49,1.42],[549.72,44.29,1.42,39.37],[44.29,758.54,1.42,39.37],[44.29,796.49,39.37,1.42]];let dl=null;
 (async()=>{try{if(window.claude)dl=await claude.use('downloads')}catch(e){}})();
-function xui(){const pdf=X.f=='pdf',dpi=+$('xdpi').value,pv=$('xpg').value;if(!pdf)X.c='rgb';
+function xui(){const pdf=X.f=='pdf',dpi=outputDpi,pv=$('xpg').value;if(!pdf)X.c='rgb';
  document.querySelectorAll('#fmt button').forEach(b=>b.classList.toggle('on',b.dataset.v==X.f));
  document.querySelectorAll('#clr button').forEach(b=>{b.classList.toggle('on',b.dataset.v==X.c);if(b.dataset.v=='cmyk')b.disabled=!pdf});
  $('xpg').innerHTML=(pdf?`<option value="all">Todas (${pages.length})</option>`:'')+pages.map((_,i)=>`<option value="${i}">Folha ${i+1}</option>`).join('');
@@ -3147,7 +3178,26 @@ function xui(){const pdf=X.f=='pdf',dpi=+$('xdpi').value,pv=$('xpg').value;if(!p
  $('xinfo').textContent=`Folha A4 em ${Math.round(A4W/72*dpi)} × ${Math.round(A4H/72*dpi)} px. `+(pdf?(X.c=='cmyk'?'CMYK real (DeviceCMYK), sem perda e sem perfil ICC. O arquivo fica grande em resoluções altas. ':'RGB com compressão JPEG. '):X.f==='bmp'?'BMP RGB de 24 bits sem compressão. ':'Para exportar em CMYK, escolha PDF. ')+(CM=='sil'&&X.marks?'Marcas de registro da Silhouette incluídas. ':'')}
 $('fmt').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){X.f=b.dataset.v;xui();renderSheets()}};
 $('clr').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){X.c=b.dataset.v;xui()}};
-$('xdpi').onchange=xui;$('xmk').onclick=()=>{btChanged();X.marks=!X.marks;renderSheets();xui()};$('xcl').onclick=()=>{btChanged();X.cutline=!X.cutline;renderSheets();xui()};$('bGo').onclick=doExport;
+let outputDpi=600;
+const dpiControls=[$('xdpi'),$('sheetDpi'),$('printDpi')];
+const dpiKey='gabarito.outputDpi';
+function syncDpi(value){
+ const valid=[...dpiControls[0].options].some(o=>o.value===value);
+ outputDpi=valid?Number(value):600;
+ for(const control of dpiControls)control.value=String(outputDpi);
+ $('dpiWarning').hidden=value!=='800';
+}
+for(const control of dpiControls){
+ if(control!==dpiControls[0])control.innerHTML=dpiControls[0].innerHTML;
+ control.onchange=()=>{
+  syncDpi(control.value);
+  try{localStorage.setItem(dpiKey,control.value)}catch{}
+  if(!$('xmodal').hidden)xui();
+ };
+}
+try{syncDpi(localStorage.getItem(dpiKey))}catch{syncDpi('600')}
+
+$('xmk').onclick=()=>{btChanged();X.marks=!X.marks;renderSheets();xui()};$('xcl').onclick=()=>{btChanged();X.cutline=!X.cutline;renderSheets();xui()};$('bGo').onclick=doExport;
 const crcT=(()=>{const a=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;a[n]=c>>>0}return a})();
 const crc=u=>{let c=-1;for(const b of u)c=crcT[(c^b)&255]^(c>>>8);return(~c)>>>0};
 function pngDpi(u,dpi){const p=Math.round(dpi/.0254),h=new Uint8Array(21),v=new DataView(h.buffer);v.setUint32(0,9);h.set([112,72,89,115],4);v.setUint32(8,p);v.setUint32(12,p);h[16]=1;v.setUint32(17,crc(h.subarray(4,17)));
@@ -3217,7 +3267,7 @@ async function exportProof(){
  button.disabled=true;
  let canvas;
  try{
-  canvas=drawPage([id],300,CM==='man');
+  canvas=drawPage([id],outputDpi,CM==='man');
   const jpeg=await toBlob(canvas,'image/jpeg',.98);
   if(!jpeg)throw new Error('Não foi possível renderizar a peça.');
   const page={w:canvas.width,h:canvas.height,cs:'DeviceRGB',f:'DCTDecode',d:await u8(jpeg)};
@@ -3256,7 +3306,7 @@ function encodeBmp(canvas,dpi){
 }
 async function doExport(){
  if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');
- const dpi=+$('xdpi').value,q=+$('xq').value,v=$('xpg').value,idx=v=='all'?pages.map((_,i)=>i):[+v],btn=$('bGo'),nm='botton-coracao-'+(CM=='man'?'manual':'silhouette'),L=[];btn.disabled=true;
+ const dpi=outputDpi,q=+$('xq').value,v=$('xpg').value,idx=v=='all'?pages.map((_,i)=>i):[+v],btn=$('bGo'),nm='botton-coracao-'+(CM=='man'?'manual':'silhouette'),L=[];btn.disabled=true;
  try{for(const i of idx){btn.textContent=`Gerando folha ${i+1}…`;await new Promise(r=>setTimeout(r,30));const c=drawPage(pages[i],dpi);if(CM=='sil'&&X.marks&&X.f!='pdf')drawMarks(c,dpi);
    if(X.f=='pdf')L.push(X.c=='cmyk'?{w:c.width,h:c.height,cs:'DeviceCMYK',f:'FlateDecode',d:await cmykFlate(c)}:{w:c.width,h:c.height,cs:'DeviceRGB',f:'DCTDecode',d:await u8(await toBlob(c,'image/jpeg',q))});
    else if(X.f==='bmp'){const bitmap=encodeBmp(c,dpi);btn.textContent='Salvando…';await saveFile(bitmap,`${nm}-folha-${i+1}-${dpi}dpi.bmp`)}
@@ -3314,17 +3364,25 @@ addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||!$('home').
  const el=e.target;if(el&&(el.tagName=='TEXTAREA'||(el.tagName=='INPUT'&&el.type=='text')))return;
  const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey)undo();else if(k=='y'||(k=='z'&&e.shiftKey))redo();else return;e.preventDefault()});
 histUI();
-/* SVG e PDF viram imagem nítida (4096 px) */
+// A imagem PNG mantém a compatibilidade do BTZ. O SVG só é aberto como imagem.
+const vectors=new WeakMap(),pendingVectors=new WeakMap();
+const originalImage=l=>{
+ const v=vectors.get(l.img);
+ return v&&!v.rect?v.image:l.img;
+};
+const pixelScale=(w,h)=>Math.min(1,4096/Math.max(w,h),Math.sqrt(6000000/(w*h)));
+
 const toPng=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0,w,h);return new Promise(r=>c.toBlob(r,'image/png'))};
-async function rasterSvg(f){const doc=new DOMParser().parseFromString(await f.text(),'image/svg+xml'),s=doc.documentElement;
- if(!s||s.nodeName.toLowerCase()!='svg'||doc.querySelector('parsererror'))throw{msg:'Esse SVG não pôde ser lido.'};
+async function readVector(f){const doc=new DOMParser().parseFromString(await f.text(),'image/svg+xml'),s=doc.documentElement;
+ if(!s||s.localName!=='svg'||doc.querySelector('parsererror,foreignObject,script'))throw{msg:'Esse SVG não pôde ser lido.'};
  const vb=(s.getAttribute('viewBox')||'').trim().split(/[\s,]+/).map(Number);let w,h;
  if(vb.length==4&&vb[2]>0&&vb[3]>0){w=vb[2];h=vb[3]}else{w=parseFloat(s.getAttribute('width'))||1000;h=parseFloat(s.getAttribute('height'))||1000;s.setAttribute('viewBox','0 0 '+w+' '+h)}
- const k=4096/Math.max(w,h),W2=Math.round(w*k),H2=Math.round(h*k);s.setAttribute('width',W2);s.setAttribute('height',H2);
+ if(!(w>0&&h>0&&Number.isFinite(w+h)))throw new Error('Dimensões SVG inválidas.');
+ const k=4096/Math.max(w,h),W2=Math.max(1,Math.round(w*k)),H2=Math.max(1,Math.round(h*k));s.setAttribute('width',W2);s.setAttribute('height',H2);
  const url=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(s)],{type:'image/svg+xml'})),im=new Image();
  try{
   await new Promise((ok,no)=>{im.onload=ok;im.onerror=()=>no({msg:'Não foi possível desenhar esse SVG.'});im.src=url});
-  return await toPng(im,W2,H2);
+  return {image:im,file:f,mixed:!!doc.querySelector("image")};
  }finally{URL.revokeObjectURL(url)}}
 const loadScript=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no({msg:'Para abrir PDF o app precisa baixar uma biblioteca da internet. Confira a conexão ou use PNG/SVG.'});document.head.appendChild(s)});
 const pendingPdfImports=new Map();
@@ -3352,16 +3410,17 @@ async function renderPdfPage(f,stage){const B='https://cdnjs.cloudflare.com/ajax
   try{const pdf=await task.promise;pg=await pdf.getPage(1)}
   catch(e){throw{msg:/\.ai$/i.test(f.name)?'Esse AI não tem pré-visualização em PDF. No Illustrator, exporte como SVG ou PDF.':'Não foi possível abrir esse PDF.'}}
   stage('Renderizando a primeira página');
-  const v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(4096/Math.max(v1.width,v1.height),8)}),c=document.createElement('canvas');
+  const v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:Math.min(4096/Math.max(v1.width,v1.height),Math.max(outputDpi/72,2048/Math.max(v1.width,v1.height)))}),c=document.createElement('canvas');
   c.width=Math.round(vp.width);c.height=Math.round(vp.height);await pg.render({canvasContext:c.getContext('2d'),viewport:vp,background:'rgba(0,0,0,0)'}).promise;
   stage('Preparando a imagem');
   return await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha ao preparar a imagem.')),'image/png'));
  }finally{await task.destroy()}
 }
-async function load(f,options){if(!f)return;const n=f.name||'',svg=f.type=='image/svg+xml'||/\.svg$/i.test(n),pdf=f.type=='application/pdf'||/\.(pdf|ai)$/i.test(n);
- if(!svg&&!pdf)return loadRaster(f,options);
- try{if(svg)toast('Preparando a arte vetorial…');const png=await(svg?rasterSvg(f):rasterPdf(f));loadRaster(new File([png],n.replace(/\.[^.]+$/,'')+'.png',{type:'image/png'}),options)}
- catch(e){toast(e&&e.msg||'Não foi possível abrir esse arquivo.')}}
+async function load(f,options){
+ if(!f)return;
+ try{await loadRaster(await toRaster(f),options)}
+ catch(e){toast(e?.msg||'Não foi possível abrir esse arquivo.')}
+}
 /* fundo da arte e conta-gotas */
 let pick=false,pickColor=null;
 function setPick(on,receive=null){pick=on;pickColor=on?receive:null;board.style.cursor=on?'var(--picker-cursor)':'';const button=$('bDrop');button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on));if(on)toast('Clique na arte para pegar uma cor. Esc cancela.')}
@@ -3547,13 +3606,12 @@ const panEnd=()=>{pan=null;stg.classList.remove('panning')};stg.addEventListener
 /* pergunta antes de imprimir: marcas (Silhouette) ou linhas de tesoura (manual) */
 const MKI='<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="none"/><path d="M17 4h7v7M4 17v7h7" fill="none" stroke-width="2"/></svg>',
  SCI='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke-width="2"/><circle cx="7" cy="21" r="3" fill="none" stroke-width="2"/><path d="M9.5 9l14 11M9.5 19l14-11" fill="none" stroke-width="2"/></svg>';
-let pdpi=300;
-function askPrint(dpi){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');pdpi=dpi;const sil=CM=='sil';
+function askPrint(){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');const sil=CM=='sil';
  $('pqi').innerHTML=sil?MKI:SCI;$('pqt').textContent=sil?'Incluir as marcas de registro da Silhouette?':'Incluir as linhas de tesoura?';
  $('pqp').textContent=sil?'As marcas deixam a máquina alinhar o corte. Sem elas, a folha sai só com as artes.':'Um traço fino no contorno de cada coração para guiar o corte à mão.';
  $('pyes').textContent=sil?'Sim, com marcas':'Sim, com linhas';$('pno').textContent=sil?'Não, imprimir sem marcas':'Não, imprimir sem linhas';
  $('pmodal').hidden=false;$('pyes').focus()}
-const closeP=()=>{$('pmodal').hidden=true},goPrint=yes=>{closeP();printSheets(pdpi,CM=='sil'?{marks:yes}:{cut:yes})};
+const closeP=()=>{$('pmodal').hidden=true},goPrint=yes=>{closeP();printSheets(outputDpi,CM=='sil'?{marks:yes}:{cut:yes})};
 $('pyes').onclick=()=>goPrint(true);$('pno').onclick=()=>goPrint(false);$('pclose').onclick=closeP;$('pmodal').onclick=e=>{if(e.target.id=='pmodal')closeP()};
 addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});
 /* termos de uso antes de baixar os gabaritos */
@@ -3576,22 +3634,29 @@ async function printSheets(dpi,o={}){
   for(let i=0;i<pages.length;i++){toast('Preparando a folha '+(i+1)+' de '+pages.length+'…');await new Promise(r=>setTimeout(r,30));
    const c=drawPage(pages[i],dpi,!!o.cut);if(o.marks)drawMarks(c,dpi);
    const u=URL.createObjectURL(await toBlob(c,'image/png'));c.width=c.height=1;urls.push(u);
-   const d=document.createElement('div'),im=new Image();d.className='pgp';im.src=u;d.appendChild(im);host.appendChild(d);await im.decode().catch(()=>{})}
+   const d=document.createElement('div'),im=new Image();d.className='pgp';im.src=u;d.appendChild(im);host.appendChild(d);await im.decode()}
   let fired=false;addEventListener('beforeprint',()=>{fired=true},{once:true});
   const clean=()=>{host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u))};addEventListener('afterprint',clean,{once:true});
   window.print();
   setTimeout(()=>{if(!fired){removeEventListener('afterprint',clean);clean();toast('A impressão direta foi bloqueada nesta página. Use o app de computador ou o arquivo HTML, ou exporte o PDF.')}},500)}
- catch(e){host.innerHTML='';toast('Não foi possível preparar a impressão. Tente uma resolução menor.')}
+ catch(e){host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u));toast('Não foi possível preparar a impressão. Tente uma resolução menor.')}
  finally{btns.forEach(b=>b.disabled=false)}}
-$('bPrint').onclick=()=>askPrint(300);
-$('bPrintM').onclick=()=>{closeX();askPrint(Math.min(400,+$('xdpi').value))};
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'&&mode=='print'&&$('home').hidden&&$('xmodal').hidden&&$('about').hidden){e.preventDefault();askPrint(300)}});
+$('bPrint').onclick=()=>askPrint();
+$('bPrintM').onclick=()=>{closeX();askPrint()};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'&&mode=='print'&&$('home').hidden&&$('xmodal').hidden&&$('about').hidden){e.preventDefault();askPrint()}});
 /* importação de arquivos */
 async function toRaster(f){const n=f.name||'',svg=f.type=='image/svg+xml'||/\.svg$/i.test(n),pdf=f.type=='application/pdf'||/\.(pdf|ai)$/i.test(n);if(!svg&&!pdf)return f;
- const png=await(svg?rasterSvg(f):rasterPdf(f));return new File([png],n.replace(/\.[^.]+$/,'')+'.png',{type:'image/png'})}
+ const vector=svg?await readVector(f):null;
+ const png=vector?await toPng(vector.image,Math.max(1,Math.round(vector.image.naturalWidth/2)),Math.max(1,Math.round(vector.image.naturalHeight/2))):await rasterPdf(f);
+ if(!png)throw new Error('Falha ao preparar a arte.');
+ const preview=new File([png],svg?n:n.replace(/\.[^.]+$/,'')+'.png',{type:'image/png'});
+ if(vector)pendingVectors.set(preview,vector);
+ return preview;
+}
 function decodeArt(f){
  const url=URL.createObjectURL(f),im=new Image();
  return new Promise((ok,no)=>{im.onload=ok;im.onerror=no;im.src=url}).then(()=>{
+  if(pendingVectors.has(f))vectors.set(im,pendingVectors.get(f));
   const iw=im.naturalWidth||1000,ih=im.naturalHeight||1000,c=document.createElement('canvas');
   c.width=Math.min(iw,256);c.height=Math.min(ih,256);
   const x=c.getContext('2d');x.drawImage(im,0,0,c.width,c.height);
@@ -3695,13 +3760,23 @@ async function importSheetArt(files,quantity,fromSlots=false){
 /* colar imagem (Ctrl+V ou botão Colar) */
 function pasteImg(fs){const f=[...fs].find(isArtFile);if(!f)return false;
  const n=f.name&&!/^image\.(png|jpe?g|gif|webp)$/i.test(f.name)?f.name:'Arte colada.png';
- const file=new File([f],n,{type:f.type});
+ const file=new File([f],f.type==='image/svg+xml'?'Arte colada.svg':n,{type:f.type});
  if(mode=='edit')loadIntoEditor([file],{pasted:true});else{setMode('edit');load(file,{pasted:true})}return true}
 addEventListener('paste',e=>{if(!$('home').hidden||!$('xmodal').hidden||!$('about').hidden)return;const el=e.target;
  if(el&&(el.tagName=='TEXTAREA'||el.isContentEditable||(el.tagName=='INPUT'&&el.type!='range'&&el.type!='checkbox')))return;
  const cd=e.clipboardData;if(!cd)return;let fs=[...cd.files];if(!fs.length)fs=[...cd.items].filter(i=>i.kind=='file').map(i=>i.getAsFile()).filter(Boolean);
- const tx=fs.length?'':cd.getData('text/plain');
- if(/^\s*(<\?xml[^>]*>\s*)?<svg[\s>]/i.test(tx)){e.preventDefault();pasteImg([new File([tx],'Arte colada.svg',{type:'image/svg+xml'})]);return}
+ const svgFile=fs.find(f=>f.type==='image/svg+xml'||/\.svg$/i.test(f.name));
+ if(svgFile&&pasteImg([svgFile])){e.preventDefault();return}
+ for(const type of ['image/svg+xml','text/plain','text/html']){
+  const text=cd.getData(type).trim();
+  if(!text||!/<svg[\s>]/i.test(text))continue;
+  const match=type==='text/html'?text.match(/<svg[\s\S]*<\/svg>/i):null;
+  const tx=match?match[0]:text;
+  const root=new DOMParser().parseFromString(tx,'image/svg+xml').documentElement;
+  if(root?.localName==='svg'&&!root.querySelector('parsererror,script,foreignObject')){
+   e.preventDefault();pasteImg([new File([tx],'Arte colada.svg',{type:'image/svg+xml'})]);return;
+  }
+ }
  if(pasteImg(fs))e.preventDefault();else if(fs.length)toast('Esse arquivo não é uma imagem que o app abre. Use PNG, JPG ou WEBP.')});
 /* reserva espaço para as barras flutuantes: o gabarito nunca fica embaixo delas */
 function fitInsets(){const st=$('stage').getBoundingClientRect(),a=$('pillA').getBoundingClientRect();let bot=16;
@@ -3849,7 +3924,13 @@ function drawImageLayer(x,layer){
   x.clip(elementPaths(item).body,item.rule||'nonzero');
   x.setTransform(transform);
  }
- const g=photoBox(layer);x.drawImage(imageWithMap(layer),g.x-g.w/2,g.y-g.h/2,g.w,g.h);
+ const g=photoBox(layer),v=vectors.get(layer.img);
+ const dst=[g.x-g.w/2,g.y-g.h/2,g.w,g.h];
+ if(v&&!layer.bk&&!layer.ab&&!layer.gradient){
+  if(x.canvas.id==='cv2'&&drag)x.drawImage(layer.img,...dst);
+  else if(v.rect)x.drawImage(v.image,...v.rect,...dst);
+  else x.drawImage(v.image,...dst);
+ }else x.drawImage(imageWithMap(layer),...dst);
 }
 function frameSelection(){
  const layers=selectedLayers();
@@ -4268,13 +4349,17 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
  const entries=new Map([['mimetype',btEncode.encode(BTZ_TYPE)]]),assets=new Map(),defs={},modes={};let assetSize=0;
  async function asset(src){
   if(assets.has(src))return assets.get(src);
-  const blob=typeof src==='string'?await (await fetch(src)).blob():await toBlob(src,'image/png');
+  const blob=src instanceof Blob?src:typeof src==='string'?await (await fetch(src)).blob():await toBlob(src,'image/png');
   const bytes=new Uint8Array(await blob.arrayBuffer()),path='assets/'+await btHash(bytes);
   if(!entries.has(path)){assetSize+=bytes.length;btCheck(assetSize<BTZ_LIMIT);entries.set(path,bytes)}assets.set(src,path);return path;
  }
  async function layer(l){
   const obj=btPlain(l);
   if(l.img)obj.asset=await asset(l.url||l.img);
+  if(vectors.has(l.img)){
+   const v=vectors.get(l.img);obj.svg=await asset(v.file);
+   if(v.rect)obj.svgRect=JSON.stringify(v.rect);
+  }
   if(l.bk)obj.erased=await asset(l.bk);
   if(l.pattern&&Object.hasOwn(textileTiles,l.pattern))defs[l.pattern]=textileTiles[l.pattern];
   return obj;
@@ -4296,7 +4381,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.12.98',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.13.2',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
@@ -4339,6 +4424,7 @@ async function btUnpack(file,importCut=null){
   }
   tiles[id]=t;
  }
+ const restoredVectors=new Map();
  async function image(path){
   if(images.has(path))return images.get(path);
   btCheck(/^assets\/[a-f0-9]{64}$/.test(path));
@@ -4355,6 +4441,23 @@ async function btUnpack(file,importCut=null){
   if(l.id)maxLayer=Math.max(maxLayer,+l.id.slice(1)||0);
   if(l.groupId)maxGroup=Math.max(maxGroup,l.groupId);
   if(raw.asset)Object.assign(l,await image(raw.asset));
+  if(raw.svg){
+   btCheck(l.img&&/^assets\/[a-f0-9]{64}$/.test(raw.svg));
+   if(!restoredVectors.has(raw.svg)){
+    const bytes=await read(raw.svg);
+    btCheck('assets/'+await btHash(bytes)===raw.svg,'SVG danificado.');
+    restoredVectors.set(raw.svg,await readVector(new Blob([bytes],{type:'image/svg+xml'})));
+   }
+   // Prévias idênticas podem pertencer a vetores diferentes.
+   const rect=raw.svgRect?JSON.parse(raw.svgRect):null;
+   if(rect!=null)btCheck(Array.isArray(rect)&&rect.length===4&&rect.every(n=>Number.isFinite(n)&&n>=0&&n<=4096.01)&&rect[2]>0&&rect[3]>0);
+   const key=raw.asset+':'+raw.svg+':'+(rect||'');
+   if(!images.has(key)){
+    const img=l.img.cloneNode();await img.decode();
+    vectors.set(img,{...restoredVectors.get(raw.svg),rect});images.set(key,{img,url:l.url});
+   }
+   Object.assign(l,images.get(key));
+  }
   if(raw.erased){
    if(!erasedImages.has(raw.erased)){
     const {img}=await image(raw.erased),canvas=document.createElement('canvas');
@@ -4958,6 +5061,12 @@ listRecent();
     c.height=Math.max(1,Math.min(source.height-y,Math.round(rect.h*source.height)));
    }
    c.getContext('2d').drawImage(source,x,y,c.width,c.height,0,0,c.width,c.height);
+   const vector=vectors.get(source);
+   if(vector){
+    const [sx,sy,sw,sh]=vector.rect||[0,0,vector.image.naturalWidth,vector.image.naturalHeight];
+    const rx=sw/source.width,ry=sh/source.height;
+    vectors.set(c,{...vector,rect:[sx+x*rx,sy+y*ry,c.width*rx,c.height*ry]});
+   }
    const url=c.toDataURL();
    const dx=((x+c.width/2)/source.width-.5)*layer.iw*scaleX(layer),dy=((y+c.height/2)/source.height-.5)*layer.ih*scaleY(layer),angle=layer.rot*Math.PI/180;
    pushH(true);
