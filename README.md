@@ -2,10 +2,10 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.12.96**  
+**Versão atual · Beta 0.13.4**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
-![Arte do Ranma no gabarito de coração com guias e painel de camadas](docs/imagens/editor-camadas.webp)
+![Folha A4 organizada com seis bottons e duas artes diferentes, painel de peças e botões de resolução](docs/imagens/folha-a4.webp)
 
 [Guia rápido](#guia-rápido) · [Funcionalidades](#funcionalidades) · [Do arquivo à peça pronta](#do-arquivo-à-peça-pronta) · [Guias do gabarito](#guias-do-gabarito) · [Ajuda e feedback](#ajuda-e-feedback) · [Termos de uso](#termos-de-uso) · [Últimas atualizações](#últimas-atualizações)
 
@@ -14,14 +14,14 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
 2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
 3. Posicione a arte e acompanhe as guias. Deixe o assunto principal dentro da área segura e, no modo Silhouette, estenda o fundo até a sangria.
-4. Escolha a quantidade de cópias digitando o número ou usando os botões **−** e **+**. Clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha.
+4. Escolha a quantidade de cópias digitando o número ou usando os botões **−** e **+**. Clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha e escolha **600 dpi (padrão)** ou **800 dpi (qualidade)**.
 5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa, que deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
 <details>
 <summary>Ver as telas de início e configuração</summary>
 
-![Tela inicial com Novo botton, Abrir, Continuar edição e Recentes](docs/imagens/tela-inicial.webp)
+![Tela inicial com Novo botton, Abrir, Recuperar rascunho e Recentes](docs/imagens/tela-inicial.webp)
 
 Na tela inicial, **Novo botton** começa um arquivo. **Abrir** carrega um trabalho salvo.
 
@@ -40,9 +40,11 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 - **Abrir** carrega um arquivo de trabalho `.btz`. Em **Recentes**, clique na miniatura para reabrir ou no **×** para retirar a entrada do histórico.
 - **Arquivo** reúne o nome do arquivo, **Abrir**, **Salvar** e **Salvar uma cópia**. Na tela de impressão também há um botão para salvar uma cópia sem sair da folha.
 - Ao voltar ao início com alterações pendentes, o app oferece a opção de salvar. Se uma sessão for interrompida e houver um rascunho disponível, use **Recuperar rascunho** na tela inicial. O rascunho fica nos dados locais do navegador. Guarde o `.btz` para levar o trabalho a outro computador ou preservá-lo ao limpar esses dados.
-- **Importar de outro projeto**, disponível em **Arte** e **Impressão**, permite reunir trabalhos salvos em uma mesma folha, preservando as camadas editáveis das artes importadas.
+- **Importar de outro arquivo**, disponível em **Arte** e **Impressão**, permite reunir trabalhos salvos em uma mesma folha, preservando as camadas editáveis das artes importadas.
 
 ### Edição em camadas
+
+![Composição da Sailor Moon ampliada a 259%, com guias e painel de camadas](docs/imagens/editor-camadas.webp)
 
 | Quero… | Como fazer |
 |---|---|
@@ -59,11 +61,18 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 <details>
 <summary>Ver um exemplo de padrão personalizado</summary>
 
-![Estampa floral aplicada no gabarito, com controles de repetição, ângulo e cores](docs/imagens/padrao-floral.webp)
+![Padrão diagonal coral aplicado no gabarito e galeria de padrões clássicos, xadrezes e florais](docs/imagens/padroes.webp)
 
 </details>
 
-O controle de zoom amplia a visualização para ajustes finos. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto. Ao colar uma imagem com menos de 1.000 px em alguma dimensão, o editor avisa sobre a resolução para você conferir a nitidez.
+O controle de zoom amplia a visualização para ajustes finos. A prévia adapta sua resolução ao zoom e à densidade da tela, com um limite de memória para manter a edição leve. Ao clicar novamente na arte, a barra de zoom se recolhe. As guias também podem ser ocultadas em conjunto.
+
+### Qualidade das artes e importação vetorial
+
+- Abra um SVG em **Carregar arte** ou cole diretamente do Illustrator com `Ctrl + V`. Quando o navegador disponibiliza o SVG e uma imagem rasterizada, o aplicativo prioriza o SVG.
+- O SVG original é preservado no arquivo `.btz` e utilizado na renderização, inclusive após recortes. Ajustes de pixels e borracha exigem rasterização.
+- Para imagens rasterizadas, o editor informa a resolução efetiva em PPI no tamanho atual da camada e emite um aviso quando a imagem colada está abaixo da resolução selecionada. Imagens de baixa resolução não ganham detalhes apenas por serem impressas a 600 ou 800 dpi.
+- Se o navegador disponibilizar somente PNG ou outra imagem em pixels na colagem, exporte o SVG pelo Illustrator e importe o arquivo diretamente para preservar o vetor. Imagens rasterizadas incorporadas a um SVG dependem da própria resolução. A folha final é renderizada em pixels na resolução de saída escolhida.
 
 ### Fontes do sistema
 
@@ -75,19 +84,24 @@ A disponibilidade desse recurso depende do navegador e das permissões da págin
 
 **Já tem várias artes prontas?** Use **Arte → Importar artes em lote** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
 
-**Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro projeto**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
+**Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro arquivo**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
 
-![Folha A4 com três cópias e painel Peças com controles de quantidade, impressão e exportação](docs/imagens/folha-a4.webp)
+Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Na seção **Resolução**, clique no botão desejado. A escolha é sincronizada com a impressão direta, a folha de teste e a exportação, e fica memorizada no navegador.
 
-Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Em **Exportar**, escolha a folha, a resolução (300, 400, 450 ou 600 dpi) e o formato.
+| Resolução | Folha A4 em pixels | Uso |
+|---|---|---|
+| **600 dpi (padrão)** | 4961 × 7016 | Produção de bottons em alta qualidade. |
+| **800 dpi (qualidade)** | 6614 × 9354 | Artes detalhadas com resolução de origem suficiente. |
+
+Em **Exportar**, escolha a folha, o formato e a resolução.
 
 ![Janela Exportar folha com formatos PNG, JPEG, BMP e PDF, marcas da Silhouette e exportação de contornos em SVG](docs/imagens/exportar-folha.webp)
 
 | Saída | Quando usar |
 |---|---|
 | **PNG / JPEG** | Uma imagem RGB da folha. PNG preserva detalhes sem perdas. JPEG permite escolher a qualidade. |
-| **BMP** | Folha RGB de 24 bits sem compressão, com a resolução escolhida gravada no arquivo. Uma A4 a 300 dpi ocupa cerca de 26 MB. |
-| **PDF** | Uma folha ou todas em um arquivo. Permite RGB ou CMYK. A saída CMYK usa DeviceCMYK sem perfil ICC. |
+| **BMP** | Folha RGB de 24 bits sem compressão, com a resolução escolhida gravada no arquivo. Uma A4 a 600 dpi ocupa cerca de 104 MB e a 800 dpi, 186 MB (valores aproximados). |
+| **PDF** | Uma folha ou todas em um arquivo. Permite RGB ou CMYK. A saída contém as artes rasterizadas na resolução selecionada. A saída CMYK usa DeviceCMYK sem perfil ICC. |
 | **Exportar contornos de corte** | Baixa um **SVG A4 da folha selecionada**, em tamanho real, com uma curva por espaço ocupado. Use para levar os contornos ao seu software de corte. Baixe a folha impressa separadamente. |
 | **Folha de teste** | PDF A4 com uma peça e uma régua de 50 mm para conferir a escala. |
 
@@ -97,38 +111,25 @@ Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−**
 
 ## Do arquivo à peça pronta
 
-O mesmo projeto do Ranma mostrado no editor foi impresso, cortado e montado na prensa Mecolour.
-
 ### Confira a escala antes de imprimir o lote
 
 Em **Impressão → Folha de teste**, gere o PDF com uma peça. Imprima em A4, em **tamanho real (100%)**, e confira com uma régua a distância entre o primeiro e o último traço. Ela deve ser de **50 mm**.
 
-| Folha de teste impressa | Medição com régua |
-| :---: | :---: |
-| <img src="docs/imagens/folha-de-teste-impressa.webp" alt="Folha de teste impressa com uma arte e a escala de 50 mm no rodapé" width="300"> | <img src="docs/imagens/conferencia-com-regua.webp" alt="Régua metálica alinhada aos traços impressos para conferir a escala" width="300"> |
+![PDF da folha de teste com arte da Sailor Moon, marcas de registro e régua de 50 mm](docs/imagens/folha-de-teste.webp)
 
 ### Imprima com as marcas e confira o corte
 
-No modo Silhouette, use **Imprimir → Sim, com marcas**. Nas configurações do navegador, confira **A4**, **margens Nenhuma** e **escala 100%**. Antes de enviar o corte, confira se os contornos estão alinhados às posições das artes na folha.
+No modo Silhouette, use **Imprimir → Sim, com marcas**. Nas configurações do navegador, confira **A4**, **margens Nenhuma** e **escala 100%**. Antes de enviar o corte, confira se os contornos estão alinhados às posições das artes na folha. No corte manual, use as linhas de tesoura quando necessário.
 
-| Folha A4 com marcas de registro | Peças após o corte |
+### Conferência física do gabarito
+
+As fotos abaixo mostram um botton de teste montado com as guias impressas de propósito, para visualizar como as áreas do gabarito se comportam na frente e na lateral da peça após a prensagem.
+
+| Vista frontal | Vista lateral |
 | :---: | :---: |
-| <img src="docs/imagens/folha-com-marcas.webp" alt="Folha A4 impressa com seis corações e as três marcas de registro da Silhouette" width="300"> | <img src="docs/imagens/pecas-recortadas.webp" alt="Corações recortados na base de corte enquanto o excesso de papel é retirado" width="300"> |
+| <img src="docs/imagens/botton-teste-frente.webp" alt="Botton de teste Nerdverso montado, com guias amarela e verde visíveis na frente" width="320"> | <img src="docs/imagens/botton-teste-lateral.webp" alt="Vista lateral do botton de teste com a guia laranja na borda" width="320"> |
 
-<details>
-<summary>Ver a prévia de impressão e a conferência do SVG</summary>
-
-![Prévia do navegador com seis peças, marcas de registro, papel A4 e margens Nenhuma](docs/imagens/previa-impressao.webp)
-
-![Detalhe do contorno SVG sobreposto ao gabarito no Silhouette Studio, junto à marca de registro](docs/imagens/svg-sobreposto-silhouette.webp)
-
-</details>
-
-### Da prensa ao botton acabado
-
-| Peça na matriz | Botton montado |
-| :---: | :---: |
-| <img src="docs/imagens/peca-na-prensa.webp" alt="Arte encaixada na matriz de coração da prensa Mecolour" width="300"> | <img src="docs/imagens/botton-pronto.webp" alt="Botton de coração com a arte do Ranma, mostrado de frente após a montagem" width="300"> |
+Essas guias são referências para a montagem da arte. Elas não aparecem normalmente na impressão final. Faça uma peça de teste para conferir o resultado com os seus equipamentos e materiais.
 
 ## Guias do gabarito
 
@@ -232,14 +233,15 @@ Aplicação gratuita, desenvolvida e voltada para a comunidade.
 
 ## Últimas atualizações
 
-### Beta 0.12.96 — Termos de uso
+### Beta 0.13.4 — Impressão em alta resolução
 
-- Aviso de primeiro acesso com aceite dos termos e leitura integral dentro do aplicativo.
-- Consulta permanente pelo rodapé e pela janela **Quem fez o app**.
-- Termos disponíveis também neste README.
+- 600 dpi como padrão e 800 dpi como opção de qualidade em impressão direta, exportação e folha de teste.
+- Botões de resolução na aba **Impressão**, com seleção sincronizada com as demais janelas e memorização da última escolha.
+- Interface simplificada, sem o aviso de consumo de memória ao selecionar 800 dpi.
 
-### Beta 0.12.95 — Edição direta de texto
+### Beta 0.13.1 — Preservação da qualidade original e visualização
 
-- Edição de texto por duplo clique diretamente no gabarito, com um campo sobre a camada selecionada e sincronização com a caixa lateral.
-- Use `Enter` para inserir uma quebra de linha e `Esc`, `Ctrl + Enter` ou um clique fora do campo para concluir a edição. Para desfazer a edição após sair do campo, use `Ctrl + Z`.
-- Textos curvos ou espelhados são exibidos em formato legível durante a digitação e recuperam sua aparência ao finalizar. Camadas bloqueadas continuam protegidas.
+- Prioridade para SVG ao colar artes do Illustrator, preservação do original no `.btz` e renderização na resolução de saída.
+- Prévia com resolução adaptativa ao zoom e à densidade da tela (introduzida na 0.12.99).
+- Revisão dos limites de resolução dos ajustes de imagem, da borracha e da importação de PDF.
+- Indicação da resolução efetiva das imagens e avisos de baixa resolução.
