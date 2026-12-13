@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.13.4</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.13.6</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -668,7 +668,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div class="hero"><svg id="mini" viewBox="-4 -4 215.7 197.25" aria-hidden="true"></svg><p><b>Guia rápido</b>Toque em uma linha abaixo para ver onde ela fica no botton.</p></div>
 <h3>O que cada linha significa</h3>
 <button class="line so" data-k="bleed" style="--c:#ff1a1a"><b>Vermelha: sangria</b><span>Até onde a arte deve chegar, para não sobrar filete branco após o corte.</span></button>
-<button class="line" data-k="cut" style="--c:#111"><b>Preta: corte</b><span><span class="so">A Silhouette Studio corta aqui. </span><span class="mo">Corte com a tesoura nesta linha. </span>É o formato final do botton.</span></button>
+<button class="line" data-k="cut" style="--c:#111"><b>Preta: corte</b><span><span class="so">A Silhouette corta o papel nesta linha.</span><span class="mo">Recorte o papel nesta linha com a tesoura.</span></span></button>
 <button class="line" data-k="risk" style="--c:#ff6a00"><b>Laranja: área de risco</b><span>Marca a lateral do botton e a dobra do papel. O que passar daqui vai para a lateral.</span></button>
 <button class="line" data-k="safe" style="--c:#f5c400"><b>Amarela: área segura</b><span>O topo do botton. Textos e elementos importantes ficam dentro dela.</span></button>
 <button class="line" data-k="vis" style="--c:#00d000"><b>Verde: área visível</b><span>O foco do topo. Centralize aqui o ponto principal da arte.</span></button>
@@ -676,7 +676,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div class="tips">
 <div class="tip"><i></i><span>Para aproveitar a resolução escolhida, use SVG ou imagens com 600 ou 800 ppi no tamanho final. <span class="so">O gabarito mede cerca de 73 × 67 mm com a sangria.</span><span class="mo">O gabarito mede cerca de 70 × 64 mm.</span></span></div>
 <div class="tip"><i></i><span>Fundo preenchido até a <span class="so">sangria</span><span class="mo">linha preta</span> evita bordas brancas.</span></div>
-<div class="tip"><i></i><span>Arte do Illustrator? Exporte em SVG ou PDF: fica nítida em qualquer tamanho. Colar a imagem copiada costuma sair em baixa resolução.</span></div>
+<div class="tip"><i></i><span>Ao colar do Illustrator, confira se aparece “SVG · vetor preservado” em Arte. Se a imagem ficar pixelada, exporte em SVG e use Carregar arte. Ao abrir um PDF, o app transforma a primeira página em imagem.</span></div>
 <div class="tip"><i></i><span>As linhas são só guias e não farão parte da arte salva.</span></div></div>
 <h3>Atalhos</h3>
 <h4>Camadas</h4><dl class="shortcutList"><div><dt><kbd>Setas</kbd></dt><dd>Mover a seleção</dd></div><div><dt><kbd>Shift + setas</kbd></dt><dd>Mover em passos maiores</dd></div><div><dt><kbd>+ ou −</kbd></dt><dd>Ajustar tamanho</dd></div><div><dt><kbd>[ ou ]</kbd></dt><dd>Girar 1°</dd></div><div><dt><kbd>Ctrl + G</kbd></dt><dd>Agrupar seleção</dd></div><div><dt><kbd>Ctrl + Shift + G</kbd></dt><dd>Desagrupar</dd></div><div><dt><kbd>Alt + arrastar</kbd></dt><dd>Duplicar camada</dd></div><div><dt><kbd>Delete</kbd></dt><dd>Excluir camada selecionada</dd></div></dl><h4>Visualização</h4><dl class="shortcutList"><div><dt><kbd>Espaço + arrastar</kbd></dt><dd>Mover a tela</dd></div><div><dt><kbd>Ctrl + roda</kbd></dt><dd>Ajustar zoom</dd></div><div><dt><kbd>Ctrl + 0</kbd></dt><dd>Restaurar zoom de 100%</dd></div></dl><h4>Arquivo e edição</h4><dl class="shortcutList"><div><dt><kbd>Ctrl + O</kbd></dt><dd>Abrir arquivo</dd></div><div><dt><kbd>Ctrl + S</kbd></dt><dd>Abrir opções de salvamento</dd></div><div><dt><kbd>Ctrl + V</kbd></dt><dd>Colar imagem</dd></div><div><dt><kbd>Ctrl + Z</kbd></dt><dd>Desfazer</dd></div><div><dt><kbd>Ctrl + Y</kbd></dt><dd>Refazer</dd></div></dl>
@@ -702,12 +702,12 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div class="al info" style="display:block"><span id="xinfo"></span></div>
 <p class="lbl" style="margin:10px 0 6px">Imprimir direto: no diálogo do navegador, use escala 100% (tamanho real) e margens "Nenhuma", para as marcas e os cortes ficarem no lugar certo.</p>
 </div><div class="mfoot"><button class="soft tipb up" id="bPrintM" data-tip="Imprimir direto, sem salvar arquivo"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimir agora</button><button class="btn shine" id="bGo">Exportar arquivo</button></div></div></div>
-<div class="pg tut" id="pp2" hidden><div class="helpFeedback"><a class="soft feedbackLink" data-feedback="help" href="https://forms.gle/VfTTFaaRtmxwpC6M7" target="_blank" rel="noopener noreferrer">Enviar feedback <span aria-hidden="true">↗</span></a></div><div class="tips"><div class="tip"><i></i><span>Cada arte enviada do gabarito aparece aqui como uma peça. Use + e − para mudar quantas cópias vão para a folha.</span></div><div class="tip"><i></i><span>Toque em uma arte na folha e depois em outro espaço para trocar de lugar. O × remove só aquela cópia.</span></div><div class="tip"><i></i><span>Cada folha tem <b id="hSpp">6</b> espaços. Novas folhas são criadas sozinhas.</span></div><div class="tip"><i></i><span><b>Organizar</b> preenche os espaços vazios que sobram quando você remove cópias e agrupa as cópias de cada arte, uma depois da outra.</span></div><div class="tip"><i></i><span>O lápis reabre a peça no gabarito para ajustar e atualizar na folha.</span></div><div class="tip"><i></i><span>Os contornos tracejados dos espaços vazios são só guia e não ficam na impressão.</span></div><div class="tip"><i></i><span><b>Imprimir</b> manda as folhas direto para a impressora, sem exportar. No diálogo, use escala 100% e margens "Nenhuma".</span></div><div class="tip"><i></i><span>Ao imprimir, o app pergunta se você quer as <b>marcas de registro</b> (corte na Silhouette) ou as <b>linhas de tesoura</b> (corte manual).</span></div></div><div class="comm-slot"></div></div>
+<div class="pg tut" id="pp2" hidden><div class="helpFeedback"><a class="soft feedbackLink" data-feedback="help" href="https://forms.gle/VfTTFaaRtmxwpC6M7" target="_blank" rel="noopener noreferrer">Enviar feedback <span aria-hidden="true">↗</span></a></div><div class="tips"><div class="tip"><i></i><span>Cada arte enviada do gabarito aparece aqui como uma peça. Clique no número de cópias, digite a quantidade e pressione Enter. Você também pode usar os botões + e −.</span></div><div class="tip"><i></i><span>Toque em uma arte na folha e depois em outro espaço para trocar de lugar. O × remove só aquela cópia.</span></div><div class="tip"><i></i><span>Cada folha tem <b id="hSpp">6</b> espaços. Novas folhas são criadas sozinhas.</span></div><div class="tip"><i></i><span><b>Organizar</b> preenche os espaços vazios que sobram quando você remove cópias e agrupa as cópias de cada arte, uma depois da outra.</span></div><div class="tip"><i></i><span>O lápis reabre a peça no gabarito para ajustar e atualizar na folha.</span></div><div class="tip"><i></i><span>Os contornos tracejados dos espaços vazios são só guia e não ficam na impressão.</span></div><div class="tip"><i></i><span><b>Imprimir</b> manda as folhas direto para a impressora, sem exportar. No diálogo, use escala 100% e margens "Nenhuma".</span></div><div class="tip"><i></i><span>Ao imprimir, o app pergunta se você quer as <b>marcas de registro</b> (corte na Silhouette) ou as <b>linhas de tesoura</b> (corte manual).</span></div></div><div class="comm-slot"></div></div>
 <div class="foot"><div class="field" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:0"><span id="sheetDpiLabel">Resolução</span><div id="sheetDpi" class="chips" role="group" aria-labelledby="sheetDpiLabel" style="flex:1;min-width:0;margin:0"><button type="button" data-dpi="600" class="on" aria-pressed="true" title="Resolução padrão">600 dpi<small>(padrão)</small></button><button type="button" data-dpi="800" aria-pressed="false">800 dpi<small>(qualidade)</small></button></div></div><button class="soft" id="bPrintSave">Salvar uma cópia</button><button class="soft" id="bPrint"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>Imprimir</button><button class="soft" id="bProof">Folha de teste</button><button class="btn shine" id="bExp">Exportar</button></div></div></aside></div>
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.13.4</div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.13.6</div>
 <div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a><button type="button" id="homeTerms">Termos de uso</button></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o arquivo antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
@@ -856,6 +856,9 @@ function draw(){
  const L=cur(),empty=!hasDesign(st);
  TRANSFORMS.forEach(id=>$(id).disabled=!L||layerLocked(L)||!!st.multi?.length||!!activeGroupId());syncNumber($('sc'));syncNumber($('rt'));
  $('bDrop').disabled=empty;
+ $('eRes').disabled=layerLocked(L);
+ $('oT').inert=layerLocked(L);
+ $('elEditor').inert=layerLocked(L);
  if(st)st.dirty=true;
  if(empty){
   closeC();if(pick)setPick(false);
@@ -867,7 +870,7 @@ function draw(){
  }
  paint();selUI();lyUI();colorUI();gradientUI();patternUI();elementUI();
  if(!cp.hidden)cSync();
- dzSet(isImg(cur())?cur():st?.img?st:st?.ov?.find(isImg));
+ refreshArtInfo();
  $('bgr').setAttribute('fill',st?.bg||'none');
  if(L){
   setRangeValue('sc',Math.round(L.s/bs(L)*100));
@@ -928,11 +931,21 @@ function analyze(){
  // sangria
  const mn=CM=='man';if(pct>=99.5)L.push(['ok',mn?'Área de corte coberta':'Sangria coberta','A arte preenche toda a '+(mn?'forma de corte.':'linha vermelha.')]);
  else L.push(['warn',mn?'A arte não cobre toda a área de corte':'A arte não cobre toda a sangria','Aumente a arte ou use "'+(mn?'Preencher área de corte':'Preencher sangria')+'" para evitar '+(mn?'partes brancas na borda.':'filetes brancos.')]);
- if(!st.img||!layerVisible(st,st)){render(L,pct);return}
- // resolução
- const dpi=effectiveDpi(st);
- if(dpi===Infinity)L.push(['ok','SVG preservado','O desenho é renderizado no tamanho de saída. Imagens incorporadas dependem da resolução original.']);
- else L.push([dpi>=outputDpi?'ok':dpi>=180?'warn':'err',dpi>=outputDpi?'Resolução boa':'Abaixo de '+outputDpi+' ppi','Cerca de '+Math.round(dpi)+' ppi neste tamanho. Para mais detalhes, use uma imagem maior ou reduza a camada.']);
+ // Verifica também imagens sobrepostas e ignora grupos ocultos.
+ const images=layerStack(st).filter(l=>isImg(l)&&!l.emptyFrame&&layerVisible(st,l)&&l.op!==0&&groupStyle(st,l.groupId)?.op!==0);
+ let dpi=Infinity,lowest;
+ for(const image of images){
+  const value=effectiveDpi(image);
+  if(value<dpi){dpi=value;lowest=image}
+ }
+ if(lowest){
+  const label=document.createElement('span');
+  label.textContent=(lowest.name||'Imagem')+(lowest.id?' ('+lowest.id+')':'');
+  const low=dpi<outputDpi;
+  L.push([!low?'ok':dpi>=180?'warn':'err',low?'Abaixo de '+outputDpi+' ppi':'Resolução boa',
+   label.innerHTML+' · '+Math.round(dpi)+' ppi neste tamanho.'+(low?' Reduza a camada ou use uma imagem maior.':'')]);
+ }else if(images.length)L.push(['ok','SVG preservado','O desenho é renderizado no tamanho de saída. Imagens incorporadas dependem da resolução original.']);
+ if(!images.includes(st)){render(L,pct);return}
  // segurança
  if(st.alpha){const q=out/Math.max(1,cov)*100;
   if(sn===0)L.push(['warn','Arte fora do gabarito','Nenhuma parte visível da arte está dentro da sangria.']);
@@ -1472,6 +1485,18 @@ function blendSurface(x,surface,mode,opacity){
  }
  x.save();x.resetTransform();x.globalCompositeOperation='source-over';x.globalAlpha=mode==='dissolve'?1:opacity;x.drawImage(surface,0,0);x.restore();
 }
+// Compõe fundo e desenho juntos antes de aplicar a opacidade da camada.
+function paintPatternLayer(x,L){
+ const t=x.getTransform(),w=Math.hypot(t.a,t.b)*W,h=Math.hypot(t.c,t.d)*H;
+ const k=Math.min(1,4096/Math.max(w,h),Math.sqrt(6000000/(w*h)));
+ const c=document.createElement('canvas');
+ c.width=Math.max(1,Math.ceil(w*k));c.height=Math.max(1,Math.ceil(h*k));
+ const g=c.getContext('2d');
+ g.scale(c.width/W,c.height/H);g.translate(W/2,H/2);
+ drawPattern(g,L,W,H);
+ x.drawImage(c,-W/2,-H/2,W,H);
+ c.width=c.height=0;
+}
 let blendLayerCanvas;
 function drawL(x,L){
  if(L.vis===false)return;
@@ -1491,7 +1516,10 @@ function drawLayerContent(x,L,mode,opacity){x.save();x.globalAlpha*=opacity;x.gl
  if(isImg(L))drawImageLayer(x,L);
  else if(L.t=='text')drawText(x,L);
  else if(L.t==='element')drawElement(x,L);
- else if(L.t==='pattern')drawPattern(x,L,W,H);
+ else if(L.t==='pattern'){
+  if(x.globalAlpha===1&&mode==='source-over')drawPattern(x,L,W,H);
+  else if(x.globalAlpha>0)paintPatternLayer(x,L);
+ }
  else if(L.t==='solid'){x.fillStyle=L.col;x.fillRect(-W/2,-H/2,W,H)}
  else if(L.t==='grad'){x.fillStyle=positionedGradient(x,gradientSpec(L),W,H);x.fillRect(-W/2,-H/2,W,H)}
  x.restore()}
@@ -1554,7 +1582,11 @@ function paint(resizing=false,refine=false){
  },150);
  const w=Math.round((W+24)*k),h=Math.round((H+24)*k);
  if(c.width!=w||c.height!=h){c.width=w;c.height=h}const x=c.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,w,h);if(!st)return;
- x.setTransform(k,0,0,k,12*k,12*k);x.imageSmoothingQuality='high';x.globalAlpha=.25;drawDoc(x,st,false);x.globalAlpha=1;x.save();x.clip(new Path2D(P.mask));drawDoc(x,st);x.restore();
+ x.setTransform(k,0,0,k,12*k,12*k);x.imageSmoothingQuality='high';
+ const mask=new Path2D(P.mask),outside=new Path2D(mask);
+ outside.rect(-12,-12,bw,bh);
+ x.save();x.clip(outside,'evenodd');x.globalAlpha=.25;drawDoc(x,st,false);x.restore();
+ x.save();x.clip(mask);drawDoc(x,st);x.restore();
  if(cropLayer&&cur()===cropLayer&&mode==='edit'){
   const l=cropLayer,g=photoBox(l);x.fillStyle='rgba(244,246,249,.72)';x.fillRect(-12,-12,W+24,H+24);
   x.save();transformLayer(x,l);x.globalAlpha=.35;x.drawImage(imageWithMap(l),g.x-g.w/2,g.y-g.h/2,g.w,g.h);
@@ -1782,7 +1814,10 @@ function bakeAdj(L,full){const a=L.adj;if(!adjOn(a)){L.ab=null;return}const s=L.
  for(let i=0;i<256;i++){let v=Math.pow(Math.pow(i/255,2.2)*ex,1/2.2);
   if(ct){const u=Math.min(1,Math.max(0,v)),hf=t=>(1-ct)*.5*(t*t*t-2*t*t+t)+(3*t*t-2*t*t*t)*.5+(1+ct)*.5*(t*t*t-t*t);v=u<=.5?hf(u*2):1-hf((1-u)*2)}
   lut[i]=Math.round(v*255)}
- const hu=g('hu')/360,sa=g('sa')/100,li=g('li')/100,hs=hu||sa||li,d=x.getImageData(0,0,c.width,c.height),p=d.data;
+ const hu=g('hu')/360,sa=g('sa')/100,li=g('li')/100,hs=hu||sa||li;
+ // Faixas pequenas evitam uma segunda cópia integral da imagem em memória.
+ for(let y=0;y<c.height;y+=128){
+ const d=x.getImageData(0,y,c.width,Math.min(128,c.height-y)),p=d.data;
  for(let i=0;i<p.length;i+=4){let r=lut[p[i]],g2=lut[p[i+1]],b=lut[p[i+2]];
   if(hs){r/=255;g2/=255;b/=255;if(li>0){r+=(1-r)*li;g2+=(1-g2)*li;b+=(1-b)*li}else if(li<0){r*=1+li;g2*=1+li;b*=1+li}
    const M=Math.max(r,g2,b),N=Math.min(r,g2,b),l=(M+N)/2,dd=M-N;let h=0,s=0;
@@ -1790,19 +1825,21 @@ function bakeAdj(L,full){const a=L.adj;if(!adjOn(a)){L.ab=null;return}const s=L.
    h=(h+hu+1)%1;s=sa>0?Math.min(1,s/Math.max(.002,1-sa)):s*(1+sa);
    const q=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return(l-q*Math.max(-1,Math.min(k-3,9-k,1)))*255};r=f(0);g2=f(8);b=f(4)}
   p[i]=r;p[i+1]=g2;p[i+2]=b}
- x.putImageData(d,0,0);L.ab=c}/*ENDADJ*/
+ x.putImageData(d,0,y);
+ }
+ L.ab=c}/*ENDADJ*/
 $('adjc').innerHTML=AD.map(([key,label,min,max,step,value])=>`<div class="field"><div class="row"><span class="lbl">${label}</span><span class="num-value"><input type="number" data-range="adj_${key}" aria-label="${label}"></span></div><input type="range" id="adj_${key}" data-k="${key}" min="${min}" max="${max}" step="${step}" value="${value}" aria-label="${label}" disabled></div>`).join('')+'<button class="soft" id="adjR" disabled>Zerar ajustes de cor</button>';
 function adjUI(){
- const L=st&&cur(),on=!!L&&isImg(L);
+ const L=st&&cur(),on=!!L&&isImg(L)&&!layerLocked(L);
  for(const [key,,,,,value] of AD){
   $('adj_'+key).disabled=!on;
   setRangeValue('adj_'+key,L?.adj?.[key]??value);
  }
  $('adjR').disabled=!on||!adjOn(L.adj);
 }
-$('adjc').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const L=cur();pushH();L.adj={...L.adj,[k]:+e.target.value};bakeAdj(L,false);draw()};
-$('adjc').onchange=e=>{if(!e.target.dataset.k)return;bakeAdj(cur(),true);draw()};
-$('adjR').onclick=()=>{const L=cur();pushH(true);L.adj=null;L.ab=null;draw()};
+$('adjc').oninput=e=>{const k=e.target.dataset.k;if(!k)return;const L=cur();if(layerLocked(L))return;pushH();L.adj={...L.adj,[k]:+e.target.value};bakeAdj(L,false);draw()};
+$('adjc').onchange=e=>{if(!e.target.dataset.k||layerLocked(cur()))return;bakeAdj(cur(),true);draw()};
+$('adjR').onclick=()=>{const L=cur();if(layerLocked(L))return;pushH(true);L.adj=null;L.ab=null;draw()};
 /* contornos e sombra do texto */
 const TEXT_GEOMETRY={tArc:['arc',0],tSpacing:['tracking',0],tLeading:['leading',120]};
 const TEXT_RANGES={tSk:['sk',0],tSki:['ski',0],tSb:['shb',0],tSd:['shd',0],tSa:['sha',45]};
@@ -1812,7 +1849,7 @@ for(const [id,[key,fallback]] of Object.entries(TEXT_GEOMETRY)){
  let editLayer=null;
  range.oninput=()=>{
   const layer=cur(),value=+range.value;
-  if(layer?.t!=='text'||(layer[key]??fallback)===value)return;
+  if(layer?.t!=='text'||layerLocked(layer)||(layer[key]??fallback)===value)return;
   if(editLayer!==layer)pushH(true);
   editLayer=layer;
   layer[key]=value;draw();
@@ -1934,7 +1971,7 @@ function addL(o,bottom=false){pushH(true);st??=newComposition();Object.assign(o,
 $('lSolid').onclick=()=>addL({t:'solid',name:'Cor sólida',col:paletteColor},true);
 const addText=()=>addL({t:'text',name:'Texto',txt:'Seu texto',ff:'Segoe UI',fs:22,col:'#111111',b:0,i:0,al:'center'}),addGrad=()=>addL({t:'grad',name:'Degradê',c1:'#ff4d8d',c2:'#6d28d9',ang:90,kind:'lin',fade:0});
 function rmL(L){
- if(groupLocked(L))return;
+ if(layerLocked(L))return;
  if(L===st)return;
  const index=ovs().indexOf(L);
  if(index<0)return;
@@ -2041,8 +2078,10 @@ function lyUI(){
  $('layerActions').hidden=!!id;
  if(!sel){e.innerHTML='<div class="empty">Adicione texto, imagem, cor sólida, degradê ou elemento.</div>';lsig='';return}
  const order=layerStack(st),index=order.indexOf(sel);
- $('lUp').disabled=$('lFront').disabled=index===order.length-1;
- $('lDn').disabled=$('lBack').disabled=index===0;
+ const protectedLayer=layerLocked(sel);
+ $('lyOp').disabled=$('lyBm').disabled=protectedLayer;
+ $('lUp').disabled=$('lFront').disabled=protectedLayer||index===order.length-1;
+ $('lDn').disabled=$('lBack').disabled=protectedLayer||index===0;
  const rows=[...order].reverse();
  const sg=JSON.stringify(rows.map(o=>[layerId(o),o.url,o.vis,layerLocked(o),o.t,o.groupId,o.t==='solid'?o.col:null]));
  const style=id?groupStyle(st,id):sel;
@@ -2058,10 +2097,10 @@ function lyUI(){
   const visibility=visible?'Ocultar camada':'Mostrar camada';
   return `<div class="lr${visible?'':' off'}" data-id="${layerId(L)}">
    ${grip}<span class="lth">${thumb}</span>
-   <div class="lname"><input class="nm" readonly ${name} value="${baseLayer?'Arte':E2(L.name)}" aria-label="Nome da camada">${locked?'<small>Travada</small>':''}</div>
+   <div class="lname"><input class="nm" readonly ${name} value="${baseLayer?'Arte':E2(L.name)}" aria-label="Nome da camada">${locked?'<small>Bloqueada</small>':''}</div>
    <button data-a="vis" class="${visible?'':'dim'}" aria-label="${visibility}" title="${visibility}">${IEYE}</button>
-   <button data-a="lock" ${groupLocked(L)?"disabled":""} aria-label="Travar camada" aria-pressed="${locked}" title="${locked?'Destravar':'Travar'} camada">${ILCK}</button>
-   ${baseLayer?'':'<button data-a="del" aria-label="Excluir camada" title="Excluir camada">×</button>'}
+   <button data-a="lock" ${groupLocked(L)?"disabled":""} aria-label="${locked?'Desbloquear':'Bloquear'} camada" aria-pressed="${locked}" title="${locked?'Desbloquear':'Bloquear'} camada">${ILCK}</button>
+   ${baseLayer?'':`<button data-a="del" ${locked?"disabled":""} aria-label="Excluir camada" title="Excluir camada">×</button>`}
   </div>`;
   };
   e.innerHTML=folderRows(rows,row);
@@ -2099,6 +2138,9 @@ function lyUI(){
 }
 $('lT').onclick=$('oAT').onclick=addText;$('lG').onclick=addGrad;$('lI').onclick=()=>$('fileEdit').click();
 const lst=$('lylist');
+function workspaceBlocked(){
+ return !!document.querySelector('.modal:not([hidden]),dialog[open]');
+}
 function groupMembers(layer){
  if(!layer.groupId)return [layer];
  return layerStack(st).filter(item=>item.groupId===layer.groupId);
@@ -2177,6 +2219,7 @@ function selectionUnits(layers){
  return [...units.values()];
 }
 function groupSelection(){
+ if(selectedLayers().some(layerLocked))return;
  const layers=selectedLayers();
  if(layers.length<2)return toast('Selecione duas ou mais camadas para agrupar.');
  if(selectionUnits(layers).length<2)return;
@@ -2196,6 +2239,7 @@ function groupSelection(){
  writeSelection(layers,cur(),[id]);draw();
 }
 function ungroupSelection(){
+ if(selectedLayers().some(layerLocked))return;
  const ids=new Set(selectedLayers().map(layer=>layer.groupId).filter(Boolean));
  if(!ids.size)return;
  pushH(true);
@@ -2279,6 +2323,7 @@ function activeGroupId(){
 function updateGroupStyle(id,key,value,history=true){
  if(!id)return;
  const old=groupStyle(st,id)||{},defaults={name:'Grupo '+id,op:1,bm:'source-over',vis:true};
+ if(old.lock&&['op','bm'].includes(key))return;
  if((old[key]??defaults[key])===value)return;
  if(history)pushH(true);
  const style={...old,[key]:value};
@@ -2302,7 +2347,7 @@ $('groupLayers').onclick=groupSelection;$('ungroupLayers').onclick=ungroupSelect
 $('alignActions').onclick=e=>{const button=e.target.closest('[data-align]');if(button)alignSelection(button.dataset.align)};
 $('distributeActions').onclick=e=>{const button=e.target.closest('[data-axis]');if(button)distributeSelection(button.dataset.axis)};
 addEventListener('keydown',e=>{
- if(!(e.ctrlKey||e.metaKey)||e.altKey||e.repeat||e.key.toLowerCase()!=='g'||mode!=='edit'||!$('home').hidden||!$('about').hidden||!$('xmodal').hidden)return;
+ if(!(e.ctrlKey||e.metaKey)||e.altKey||e.repeat||e.key.toLowerCase()!=='g'||mode!=='edit'||workspaceBlocked())return;
  if(typing(e.target)&&!(e.target.matches?.('#lylist .lr .nm')&&st?.multi?.length))return;
  e.preventDefault();
  if(e.shiftKey)ungroupSelection();else groupSelection();
@@ -2369,8 +2414,8 @@ function editTextOnBoard(layer){
   if(signal.aborted)return;
   events.abort();observer?.disconnect();inlineLayer=null;
   field.remove();document.body.classList.remove('editingText');
-  if(changed)hT=0;
-  draw();
+  if(changed){hT=0;draw()}
+  else{paint();selUI();scheduleActions()}
  }
  const observer=window.ResizeObserver?new ResizeObserver(position):null;
  observer?.observe(board);
@@ -2531,6 +2576,7 @@ lst.onpointerdown=e=>{
  const batch=!headerId&&selected.includes(source);
  const members=headerId?groupMembers(source):batch?selected:[source];
  const groups=headerId?[headerId]:batch?(st.selectedGroups||[]).slice():[];
+ if(members.some(layerLocked))return;
  layerDrag={row,source,members,groups,id:e.pointerId,startX:e.clientX,startY:e.clientY,x:e.clientX,y:e.clientY,copy:e.altKey};
  grip.setPointerCapture(e.pointerId);e.preventDefault();
 };
@@ -2574,15 +2620,16 @@ $('lyOp').oninput=e=>{
   if(updateGroupStyle(id,'op',op,groupOpacitySession!==id))groupOpacitySession=id;
   return;
  }
- const L=cur();pushH();L.op=op;draw();
+ const L=cur();if(layerLocked(L))return;pushH();L.op=op;draw();
 };
 $('lyBm').onchange=e=>{
  const id=activeGroupId(),bm=e.target.value;
  if(id){updateGroupStyle(id,'bm',bm);return}
- const L=cur();pushH(true);L.bm=bm;draw();
+ const L=cur();if(layerLocked(L))return;pushH(true);L.bm=bm;draw();
 };
 function nudgeLayer(delta){
  const order=layerStack(st),layer=cur();
+ if(layerLocked(layer))return;
  const to=Math.max(0,Math.min(order.length-1,order.indexOf(layer)+delta));
  moveLayer(order,layer,to);
 }
@@ -3021,13 +3068,13 @@ $('fontFile').onchange=async e=>{
  }finally{button.disabled=false}
 };
 $('eSz').oninput=e=>{ES.size=+e.target.value;ring()};$('eHd').oninput=e=>{ES.hard=+e.target.value};
-$('eRes').onclick=()=>{const L=st&&cur();if(!L||!L.bk)return toast('Nada apagado nesta camada.');pushH(true);L.bk=null;bakeAdj(L,true);draw()};
+$('eRes').onclick=()=>{const L=st&&cur();if(layerLocked(L))return;if(!L||!L.bk)return toast('Nada apagado nesta camada.');pushH(true);L.bk=null;bakeAdj(L,true);draw()};
 $('bClear').onclick=()=>{if(st){pushH(true);st=null;editId=null;draw()}};
 $('file').onchange=e=>{loadMany(e.target.files);e.target.value=''};
 $('fileEdit').onchange=e=>{loadIntoEditor(e.target.files);e.target.value=''};
 
 ['dragover','drop'].forEach(t=>$('stage').addEventListener(t,e=>{e.preventDefault();if(t=='drop'){const f=mode==='edit'&&st&&hit(bpt(e));if(frameItem(f)){fillFrame(f,e.dataTransfer.files[0]);return}(mode=='edit'?loadIntoEditor:loadMany)(e.dataTransfer.files)}}));
-addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||mode!='edit'||!st||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!='range')return;const L=cur();if(!L)return;const b=bs(L),m=e.shiftKey?2:.5,k=e.key;
+addEventListener('keydown',e=>{if(workspaceBlocked()||e.ctrlKey||e.metaKey||mode!='edit'||!st||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!='range')return;const L=cur();if(!L)return;const b=bs(L),m=e.shiftKey?2:.5,k=e.key;
  if(st.multi?.length||activeGroupId()){
   const offsets={ArrowLeft:[-m,0],ArrowRight:[m,0],ArrowUp:[0,-m],ArrowDown:[0,m]};
   const offset=offsets[k];
@@ -3049,11 +3096,17 @@ const VT={arte:['Arte',()=>'Área da arte · '+Math.round(W*MM)+' × '+Math.roun
 function setView(v){if(v!=='frames'&&cropLayer){cropLayer=null;paint()}frameUI();const p=$('panel');const enteringColor=v==='fundo'&&p.dataset.view!==v;p.dataset.view=v;if(enteringColor)$('pg1').scrollTop=0;p.querySelectorAll('.rbtn').forEach(b=>b.classList.toggle('on',b.dataset.v==v));
  closeC();if(pick)setPick(false);tool=v=='borr'?'erase':'move';if(v==='elements')renderElements();board.style.cursor=tool=='erase'?'crosshair':'';$('pg1').hidden=v=='dicas';objUI();selUI();if(v=='pos')$('apop').hidden=true;$('pg2').hidden=v!='dicas';$('ptitle').textContent=VT[v][0];const s=VT[v][1];$('psub').textContent=typeof s=='function'?s():s}
 $('panel').querySelector('.rail').onclick=e=>{const b=e.target.closest('.rbtn');if(b&&b.dataset.v)setView(b.dataset.v)};
+function refreshArtInfo(){dzSet(isImg(cur())?cur():st?.img?st:st?.ov?.find(isImg))}
 function dzSet(s){const im=$('dzimg'),m=$('dzmeta');if(!s){im.hidden=true;$('dzt').hidden=false;m.hidden=true;im.removeAttribute('src');delete im.dataset.u;return}
  if(im.dataset.u!=s.url){im.src=s.url;im.dataset.u=s.url}im.hidden=false;$('dzt').hidden=true;m.hidden=false;
  const dpi=effectiveDpi(s),v=vectors.get(s.img);
+ const raster=dpi===Infinity?null:imageWithMap(s);
+ const rw=raster&&(raster.naturalWidth||raster.width),rh=raster&&(raster.naturalHeight||raster.height);
+ const dimensions=Math.round(s.iw)+' × '+Math.round(s.ih)+' px';
+ const work=rw===Math.round(s.iw)&&rh===Math.round(s.ih)?dimensions:
+  'Original '+dimensions+' · Em uso '+rw+' × '+rh+' px';
  const info=dpi===Infinity?(v.mixed?'SVG com imagem incorporada':'SVG · vetor preservado'):
-  Math.round(s.iw)+' × '+Math.round(s.ih)+' px · '+Math.round(dpi)+' ppi'+(dpi<outputDpi?' · abaixo de '+outputDpi+' ppi':'');
+  work+' · '+Math.round(dpi)+' ppi'+(dpi<outputDpi?' · abaixo de '+outputDpi+' ppi':'');
  const k=(s.name||'Arte')+info;if(m.dataset.k!==k){m.dataset.k=k;m.innerHTML='<b></b><span></span>';m.firstChild.textContent=s.name||'Arte';m.lastChild.textContent=info}}
 const dz=$('dz'),openArtPicker=()=>$('fileEdit').click();
 dz.onclick=$('bLoad').onclick=openArtPicker;dz.onkeydown=e=>{if(e.key=='Enter'){e.preventDefault();openArtPicker()}};
@@ -3073,15 +3126,38 @@ function addTo(id){for(let p=0;p<pages.length;p++){const i=pages[p].indexOf(null
 function removeOne(id){for(let p=pages.length-1;p>=0;p--){const i=pages[p].lastIndexOf(id);if(i>=0){pages[p][i]=null;return true}}return false}
 const trim=()=>{while(pages.length>1&&pages[pages.length-1].every(x=>!x))pages.pop()};
 function setCopies(id,n){let c=count(id);while(c<n){addTo(id);c++}while(c>n&&removeOne(id))c--;trim()}
-function syncFoot(){$('cn').value=copies;$('bSend').textContent=editId?'Atualizar na folha':'Enviar para impressão';$('bSend').disabled=!hasDesign(st);$('bSendNew').hidden=!editId;$('bSendNew').disabled=!hasDesign(st)}
+function syncLinkedCopies(id=editId){
+ if(id==null)return;
+ const n=count(id);
+ if(id===editId)copies=n;
+ // Desfazer uma mudança visual não deve restaurar uma tiragem antiga.
+ for(const stack of [U,R])for(const entry of stack)if(entry.e===id)entry.c=n;
+ syncFoot();
+}
+const MAX_COPIES=999;
+function hasRoom(extra,arts=0){
+ if(pieces.length+arts<=2000&&total()+extra<=2000*SPP)return true;
+ toast('Limite do arquivo atingido. Divida a produção em mais de um arquivo.');
+ return false;
+}
+function syncFoot(){
+ if(!editId&&copies<1)copies=1;
+ $('cn').title='De '+(editId?0:1)+' a '+Math.max(copies,MAX_COPIES)+' cópias';
+ $('cm').disabled=copies<=(editId?0:1);
+ $('cpl').disabled=copies>=MAX_COPIES;
+ $('cn').value=copies;$('bSend').textContent=editId?'Atualizar na folha':'Enviar para impressão';$('bSend').disabled=!hasDesign(st);$('bSendNew').hidden=!editId;$('bSendNew').disabled=!hasDesign(st)}
 function renderPiece(s,k=5){return new Promise((r,reject)=>{const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');
  x.imageSmoothingQuality='high';x.scale(k,k);x.clip(new Path2D(P.mask));drawDoc(x,s);
  c.toBlob(b=>b?r(URL.createObjectURL(b)):reject(new Error('Não foi possível gerar a prévia.')),'image/png')})}
 async function send(asNew){
  if(!hasDesign(st))return toast('Adicione uma camada ou um fundo primeiro.');
+ const existing=!asNew&&editId&&pieces.find(p=>p.id===editId);
+ if(!existing&&copies>MAX_COPIES)return toast('Para uma nova arte, escolha até '+MAX_COPIES+' cópias.');
+ if(!hasRoom(existing?copies-count(editId):Math.max(1,copies),existing?0:1))return;
  const url=await renderPiece(st),src={...cl(st),dirty:false};pushS();let pc=!asNew&&editId&&pieces.find(p=>p.id==editId);
+ if(!pc)copies=Math.max(1,copies);
  if(pc){pc.url=url;pc.src=src}else{let nm=(st.name||'Arte').replace(/\.[^.]+$/,''),n=nm,i=2;while(pieces.some(p=>p.name==n))n=nm+' '+i++;pc={id:++uid,name:n,url,src};pieces.push(pc);editId=pc.id}
- setCopies(pc.id,copies);st.dirty=false;psel=null;setMode('print');toast(copies+(copies>1?' cópias enviadas':' cópia enviada')+' para a folha')}
+ setCopies(pc.id,copies);st.dirty=false;psel=null;setMode('print');toast(!copies?'Arte atualizada. A quantidade continua em zero.':copies+(copies>1?' cópias enviadas':' cópia enviada')+' para a folha')}
 function slotG(p,i,id){const m=slotM(i),pc=pieces.find(q=>q.id===id);
  const cls='slot '+(pc?'full':'empty')+(psel&&psel.p==p&&psel.i==i?' sel':'')+(fresh.has(p+'-'+i)?' new':'');
  return `<g transform="matrix(${m.join(' ')})" class="${cls}" data-p="${p}" data-i="${i}"><g class="in">`+(pc?`<image href="${pc.url}" width="${W}" height="${H}"/><path d="${P.mask}" fill="rgba(0,0,0,0)"/>`:`<path d="${P.mask}" class="ph"/>`)+(pc&&CM=='man'&&X.cutline?`<path d="${P.cut}" fill="none" stroke="#111" stroke-width=".35"/>`:'')+`<path d="${P.cut}" class="ring"/>`+(pc?`<g class="ctl"><circle cx="160" cy="34" r="10"/><path d="M156 30l8 8M164 30l-8 8"/></g>`:'')+`</g></g>`}
@@ -3092,7 +3168,7 @@ function updateSheetCount(){const t=total(),n=pages.length;$('bd').textContent=t
 }
 function renderPieces(){
  updateSheetCount();
- $('pieces').innerHTML=pieces.length?pieces.map(pc=>{const c=count(pc.id);return `<div class="pc" data-id="${pc.id}"><img src="${pc.url}" alt=""><div class="pi"><input class="nm" value="${esc(pc.name)}" data-a="name" aria-label="Nome da arte"><div class="cp"><button data-a="minus"${c?'':' disabled'} aria-label="Menos uma cópia">−</button><input class="copyCount" inputmode="numeric" aria-label="Cópias de ${esc(pc.name)}" value="${c}"><button data-a="plus" aria-label="Mais uma cópia">+</button><span class="lbl">cópias</span></div></div><div class="pb"><button data-a="edit" title="Editar no gabarito"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button><button data-a="del" title="Remover arte"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div></div>`}).join(''):`<div class="empty">Nenhuma arte na folha ainda.<br>Monte uma arte no gabarito e envie para cá.</div>`}
+ $('pieces').innerHTML=pieces.length?pieces.map(pc=>{const c=count(pc.id);return `<div class="pc" data-id="${pc.id}"><img src="${pc.url}" alt=""><div class="pi"><input class="nm" value="${esc(pc.name)}" data-a="name" aria-label="Nome da arte"><div class="cp"><button data-a="minus"${c?'':' disabled'} aria-label="Menos uma cópia">−</button><input class="copyCount" inputmode="numeric" title="De 0 a ${Math.max(c,MAX_COPIES)} cópias" aria-label="Cópias de ${esc(pc.name)}" value="${c}"><button data-a="plus"${c>=MAX_COPIES?' disabled':''} aria-label="Mais uma cópia">+</button><span class="lbl">cópias</span></div></div><div class="pb"><button data-a="edit" title="Editar no gabarito"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button><button data-a="del" title="Remover arte"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div></div>`}).join(''):`<div class="empty">Nenhuma arte na folha ainda.<br>Monte uma arte no gabarito e envie para cá.</div>`}
 const renderAll=()=>{renderSheets();renderPieces()};
 function setMode(m){if(m!=='edit'&&pick)setPick(false);mode=m;requestBarPosition();document.body.dataset.mode=m;const z=$('zoom');z.min=m=='edit'?1:.6;z.max=m=='edit'?4:1.8;z.value=m=='edit'?ez:pz;$('zoomReadout').textContent=Math.round(z.value*100)+'%';$('mEd').classList.toggle('on',m=='edit');$('mPr').classList.toggle('on',m=='print');if(m=='print'){renderAll();hintOnce('#p2','ajuda',9000)}else syncFoot();histUI()}
 $('zoom').oninput=e=>setZoom(+e.target.value);
@@ -3103,8 +3179,8 @@ function editCopyCount(event){
  const card=field.closest('.pc');
  const id=card && Number(card.dataset.id);
  const current=card?count(id):copies;
- const minimum=card?0:1;
- const maximum=card?Math.max(999,current):Math.max(60,current);
+ const minimum=card||editId?0:1;
+ const maximum=Math.max(MAX_COPIES,current);
  if(event.type==='focusin'){field.select();return}
  if(event.type==='keydown'){
   if(event.key!=='Enter' && event.key!=='Escape')return;
@@ -3129,30 +3205,35 @@ function editCopyCount(event){
   syncFoot();
   return;
  }
+ if(!hasRoom(quantity-current)){field.value=current;return}
  pushS();
- setCopies(id,quantity);
+ setCopies(id,quantity);syncLinkedCopies(id);
  psel=null;
  renderSheets();
  updateSheetCount();
  card.querySelector('[data-a="minus"]').disabled=quantity===0;
+ card.querySelector('[data-a="plus"]').disabled=quantity>=MAX_COPIES;
+ field.title='De 0 a '+Math.max(quantity,MAX_COPIES)+' cópias';
 }
 for(const control of [$('cn'),$('pieces')]){
  for(const event of ['focusin','keydown','change'])control.addEventListener(event,editCopyCount);
 }
-$('cm').onclick=()=>{btChanged();copies=Math.max(1,copies-1);syncFoot()};$('cpl').onclick=()=>{btChanged();if(copies<60)copies++;syncFoot()};
+$('cm').onclick=()=>{btChanged();copies=Math.max(editId?0:1,copies-1);syncFoot()};$('cpl').onclick=()=>{btChanged();if(copies<MAX_COPIES)copies++;syncFoot()};
 $('bSend').onclick=()=>send();$('bSendNew').onclick=()=>send(true);
 $('bPack').onclick=()=>{pushS();const seq=[];pieces.forEach(p=>{for(let i=count(p.id);i>0;i--)seq.push(p.id)});pages=[np_()];seq.forEach(addTo);fresh.clear();trim();psel=null;renderAll()};
-$('bEmpty').onclick=()=>{pushS();pages=[np_()];psel=null;renderAll()};
+$('bEmpty').onclick=()=>{pushS();pages=[np_()];syncLinkedCopies();psel=null;renderAll()};
 $('sheets').onclick=e=>{if(space)return;const g=e.target.closest('.slot');if(!g)return;const p=+g.dataset.p,i=+g.dataset.i;
- if(e.target.closest('.ctl')){pushS();pages[p][i]=null;trim();psel=null;return renderAll()}
+ if(e.target.closest('.ctl')){pushS();const removed=pages[p][i];pages[p][i]=null;trim();syncLinkedCopies(removed);psel=null;return renderAll()}
+ if(psel&&!pages[psel.p]?.[psel.i])psel=null;
  if(psel){if(psel.p!=p||psel.i!=i){pushS();const a=pages[psel.p][psel.i];pages[psel.p][psel.i]=pages[p][i];pages[p][i]=a;trim()}psel=null;return renderAll()}
  if(pages[p][i]){psel={p,i};renderAll()}};
 $('pieces').onclick=e=>{const b=e.target.closest('button[data-a]'),c=e.target.closest('.pc');if(!b||!c)return;const id=+c.dataset.id,pc=pieces.find(q=>q.id==id),a=b.dataset.a;
+ if(a==='plus'&&(count(id)>=MAX_COPIES||!hasRoom(1)))return;
  if(a!='edit')pushS();
- if(a=='plus'){addTo(id)}else if(a=='minus'){removeOne(id);trim()}
- else if(a=='del'){pages.forEach(pg=>pg.forEach((x,i)=>{if(x===id)pg[i]=null}));trim();pieces=pieces.filter(q=>q.id!=id);if(editId==id)editId=null;psel=null}
+ if(a=='plus'){addTo(id);syncLinkedCopies(id)}else if(a=='minus'){removeOne(id);trim();psel=null;syncLinkedCopies(id)}
+ else if(a=='del'){pages.forEach(pg=>pg.forEach((x,i)=>{if(x===id)pg[i]=null}));trim();pieces=pieces.filter(q=>q.id!=id);if(editId==id){editId=null;syncFoot()}psel=null}
  else if(a=='edit'){if(st&&st.dirty)return toast('Envie a arte atual ou use Nova arte no gabarito antes de editar outra.');
-  pushH(true);st=cl(pc.src);editId=id;base=st.img?Math.max(W/st.iw,H/st.ih):1;copies=Math.max(1,count(id));
+  pushH(true);st=cl(pc.src);editId=id;base=st.img?Math.max(W/st.iw,H/st.ih):1;copies=count(id);
   lsig='';
   setMode('edit');
   draw();
@@ -3160,7 +3241,13 @@ $('pieces').onclick=e=>{const b=e.target.closest('button[data-a]'),c=e.target.cl
   st.dirty=false;
   return}
  renderAll()};
-$('pieces').onchange=e=>{if(e.target.dataset.a=='name'){const pc=pieces.find(q=>q.id==e.target.closest('.pc').dataset.id);if(pc){btChanged();pc.name=e.target.value||pc.name}}};
+$('pieces').onchange=e=>{if(e.target.dataset.a=='name'){const pc=pieces.find(q=>q.id==e.target.closest('.pc').dataset.id);if(pc){
+ const name=e.target.value.trim()||pc.name;
+ e.target.value=name;
+ if(name===pc.name)return;
+ pushS();pc.name=name;
+ e.target.closest('.pc').querySelector('.copyCount').setAttribute('aria-label','Cópias de '+name);
+}}};
 /* ===== EXPORTAR ===== */
 function tabP(n){[1,2].forEach(i=>{$('pp'+i).hidden=i!=n;$('p'+i).classList.toggle('on',i==n)});$('ptitleP').textContent=n==1?'Peças':'Ajuda';$('psubP').textContent=n==1?'Artes e cópias na folha':'Como usar a folha de impressão'}
 function openX(){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');$('xmodal').hidden=false;xui();renderSheets();$('bGo').focus()}
@@ -3196,6 +3283,8 @@ function syncDpi(value){
 }
 function chooseDpi(value){
  syncDpi(value);
+ refreshArtInfo();
+ if(st&&hasDesign(st))analyze();
  try{localStorage.setItem(dpiKey,String(outputDpi))}catch{}
  if(!$('xmodal').hidden)xui();
 }
@@ -3346,7 +3435,7 @@ document.querySelectorAll('.hcard').forEach(b=>{const m=b.dataset.m,p=m=='man'?P
 /* popup da legenda */
 const GD={bleed:['Sangria','Até onde a arte deve chegar, para não sobrar filete branco depois do corte.'],cut:['Corte',''],risk:['Área de risco','Marca a lateral do botton e a dobra do papel. O que passar daqui vai para a lateral.'],safe:['Área segura','O topo do botton. Textos e elementos importantes ficam dentro dela.'],vis:['Área visível','O foco do topo. Centralize aqui o ponto principal da arte.']};
 function showTip(l){const k=l.querySelector('input').dataset.g,g=G.find(x=>x[0]==k),d=GD[k],tip=$('tip'),r=l.getBoundingClientRect();
- tip.innerHTML=`<b>${d[0]}</b>${d[1]||(CM=='man'?'Você corta aqui com a tesoura. É o formato final do botton.':'A Silhouette Studio corta aqui. É o formato final do botton.')}`;
+ tip.innerHTML=`<b>${d[0]}</b>${d[1]||(CM=='man'?'Recorte o papel nesta linha com a tesoura.':'A Silhouette corta o papel nesta linha.')}`;
  tip.style.setProperty('--c',g[2]);tip.hidden=false;const w=tip.offsetWidth/2+8;tip.style.left=Math.min(innerWidth-w,Math.max(w,r.left+r.width/2))+'px';tip.style.top=(r.top-10)+'px';
  G.forEach(x=>{const p=$('g_'+x[0]);if(p){p.style.opacity=x[0]==k?1:.25;p.style.strokeWidth=x[0]==k?2.2:''}})}
 function hideTip(){$('tip').hidden=true;G.forEach(x=>{const p=$('g_'+x[0]);if(p){p.style.opacity='';p.style.strokeWidth=''}})}
@@ -3358,18 +3447,37 @@ const ab=$('about');$('hAbout').onclick=$('bAbout').onclick=()=>{ab.hidden=false
 let U=[],R=[],SU=[],SR=[],hT=0;
 const snapE=()=>({s:st?cl(st):null,e:editId,c:copies}),snapS=()=>({p:pages.map(a=>a.slice()),pc:pieces.map(x=>({...x})),e:editId});
 function histUI(){const ed=mode=='edit';$('bUndo').disabled=!(ed?U:SU).length;$('bRedo').disabled=!(ed?R:SR).length}
-function pushH(force){btChanged();const n=Date.now(),q=force||n-hT>=500;hT=n;if(!q)return;U.push(snapE());if(U.length>100)U.shift();R.length=0;histUI()}
+// Conta cada bitmap apenas uma vez, excluindo os já presentes na edição atual.
+function limitBitmapHistory(){
+ const seen=new Set();
+ let pixels=0;
+ for(let i=U.length-1;i>=0;i--){
+  const doc=U[i].s;if(!doc)continue;
+  for(const l of layerStack(doc)){
+   for(const c of [l.ab,l.bk]){
+    if(!c||seen.has(c))continue;
+    seen.add(c);
+    if(i<U.length-1)pixels+=c.width*c.height;
+   }
+  }
+  if(pixels>48000000){U.splice(0,i+1);break}
+ }
+}
+function pushH(force){btChanged();const n=Date.now(),q=force||n-hT>=500;hT=n;if(!q)return;U.push(snapE());if(U.length>100)U.shift();limitBitmapHistory();R.length=0;histUI()}
 function pushS(){btChanged();SU.push(snapS());if(SU.length>100)SU.shift();SR.length=0;histUI()}
+function linkedPiece(id,list=pieces){
+ return list.some(pc=>pc.id===id)?id:null;
+}
 function applyE(s){btChanged();
- closeC();if(pick)setPick(false);st=s.s?cl(s.s):null;editId=s.e;copies=s.c;
+ closeC();if(pick)setPick(false);st=s.s?cl(s.s):null;editId=linkedPiece(s.e);copies=s.c;
  base=st?.img?Math.max(W/st.iw,H/st.ih):1;
  draw();objUI();
 }
-function applyS(s){btChanged();pages=s.p.map(a=>a.slice());pieces=s.pc;editId=s.e;psel=null;fresh.clear();renderAll();syncFoot()}
+function applyS(s){btChanged();pages=s.p.map(a=>a.slice());pieces=s.pc;editId=linkedPiece(s.e);syncLinkedCopies();psel=null;fresh.clear();renderAll();syncFoot()}
 function undo(){const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!u.length)return toast('Nada para desfazer.');r.push(ed?snapE():snapS());(ed?applyE:applyS)(u.pop());histUI()}
 function redo(){const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!r.length)return toast('Nada para refazer.');u.push(ed?snapE():snapS());(ed?applyE:applyS)(r.pop());histUI()}
 $('bUndo').onclick=undo;$('bRedo').onclick=redo;
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||!$('home').hidden||!$('xmodal').hidden||!$('about').hidden)return;
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||workspaceBlocked())return;
  const el=e.target;if(el&&(el.tagName=='TEXTAREA'||(el.tagName=='INPUT'&&el.type=='text')))return;
  const k=e.key.toLowerCase();if(k=='z'&&!e.shiftKey)undo();else if(k=='y'||(k=='z'&&e.shiftKey))redo();else return;e.preventDefault()});
 histUI();
@@ -3379,7 +3487,8 @@ const originalImage=l=>{
  const v=vectors.get(l.img);
  return v&&!v.rect?v.image:l.img;
 };
-const pixelScale=(w,h)=>Math.min(1,4096/Math.max(w,h),Math.sqrt(6000000/(w*h)));
+// Mantém a resolução nativa até 32 MP. Limita cada lado para evitar telas inválidas.
+const pixelScale=(w,h)=>Math.min(1,8192/Math.max(w,h),Math.sqrt(32000000/(w*h)));
 
 const toPng=(src,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(src,0,0,w,h);return new Promise(r=>c.toBlob(r,'image/png'))};
 async function readVector(f){const doc=new DOMParser().parseFromString(await f.text(),'image/svg+xml'),s=doc.documentElement;
@@ -3600,12 +3709,12 @@ document.addEventListener('pointerdown',e=>{
  if(zoomPanel.open&&!zoomPanel.contains(e.target))zoomPanel.open=false;
 },true);
 $('stage').addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;e.preventDefault();setZoom((mode=='edit'?ez:pz)*(e.deltaY<0?1.1:1/1.1))},{passive:false});
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||!$('home').hidden||!$('xmodal').hidden||!$('about').hidden)return;
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||workspaceBlocked())return;
  const k=e.key,v=mode=='edit'?ez:pz;if(k=='+'||k=='=')setZoom(v*1.15);else if(k=='-')setZoom(v/1.15);else if(k=='0')setZoom(1);else return;e.preventDefault()});
 let space=false,pan=null;const stg=$('stage');
 let overStage=false;stg.addEventListener('pointerenter',()=>{overStage=true});stg.addEventListener('pointerleave',()=>{overStage=false});
 const typing=el=>el&&(el.tagName=='TEXTAREA'||el.tagName=='SELECT'||el.isContentEditable||(el.tagName=='INPUT'&&!/^(range|checkbox|button)$/.test(el.type)));
-addEventListener('keydown',e=>{if(e.code!='Space'||typing(e.target)||!$('home').hidden||!$('xmodal').hidden||!$('about').hidden)return;
+addEventListener('keydown',e=>{if(e.code!='Space'||typing(e.target)||workspaceBlocked())return;
  if((/^(BUTTON|A)$/.test(e.target.tagName)||e.target.type=='range'||e.target.type=='checkbox')&&!overStage)return;
  e.preventDefault();if(!e.repeat){space=true;stg.classList.add('pan')}});
 const spOff=()=>{space=false;stg.classList.remove('pan')};addEventListener('keyup',e=>{if(e.code=='Space'){if(space)e.preventDefault();spOff()}});addEventListener('blur',spOff);
@@ -3615,12 +3724,21 @@ const panEnd=()=>{pan=null;stg.classList.remove('panning')};stg.addEventListener
 /* pergunta antes de imprimir: marcas (Silhouette) ou linhas de tesoura (manual) */
 const MKI='<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="none"/><path d="M17 4h7v7M4 17v7h7" fill="none" stroke-width="2"/></svg>',
  SCI='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke-width="2"/><circle cx="7" cy="21" r="3" fill="none" stroke-width="2"/><path d="M9.5 9l14 11M9.5 19l14-11" fill="none" stroke-width="2"/></svg>';
-function askPrint(){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');const sil=CM=='sil';
+let printPage=null;
+function askPrint(page=null){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');const sil=CM=='sil';
+ if(page!=null&&!pages[page]?.some(Boolean))return toast('A folha selecionada está vazia.');
+ printPage=page;
+ $('pt').textContent=page!=null?'Imprimir folha '+(page+1):pages.length>1?'Imprimir todas as folhas ('+pages.length+')':'Imprimir folha';
  $('pqi').innerHTML=sil?MKI:SCI;$('pqt').textContent=sil?'Incluir as marcas de registro da Silhouette?':'Incluir as linhas de tesoura?';
  $('pqp').textContent=sil?'As marcas deixam a máquina alinhar o corte. Sem elas, a folha sai só com as artes.':'Um traço fino no contorno de cada coração para guiar o corte à mão.';
  $('pyes').textContent=sil?'Sim, com marcas':'Sim, com linhas';$('pno').textContent=sil?'Não, imprimir sem marcas':'Não, imprimir sem linhas';
  $('pmodal').hidden=false;$('pyes').focus()}
-const closeP=()=>{$('pmodal').hidden=true},goPrint=yes=>{closeP();printSheets(outputDpi,CM=='sil'?{marks:yes}:{cut:yes})};
+const closeP=()=>{$('pmodal').hidden=true;printPage=null};
+function goPrint(yes){
+ const page=printPage;
+ closeP();
+ printSheets(outputDpi,{page,marks:CM==='sil'&&yes,cut:CM==='man'&&yes});
+}
 $('pyes').onclick=()=>goPrint(true);$('pno').onclick=()=>goPrint(false);$('pclose').onclick=closeP;$('pmodal').onclick=e=>{if(e.target.id=='pmodal')closeP()};
 addEventListener('keydown',e=>{if(e.key=='Escape')closeP()});
 /* termos de uso antes de baixar os gabaritos */
@@ -3640,10 +3758,13 @@ async function printSheets(dpi,o={}){
  if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');
  const host=$('printhost'),btns=[$('bPrint'),$('bPrintM')],urls=[];btns.forEach(b=>b.disabled=true);
  try{host.innerHTML='';
-  for(let i=0;i<pages.length;i++){toast('Preparando a folha '+(i+1)+' de '+pages.length+'…');await new Promise(r=>setTimeout(r,30));
+  const indices=o.page==null?pages.map((_,i)=>i):[o.page];
+  for(const i of indices){toast('Preparando a folha '+(i+1)+' de '+pages.length+'…');await new Promise(r=>setTimeout(r,30));
    const c=drawPage(pages[i],dpi,!!o.cut);if(o.marks)drawMarks(c,dpi);
    const u=URL.createObjectURL(await toBlob(c,'image/png'));c.width=c.height=1;urls.push(u);
-   const d=document.createElement('div'),im=new Image();d.className='pgp';im.src=u;d.appendChild(im);host.appendChild(d);await im.decode()}
+   const d=document.createElement('div'),im=new Image();d.className='pgp';d.appendChild(im);host.appendChild(d);
+   // A impressão pode carregar as páginas sob demanda, sem forçar a decodificação de todo o lote.
+   await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=u})}
   let fired=false;addEventListener('beforeprint',()=>{fired=true},{once:true});
   const clean=()=>{host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u))};addEventListener('afterprint',clean,{once:true});
   window.print();
@@ -3651,8 +3772,11 @@ async function printSheets(dpi,o={}){
  catch(e){host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u));toast('Não foi possível preparar a impressão. Tente uma resolução menor.')}
  finally{btns.forEach(b=>b.disabled=false)}}
 $('bPrint').onclick=()=>askPrint();
-$('bPrintM').onclick=()=>{closeX();askPrint()};
-addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'&&mode=='print'&&$('home').hidden&&$('xmodal').hidden&&$('about').hidden){e.preventDefault();askPrint()}});
+$('bPrintM').onclick=()=>{
+ const value=$('xpg').value;
+ closeX();askPrint(value==='all'?null:Number(value));
+};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='p'&&mode=='print'&&!workspaceBlocked()){e.preventDefault();askPrint()}});
 /* importação de arquivos */
 async function toRaster(f){const n=f.name||'',svg=f.type=='image/svg+xml'||/\.svg$/i.test(n),pdf=f.type=='application/pdf'||/\.(pdf|ai)$/i.test(n);if(!svg&&!pdf)return f;
  const vector=svg?await readVector(f):null;
@@ -3717,7 +3841,7 @@ function loadMany(list){
   if(mode==='print')setMode('edit');
   return load(files[0]);
  }
- return importSheetArt(files,copies);
+ return importSheetArt(files,Math.max(1,copies));
 }
 async function importSheetArt(files,quantity,fromSlots=false){
  if(!files.length)return;
@@ -3758,6 +3882,11 @@ async function importSheetArt(files,quantity,fromSlots=false){
    if(fromSlots)slotStatus.textContent=firstError;
    return toast(firstError);
   }
+  if(quantity>MAX_COPIES||!hasRoom(ready.length*quantity,ready.length)){
+   for(const pc of ready){URL.revokeObjectURL(pc.url);URL.revokeObjectURL(pc.src.url)}
+   if(quantity>MAX_COPIES)toast('Para novas artes, escolha até '+MAX_COPIES+' cópias.');
+   return;
+  }
   appendSheetArt(ready,quantity);
   toast(`${ready.length} de ${files.length} artes adicionadas. ${pages.length} folha(s) A4.`+(failed?' '+firstError:''));
  }finally{
@@ -3771,7 +3900,7 @@ function pasteImg(fs){const f=[...fs].find(isArtFile);if(!f)return false;
  const n=f.name&&!/^image\.(png|jpe?g|gif|webp)$/i.test(f.name)?f.name:'Arte colada.png';
  const file=new File([f],f.type==='image/svg+xml'?'Arte colada.svg':n,{type:f.type});
  if(mode=='edit')loadIntoEditor([file],{pasted:true});else{setMode('edit');load(file,{pasted:true})}return true}
-addEventListener('paste',e=>{if(!$('home').hidden||!$('xmodal').hidden||!$('about').hidden)return;const el=e.target;
+addEventListener('paste',e=>{if(workspaceBlocked())return;const el=e.target;
  if(el&&(el.tagName=='TEXTAREA'||el.isContentEditable||(el.tagName=='INPUT'&&el.type!='range'&&el.type!='checkbox')))return;
  const cd=e.clipboardData;if(!cd)return;let fs=[...cd.files];if(!fs.length)fs=[...cd.items].filter(i=>i.kind=='file').map(i=>i.getAsFile()).filter(Boolean);
  const svgFile=fs.find(f=>f.type==='image/svg+xml'||/\.svg$/i.test(f.name));
@@ -4059,7 +4188,7 @@ function elementUI(){
 }
 function setElementStyle(key,value,discrete=false){
  const L=cur();
- if(L?.t!=='element'||L[key]===value)return;
+ if(L?.t!=='element'||layerLocked(L)||L[key]===value)return;
  pushH(discrete);L[key]=value;draw();
 }
 $('elFilled').onchange=e=>setElementStyle('elFilled',e.target.checked,true);
@@ -4382,7 +4511,10 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
  for(const [cut,state] of Object.entries(btModes())){
   const list=[];
   for(const pc of state.pieces)list.push({id:pc.id,name:pc.name,doc:await doc(pc.src)});
-  modes[cut]={draft:await doc(state.st),draftChanged:!!state.st?.dirty,arts:list,pages:state.pages,editing:state.editId,copies:state.copies};
+  const editing=linkedPiece(state.editId,list);
+  // Leitores anteriores exigem copies >= 1. A folha continua com a contagem real.
+  modes[cut]={draft:await doc(state.st),draftChanged:!!state.st?.dirty,arts:list,pages:state.pages,
+   editing,copies:Math.max(1,state.copies),zeroCopies:editing!=null&&state.copies===0};
  }
  const json=(key,value)=>{const bytes=btEncode.encode(JSON.stringify(value));btCheck(bytes.length<=16*1024*1024,'A descrição do arquivo excede 16 MB.');entries.set(key,bytes)};
  const preview=thumbnail?(hasDesign(st)?st:pieces[0]?.src):null;
@@ -4390,7 +4522,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.13.4',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.13.6',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
@@ -4434,14 +4566,25 @@ async function btUnpack(file,importCut=null){
   tiles[id]=t;
  }
  const restoredVectors=new Map();
- async function image(path){
+ async function decodeAsset(img,id){
+  for(let attempt=0;attempt<3;attempt++){
+   try{
+    await img.decode();
+    if(img.naturalWidth>0&&img.naturalHeight>0)return;
+   }catch(e){if(e.name!=='EncodingError')throw e}
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,attempt?180:60));
+  }
+  const error=new Error('Não foi possível carregar a imagem '+(id?'da camada '+id:'principal')+'. Tente abrir novamente.');
+  error.name='AssetDecodeError';throw error;
+ }
+ async function image(path,id){
   if(images.has(path))return images.get(path);
   btCheck(/^assets\/[a-f0-9]{64}$/.test(path));
   const bytes=await read(path);btCheck('assets/'+await btHash(bytes)===path,'Imagem danificada.');
   const sig=String.fromCharCode(...bytes.subarray(0,12));
   btCheck(sig.startsWith('\x89PNG')||bytes[0]===255&&bytes[1]===216||sig.startsWith('RIFF')&&sig.endsWith('WEBP')||sig.startsWith('GIF8')||sig.startsWith('BM')||sig.slice(4,8)==='ftyp','Formato de imagem não reconhecido.');
   const url=URL.createObjectURL(new Blob([bytes]));urls.push(url);
-  const img=new Image();img.src=url;await img.decode();pixels+=img.naturalWidth*img.naturalHeight;
+  const img=new Image();img.src=url;await decodeAsset(img,id);pixels+=img.naturalWidth*img.naturalHeight;
   btCheck(pixels<=180000000,'Imagens grandes demais para abrir juntas.');
   const value={url,img};images.set(path,value);return value;
  }
@@ -4449,7 +4592,7 @@ async function btUnpack(file,importCut=null){
   btValidate(raw,base);const l=btPlain(raw);
   if(l.id)maxLayer=Math.max(maxLayer,+l.id.slice(1)||0);
   if(l.groupId)maxGroup=Math.max(maxGroup,l.groupId);
-  if(raw.asset)Object.assign(l,await image(raw.asset));
+  if(raw.asset)Object.assign(l,await image(raw.asset,raw.id));
   if(raw.svg){
    btCheck(l.img&&/^assets\/[a-f0-9]{64}$/.test(raw.svg));
    if(!restoredVectors.has(raw.svg)){
@@ -4462,14 +4605,14 @@ async function btUnpack(file,importCut=null){
    if(rect!=null)btCheck(Array.isArray(rect)&&rect.length===4&&rect.every(n=>Number.isFinite(n)&&n>=0&&n<=4096.01)&&rect[2]>0&&rect[3]>0);
    const key=raw.asset+':'+raw.svg+':'+(rect||'');
    if(!images.has(key)){
-    const img=l.img.cloneNode();await img.decode();
+    const img=l.img.cloneNode();await decodeAsset(img,raw.id);
     vectors.set(img,{...restoredVectors.get(raw.svg),rect});images.set(key,{img,url:l.url});
    }
    Object.assign(l,images.get(key));
   }
   if(raw.erased){
    if(!erasedImages.has(raw.erased)){
-    const {img}=await image(raw.erased),canvas=document.createElement('canvas');
+    const {img}=await image(raw.erased,raw.id),canvas=document.createElement('canvas');
     canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
     canvas.getContext('2d').drawImage(img,0,0);erasedImages.set(raw.erased,canvas);
    }
@@ -4504,7 +4647,15 @@ async function btUnpack(file,importCut=null){
     const src=await doc(pc.doc);btCheck(src);pieces.push({id:pc.id,name:pc.name,src});
    }
    btCheck(s.pages.every(pg=>Array.isArray(pg)&&pg.length===(cut==='sil'?6:ML.c*ML.n)&&pg.every(id=>id===null||ids.has(id))));
-   btCheck(s.editing==null||ids.has(s.editing));btCheck(btInt(s.copies,20000)&&s.copies>0);
+   // Builds anteriores podiam restaurar um vínculo após excluir a peça.
+   if(s.editing!=null&&!ids.has(s.editing)){
+    btCheck(btInt(s.editing,1e9)&&s.editing>0&&s.draft);
+    s.editing=null;
+    s.draftChanged=true;
+    warnings.add('A peça vinculada foi excluída. A arte foi recuperada no Gabarito e pode ser enviada como nova peça.');
+   }
+   btCheck(btInt(s.copies,20000)&&s.copies>0);
+   if(s.zeroCopies===true&&s.editing!=null)s.copies=0;
    const st=await doc(s.draft);if(st)st.dirty=!!s.draftChanged;
    worlds[cut]={st,pieces,pages:s.pages,editId:s.editing,uid:Math.max(0,...ids),copies:s.copies,base:st?.img?Math.max((cut==='sil'?207.702:199.181)/st.iw,(cut==='sil'?189.254:180.756)/st.ih):1};
   }
@@ -4751,7 +4902,9 @@ document.addEventListener('drop',e=>{const f=e.dataTransfer?.files[0];if(f&&/\.b
 document.addEventListener('keydown',e=>{
  if(projectImport.open||loadingDialog.open||$('replaceDialog').open||btDialog.open||leaveDialog.open||$('createStep').open){e.stopImmediatePropagation();return}
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&['s','o'].includes(e.key.toLowerCase())){
-  e.preventDefault();e.stopImmediatePropagation();btShow();if(e.key.toLowerCase()==='o')$('btFile').click();
+  e.preventDefault();e.stopImmediatePropagation();
+  if(workspaceBlocked()&&!(e.key.toLowerCase()==='o'&&!$('home').hidden&&!document.querySelector('.modal:not(#home):not([hidden]),dialog[open]')))return;
+  btShow();if(e.key.toLowerCase()==='o')$('btFile').click();
  }
 },true);
 addEventListener('beforeunload',e=>{if(!btSaved){e.preventDefault();e.returnValue=''}});
@@ -4867,7 +5020,7 @@ $('recoverDraft').onclick=async()=>{
   recentKey=previous.key;btFilename=previous.name;syncTitle();
   btSaved=false;draftRevision=btRevision;$('home').hidden=true;
   toast(result.warnings.size?'Rascunho recuperado. '+[...result.warnings].join(' · '):'Rascunho recuperado.');
- }catch{toast('Não foi possível recuperar o rascunho.')}
+ }catch(e){toast(e.name==='AssetDecodeError'?e.message:'Não foi possível recuperar o rascunho. Tente novamente.')}
  finally{if(loadingDialog.open)loadingDialog.close();btBusy=false;button.disabled=false}
 };
 document.addEventListener('visibilitychange',()=>{if(document.hidden)writeDraft()});
