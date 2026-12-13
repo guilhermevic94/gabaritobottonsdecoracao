@@ -2,7 +2,7 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.13.4**  
+**Versão atual · Beta 0.13.6**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
 ![Folha A4 organizada com seis bottons e duas artes diferentes, painel de peças e botões de resolução](docs/imagens/folha-a4.webp)
@@ -39,7 +39,7 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 
 - **Abrir** carrega um arquivo de trabalho `.btz`. Em **Recentes**, clique na miniatura para reabrir ou no **×** para retirar a entrada do histórico.
 - **Arquivo** reúne o nome do arquivo, **Abrir**, **Salvar** e **Salvar uma cópia**. Na tela de impressão também há um botão para salvar uma cópia sem sair da folha.
-- Ao voltar ao início com alterações pendentes, o app oferece a opção de salvar. Se uma sessão for interrompida e houver um rascunho disponível, use **Recuperar rascunho** na tela inicial. O rascunho fica nos dados locais do navegador. Guarde o `.btz` para levar o trabalho a outro computador ou preservá-lo ao limpar esses dados.
+- Ao voltar ao início com alterações pendentes, o app oferece a opção de salvar. Se uma sessão for interrompida e houver um rascunho disponível, use **Recuperar rascunho** na tela inicial. O rascunho fica nos dados locais do navegador. Guarde o `.btz` para levar o trabalho a outro computador ou preservá-lo ao limpar esses dados. Se ocorrer uma falha temporária ao carregar uma imagem, o aplicativo tenta novamente. Se a falha persistir, informa a camada afetada e interrompe a abertura para evitar uma composição incompleta.
 - **Importar de outro arquivo**, disponível em **Arte** e **Impressão**, permite reunir trabalhos salvos em uma mesma folha, preservando as camadas editáveis das artes importadas.
 
 ### Edição em camadas
@@ -71,7 +71,8 @@ O controle de zoom amplia a visualização para ajustes finos. A prévia adapta 
 
 - Abra um SVG em **Carregar arte** ou cole diretamente do Illustrator com `Ctrl + V`. Quando o navegador disponibiliza o SVG e uma imagem rasterizada, o aplicativo prioriza o SVG.
 - O SVG original é preservado no arquivo `.btz` e utilizado na renderização, inclusive após recortes. Ajustes de pixels e borracha exigem rasterização.
-- Para imagens rasterizadas, o editor informa a resolução efetiva em PPI no tamanho atual da camada e emite um aviso quando a imagem colada está abaixo da resolução selecionada. Imagens de baixa resolução não ganham detalhes apenas por serem impressas a 600 ou 800 dpi.
+- Para imagens rasterizadas, o editor informa a resolução efetiva em PPI no tamanho atual da camada. O resumo de encaixe também verifica a resolução das camadas visíveis e indica a imagem com menor densidade quando ela está abaixo da resolução escolhida para impressão. Camadas ocultas ou com opacidade zero ficam fora dessa análise. Imagens de baixa resolução não ganham detalhes apenas por serem impressas a 600 ou 800 dpi.
+- Os ajustes de cor e a borracha preservam a resolução original de imagens dentro do limite de 32 megapixels e 8.192 pixels por lado. Quando há redução, o painel distingue as dimensões originais das dimensões em uso. O histórico de desfazer adapta sua quantidade de etapas ao consumo de memória das edições em pixels.
 - Se o navegador disponibilizar somente PNG ou outra imagem em pixels na colagem, exporte o SVG pelo Illustrator e importe o arquivo diretamente para preservar o vetor. Imagens rasterizadas incorporadas a um SVG dependem da própria resolução. A folha final é renderizada em pixels na resolução de saída escolhida.
 
 ### Fontes do sistema
@@ -86,14 +87,14 @@ A disponibilidade desse recurso depende do navegador e das permissões da págin
 
 **Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro arquivo**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
 
-Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Na seção **Resolução**, clique no botão desejado. A escolha é sincronizada com a impressão direta, a folha de teste e a exportação, e fica memorizada no navegador.
+Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Uma arte nova começa com pelo menos uma cópia. Uma arte já adicionada pode ficar com zero cópias, mantendo suas camadas disponíveis para edição. O limite de novas cópias é de 999 por arte. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Na seção **Resolução**, clique no botão desejado. A escolha é sincronizada com a impressão direta, a folha de teste e a exportação, e fica memorizada no navegador.
 
 | Resolução | Folha A4 em pixels | Uso |
 |---|---|---|
 | **600 dpi (padrão)** | 4961 × 7016 | Produção de bottons em alta qualidade. |
 | **800 dpi (qualidade)** | 6614 × 9354 | Artes detalhadas com resolução de origem suficiente. |
 
-Em **Exportar**, escolha a folha, o formato e a resolução.
+Em **Exportar**, escolha a folha, o formato e a resolução. O botão **Imprimir agora** respeita a seleção de folhas dessa janela.
 
 ![Janela Exportar folha com formatos PNG, JPEG, BMP e PDF, marcas da Silhouette e exportação de contornos em SVG](docs/imagens/exportar-folha.webp)
 
@@ -233,15 +234,25 @@ Aplicação gratuita, desenvolvida e voltada para a comunidade.
 
 ## Últimas atualizações
 
-### Beta 0.13.4 — Impressão em alta resolução
+### Beta 0.13.6 — Estabilidade e qualidade de imagem
 
-- 600 dpi como padrão e 800 dpi como opção de qualidade em impressão direta, exportação e folha de teste.
-- Botões de resolução na aba **Impressão**, com seleção sincronizada com as demais janelas e memorização da última escolha.
-- Interface simplificada, sem o aviso de consumo de memória ao selecionar 800 dpi.
+- **Arquivos e rascunhos** — novas tentativas automáticas de carregamento em caso de falha temporária na leitura de imagens, com identificação da camada afetada se o problema persistir.
+- **Padrões** — correção da aplicação duplicada da opacidade. O controle agora corresponde à transparência de toda a camada, inclusive nos xadrezes. A aparência de padrões semitransparentes em arquivos antigos pode mudar sobre fundos coloridos.
+- **Resolução** — análise da qualidade das camadas de imagem visíveis em composições, com avisos que acompanham a escolha entre 600 e 800 dpi.
+- **Visualização** — correção da sobreposição esmaecida no interior do coração, melhorando a fidelidade da prévia.
+- **Ajustes e borracha** — preservação da resolução original até 32 megapixels e 8.192 pixels por lado, processamento dos ajustes em faixas e controle do consumo de memória do histórico de edição.
 
-### Beta 0.13.1 — Preservação da qualidade original e visualização
+A validação utilizou uma composição real com 13 camadas e 10 imagens distintas, criada em uma beta anterior. Foram conferidos a abertura, a recuperação de rascunhos, os arquivos salvos e a exportação em 600 e 800 dpi. Os testes preservaram as imagens originais do arquivo e confirmaram a reabertura das camadas editáveis.
 
-- Prioridade para SVG ao colar artes do Illustrator, preservação do original no `.btz` e renderização na resolução de saída.
-- Prévia com resolução adaptativa ao zoom e à densidade da tela (introduzida na 0.12.99).
-- Revisão dos limites de resolução dos ajustes de imagem, da borracha e da importação de PDF.
-- Indicação da resolução efetiva das imagens e avisos de baixa resolução.
+### Beta 0.13.5 — Revisão de funcionamento e interface
+
+- Correção de vínculos entre a arte em edição e as peças da folha, incluindo recuperação de arquivos antigos afetados pelo problema.
+- Correção da quantidade de cópias ao atualizar artes, remover peças ou usar o histórico. Artes existentes podem permanecer com zero cópias sem perder a edição.
+- Ajuste da impressão direta para respeitar a folha escolhida em **Exportar**, com indicação do alcance da impressão na confirmação.
+- Proteção contra atalhos de edição enquanto janelas de diálogo estiverem abertas e reforço do bloqueio de camadas.
+- Correção da seleção de peças após a remoção de folhas vazias.
+- Melhorias no histórico de desfazer e refazer ao editar textos, nomes de peças e quantidades.
+- Sincronização dos avisos de resolução com a escolha de 600 ou 800 dpi e validação dos limites de quantidade.
+- Revisão das dicas sobre SVG, PDF, guias de corte, atalhos e nomes dos controles de bloqueio.
+
+As correções foram verificadas nos modos de corte pela Silhouette e manual. Os testes automatizados das duas builds foram realizados em Chromium no Linux. A validação de desempenho em computadores modestos e a conferência física das novas versões ainda estão pendentes.
