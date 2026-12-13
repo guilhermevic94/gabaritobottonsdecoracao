@@ -22,7 +22,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 -->
-<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.13.6</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Gabarito Botton Coração · BETA 0.13.10</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#e9ecef;--panel:#fff;--panel2:#f3f5f9;--line:#e3e8ef;--line2:#cfd7e3;--txt:#1a2233;--mut:#66758d;--acc:#2563eb;--acc2:#1d4ed8;--soft:#eaf1ff;--glass:rgba(255,255,255,.92);--ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#2563eb}
@@ -430,9 +430,9 @@ body:not([data-mode=edit]) #feedbackPrompt,body:has(#home:not([hidden]),dialog[o
 .layerCreate{display:none}#panel[data-view=pos] .layerCreate{display:flex;justify-content:space-evenly;padding:5px;border-top:1px solid var(--line)}.layerCreate button{display:grid;place-items:center;width:36px;height:36px;background:transparent;border:0;border-radius:8px;color:var(--mut)}.layerCreate button:hover,.layerCreate button:focus-visible{color:var(--acc);background:var(--soft)}.cropStage{height:min(55vh,520px);display:grid;place-items:center;background:var(--panel2)}#cropDialog{max-width:94vw;max-height:94vh;overflow:auto;margin:auto;padding:16px;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:16px}.cropRatio{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px}.cropRatio select{width:auto}#cropDialog::backdrop{background:#151a2888}
 :root{--picker-cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2228%22%20height%3D%2228%22%20viewBox%3D%220%200%2028%2028%22%3E%3Cg%20stroke-linejoin%3D%22round%22%3E%3Cpath%20id%3D%22p%22%20d%3D%22M3%2025l1-5L16%208l-2-2%202-2%202%202%203-3a3%203%200%20014%204l-3%203%202%202-2%202-2-2L8%2024z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%2F%3E%3Cpath%20d%3D%22M3%2025l1-5L16%208l-2-2%202-2%202%202%203-3a3%203%200%20014%204l-3%203%202%202-2%202-2-2L8%2024z%22%20fill%3D%22%23fff%22%20stroke%3D%22%23222%22%20stroke-width%3D%221.6%22%2F%3E%3Cpath%20d%3D%22m5%2020%203%202%209-9-2-2z%22%20fill%3D%22%23222%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") 3 25, auto}
 #csv{cursor:var(--picker-cursor)}
-#projectLoading{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(340px,calc(100vw - 32px));height:fit-content;text-align:center;padding:30px 22px;border:1px solid var(--line);border-radius:20px;color:var(--txt);background:var(--panel);box-shadow:0 18px 64px #10182844}
-#projectLoading::backdrop{background:#10182866}#projectLoading h2{font-size:1.1rem;margin:15px 0 6px}#loadingName{display:block;color:var(--mut);overflow-wrap:anywhere}#projectLoading svg{width:54px;height:54px;color:var(--acc)}
-@media(prefers-reduced-motion:no-preference){#projectLoading .trace{animation:loadingRing 1.8s linear infinite}@keyframes loadingRing{to{stroke-dashoffset:-100}}}
+:is(#projectLoading,#outputProgress){position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(340px,calc(100vw - 32px));height:fit-content;text-align:center;padding:30px 22px;border:1px solid var(--line);border-radius:20px;color:var(--txt);background:var(--panel);box-shadow:0 18px 64px #10182844}
+:is(#projectLoading,#outputProgress)::backdrop{background:#10182866}:is(#projectLoading,#outputProgress) h2{font-size:1.1rem;margin:15px 0 6px}#loadingName,#outputStep{display:block;color:var(--mut);overflow-wrap:anywhere}:is(#projectLoading,#outputProgress) svg{width:54px;height:54px;color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){:is(#projectLoading,#outputProgress) .trace{animation:loadingRing 1.8s linear infinite}@keyframes loadingRing{to{stroke-dashoffset:-100}}}
 body:has(#projectLoading[open]) #btDialog{visibility:hidden}
 #replaceDialog{position:fixed;inset:0;margin:auto;padding:24px;width:min(390px,calc(100vw - 32px));height:fit-content;box-sizing:border-box;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:20px;box-shadow:0 16px 56px #12192b44}
 #replaceDialog::backdrop{background:#12192b75}#replaceDialog h2{font-size:1.15rem;margin:14px 0 6px}#replaceDialog p{margin:0 0 20px;color:var(--mut);overflow-wrap:anywhere}#replaceDialog svg{display:block;background:var(--soft);color:var(--acc);padding:9px;border-radius:12px;width:40px;height:40px;box-sizing:border-box}#replaceDialog form{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
@@ -440,6 +440,9 @@ body:has(#replaceDialog[open]) #btDialog{visibility:hidden}
 #projectImport{padding:0;margin:auto;color:var(--txt);width:min(480px,94vw)}
 #projectImport:not([open]){display:none}
 #projectImport::backdrop{background:#18233766}
+.fontNotice:not([hidden]){display:grid;gap:8px;background:var(--soft);border-radius:12px;padding:12px;margin:0 0 12px;font-size:.9rem;overflow-wrap:anywhere;max-height:35vh;overflow:auto}
+.fontNotice button{white-space:normal;text-align:left;background:var(--panel);color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:8px;cursor:pointer}
+#btStatus,#importWarning{overflow-wrap:anywhere;white-space:pre-line}
 #projectChoices label{cursor:pointer;overflow-wrap:anywhere}
 #projectChoices label:has(:checked){border-color:var(--acc);background:var(--soft)}
 #projectChoices img{width:64px;height:60px;object-fit:contain;flex:none}
@@ -512,7 +515,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div class="pcont">
 <div class="phead"><h2 id="ptitle">Arte</h2><div class="psub" id="psub"></div></div>
 <div class="pg" id="pg1">
-<button id="sum" type="button" aria-haspopup="dialog">Comece com uma imagem, texto ou cor de fundo.</button>
+<div class="fontNotice" role="status" hidden id="fontEditorNotice"></div><button id="sum" type="button" aria-haspopup="dialog">Comece com uma imagem, texto ou cor de fundo.</button>
 <div class="vw" data-sec="arte">
 <div class="dz" id="dz" role="button" tabindex="0" aria-label="Carregar arte"><img id="dzimg" alt="" hidden><div class="dzt" id="dzt"><b>Arraste sua arte aqui</b><span>ou cole com Ctrl+V</span></div></div>
 <div class="dzmeta" id="dzmeta" hidden></div>
@@ -614,13 +617,13 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <textarea id="tTxt" class="inp" rows="2" aria-label="Texto"></textarea>
 <div class="field"><label class="lbl" for="fonts">Fonte da camada</label><select class="inp" id="fonts" aria-label="Escolher fonte na lista"></select>
 <div class="btnrow" style="margin-top:8px"><button type="button" class="soft" id="bFonts">Carregar fontes do sistema</button><button type="button" class="soft" id="bFontFile">Importar arquivo de fonte</button></div><div class="field" style="margin-bottom:12px"><div class="row"><span class="lbl">Rotação</span><span class="num-value"><input type="number" data-range="textRotation" aria-label="Rotação em graus"><span aria-hidden="true">°</span></span></div><input type="range" id="textRotation" aria-label="Rotação do texto" min="-180" max="180" value="0" disabled></div>
-<input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
+<input id="recoverFont" type="file" accept=".ttf,.otf,.woff,.woff2" hidden><input id="fontFile" type="file" accept=".ttf,.otf,.woff,.woff2" multiple hidden>
 <p class="lbl" id="fontStatus" role="status" hidden></p></div>
 <div class="field"><div class="row"><label class="lbl" for="textSize">Tamanho</label><div id="textSizeControl">
 <div class="text-size-field"><input type="text" inputmode="decimal" id="textSize" aria-label="Tamanho da fonte em pontos" aria-expanded="false" aria-controls="textSizeOptions" autocomplete="off">
 <span aria-hidden="true">pt</span><button id="textSizeToggle" type="button" aria-label="Tamanhos predefinidos" aria-expanded="false" aria-controls="textSizeOptions">⌄</button></div>
 <div id="textSizeOptions" role="group" aria-label="Tamanhos predefinidos" hidden></div></div></div></div>
-<div class="bgrow"><button class="swatch" id="tCol" aria-label="Cor do texto"></button><button class="soft" id="tB" aria-label="Negrito"><b>N</b></button><button class="soft" id="tI" aria-label="Itálico"><i>I</i></button><button type="button" class="soft" id="tCase" aria-label="Maiúsculas" aria-pressed="false" style="font-size:16px;font-weight:500">aA</button></div>
+<div class="bgrow"><button class="soft" id="textGradient" hidden>Editar degradê</button><button class="swatch" id="tCol" aria-label="Cor do texto"></button><button class="soft" id="tB" aria-label="Negrito"><b>N</b></button><button class="soft" id="tI" aria-label="Itálico"><i>I</i></button><button type="button" class="soft" id="tCase" aria-label="Maiúsculas" aria-pressed="false" style="font-size:16px;font-weight:500">aA</button></div>
 <div class="seg" id="tAl" style="margin-top:12px"><button data-v="left">Esq.</button><button data-v="center">Centro</button><button data-v="right">Dir.</button></div>
 <div class="field"><div class="row"><label class="lbl" for="tSpacing">Espaçamento entre letras</label><span class="num-value"><input type="number" data-range="tSpacing" aria-label="Espaçamento entre letras em porcentagem"><span aria-hidden="true">%</span></span></div>
 <input type="range" id="tSpacing" min="-20" max="100" step="1" value="0"></div>
@@ -688,7 +691,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <span style="flex:1"></span>
 <button class="rbtn" id="p2" data-tip="Ajuda" aria-label="Ajuda"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.5 1 2.5h6c0-1 .2-1.7 1-2.5A6 6 0 0 0 12 3z"/></svg></button></nav>
 <div class="pcont"><div class="phead"><h2 id="ptitleP">Peças</h2><div class="psub" id="psubP">Artes e cópias na folha</div></div>
-<div class="pg" id="pp1"><div id="sumP" class="al info" style="display:block;font-weight:600"></div><button type="button" class="loadbtn importProject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h9M14 2v6h6l-6-6M12 15h10m-4-4 4 4-4 4"/></svg>Importar de outro arquivo</button><div id="pieces" style="margin-top:12px"></div></div>
+<div class="pg" id="pp1"><div class="fontNotice" role="status" hidden id="fontSheetNotice"></div><div id="sumP" class="al info" style="display:block;font-weight:600"></div><button type="button" class="loadbtn importProject"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H5a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h9M14 2v6h6l-6-6M12 15h10m-4-4 4 4-4 4"/></svg>Importar de outro arquivo</button><div id="pieces" style="margin-top:12px"></div></div>
 <div id="xmodal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="mhead"><b id="mt">Exportar folha</b><button id="xclose" aria-label="Fechar">×</button></div><div class="mbody">
 <h3>Formato</h3><div class="chips" id="fmt"><button data-v="png" class="on">PNG</button><button data-v="jpg">JPEG</button><button data-v="bmp">BMP</button><button data-v="pdf">PDF</button></div>
 <h3>Modo de cor</h3><div class="chips" id="clr"><button data-v="rgb" class="on">RGB</button><button data-v="cmyk" disabled>CMYK</button></div>
@@ -707,7 +710,7 @@ body.editingText #sel,body.editingText #actionMenu{visibility:hidden}
 <div id="home" class="modal"><div class="htop"><div class="seg" id="hSeg" role="group" aria-label="Tema do app"><button type="button" data-t="light"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Claro</button><button type="button" data-t="dark"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>Escuro</button></div><button class="dlbtn round shine" id="hAbout"><svg class="i" viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>Quem fez o app</button></div><div class="hbox"><h1>Gabarito de botton coração</h1><p class="compat">Compatível com prensas manuais <b>Mecolour</b> (Série DC 108). Matriz no formato Coração de 57x53mm.</p><div id="landing"><div class="startActions"><button id="startNew" class="btn shine">＋ Novo botton</button><button id="btHome" class="soft">Abrir</button><button id="resumeDoc" class="soft" hidden>Continuar edição</button></div><div id="draftCard" hidden><button type="button" class="soft" id="recoverDraft">Recuperar rascunho</button> <span id="draftDescription" class="lbl"></span></div><h2>Recentes</h2><div id="recentList" aria-live="polite"></div></div><dialog id="createStep" aria-labelledby="newHeading"><h2 id="newHeading">Novo botton</h2><label for="newName">Nome do arquivo</label><input class="inp" id="newName" maxlength="120"><p class="q">Escolha o corte do botton de coração</p><div class="hcards">
 <button class="hcard" data-m="sil"><svg viewBox="-6 -6 220 201" aria-hidden="true"></svg><b>Corte pela Silhouette</b><span>Gabarito com sangria e folha com marcas de registro para a máquina cortar.</span></button>
 <button class="hcard" data-m="man"><svg viewBox="-6 -6 211 192" aria-hidden="true"></svg><b>Corte manual</b><span>Gabarito sem sangria e folha com o máximo de peças e linha de corte para a tesoura.</span></button></div><button id="backStart" class="soft">Cancelar</button></dialog></div>
-<div class="hbeta"><b>BETA</b>App em teste · versão 0.13.6</div>
+<div class="hbeta"><b>BETA</b>App em teste · versão 0.13.10</div>
 <div class="hfoot"><p>Aplicação gratuita, desenvolvida e voltada para a comunidade.</p><a class="dlbtn" href="https://drive.google.com/drive/folders/1cEpaTCox96FZ6eFrzL76JIAIA4g_JKQp?usp=sharing" data-pack target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 20h16"/></svg>Baixar gabaritos (PSD, AI e mais)</a><button type="button" id="homeTerms">Termos de uso</button></div></div>
 <dialog id="cropDialog" aria-labelledby="cropHeading"><h2 id="cropHeading">Cortar imagem</h2><p>Arraste as alças para ajustar o corte ou o centro para movê-lo. Arraste fora da seleção para marcar outra área.</p><label class="cropRatio">Proporção do corte <select id="cropRatio"><option value="free">Livre</option><option value="square">1:1 (quadrado)</option><option value="image">Proporção da imagem</option></select></label><div class="cropStage"><canvas id="cropCanvas" style="display:block;max-width:100%;max-height:55vh;touch-action:none;cursor:crosshair"></canvas></div><div class="btnrow"><button class="soft" id="cropCancel">Cancelar</button><button class="btn" id="cropApply" disabled>Aplicar corte</button></div></dialog>
 <dialog id="leaveDialog" class="mbox" aria-labelledby="leaveTitle" aria-describedby="leaveDescription"><div class="mhead"><b id="leaveTitle">Alterações não salvas</b></div><div class="mbody"><p id="leaveDescription">Quer salvar o arquivo antes de voltar ao início?</p><p id="leaveStatus" role="status"></p></div><div class="mfoot" style="flex-wrap:wrap"><button class="soft" id="leaveCancel" autofocus>Cancelar</button><button class="soft" id="leaveWithoutSave">Sair sem salvar</button><button class="btn" id="leaveSave">Salvar e sair</button></div></dialog>
@@ -847,6 +850,7 @@ const TRANSFORMS=['sc','rt','textRotation','bCover','bFit','bCenter','bFH','bFV'
 const newComposition=()=>({name:'Composição',ov:[],bg:null});
 const hasDesign=doc=>!!(doc&&(doc.img||doc.bg||doc.ov?.length));
 function draw(){
+ showFontNotice('fontEditorNotice',[st]);
  if(st?.bg){
   const back={t:'solid',name:'Fundo',id:'L'+(++lid),col:st.bg,vis:true,op:1,s:1,b0:1,rot:0,fx:1,fy:1,cx:W/2,cy:H/2};
   writeLayerOrder([back,...layerStack(st)]);st.bg=null;
@@ -901,12 +905,6 @@ function pastedResolutionWarning(art){
  pastedResolutionWarning.timer=setTimeout(()=>{notice.hidden=true},6500);
  return true;
 }
-async function loadRaster(f,{pasted=false}={}){
- if(f&&/\.(psd|psb|eps)$/i.test(f.name))return toast('O app não abre '+f.name.split('.').pop().toUpperCase()+' direto. No Photoshop, copie a imagem (Ctrl+C) e cole aqui, ou salve como PNG.');
- if(!f||!f.type.startsWith('image/'))return toast('Escolha um arquivo de imagem (PNG, JPG, WEBP ou SVG).');
- try{const art=await decodeArt(f);openBaseArt(art);if(!pasted||!pastedResolutionWarning(art))toast('Arte carregada: '+f.name)}
- catch(e){toast('Não foi possível abrir esse arquivo. Tente PNG ou JPG.')}
-}
 function cover(L=cur()){const[w,h]=stretchedSize(L),r=L.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r);let m=0;
  for(const[x,y]of[[-W/2,-H/2],[W/2,-H/2],[-W/2,H/2],[W/2,H/2]]){const u=Math.abs(x*c+y*s),v=Math.abs(-x*s+y*c);m=Math.max(m,u*2/w,v*2/h)}
  L.s=m;L.cx=W/2;L.cy=H/2;draw()}
@@ -920,11 +918,12 @@ function masks(){
   const d=x.getImageData(0,0,cv.width,cv.height).data,u=new Uint8Array(d.length/4);for(let i=0;i<u.length;i++)u[i]=d[i*4+3]>127?1:0;o[k]=u}
  o.w=cv.width;o.h=cv.height;return o}
 function analyze(){
- if(!hasDesign(st))return;if(!M)M=masks();
+ if(!hasDesign(st))return;
+ if(!printable(st))return render([['err','Sem conteúdo visível','Digite um texto ou mostre uma camada antes de enviar.']],0);
+ if(!M)M=masks();
  const cv=document.createElement('canvas');cv.width=M.w;cv.height=M.h;const x=cv.getContext('2d',{willReadFrequently:true});
  x.setTransform(K,0,0,K,0,0);
- if(st.img){transformLayer(x,st);x.drawImage(st.bk||st.img,-st.iw/2,-st.ih/2,st.iw,st.ih)}
- else drawDoc(x,st);
+ drawDoc(x,st);
  const d=x.getImageData(0,0,M.w,M.h).data,n=M.w*M.h;let tot=0,cov=0,out=0,inCut=0,sx=0,sy=0,sn=0;
  for(let i=0;i<n;i++){if(!M.mask[i])continue;tot++;if(d[i*4+3]>127){cov++;sx+=i%M.w;sy+=(i/M.w)|0;sn++;if(!M.safe[i])out++}}
  let pct=cov/tot*100;if(st.bg)pct=100;const L=[];
@@ -946,7 +945,13 @@ function analyze(){
    label.innerHTML+' · '+Math.round(dpi)+' ppi neste tamanho.'+(low?' Reduza a camada ou use uma imagem maior.':'')]);
  }else if(images.length)L.push(['ok','SVG preservado','O desenho é renderizado no tamanho de saída. Imagens incorporadas dependem da resolução original.']);
  if(!images.includes(st)){render(L,pct);return}
- // segurança
+ // A cobertura considera o desenho inteiro. O foco considera a imagem principal.
+ if(st.alpha&&st.ov?.length){
+  x.clearRect(0,0,W+1,H+1);drawL(x,st);
+  const main=x.getImageData(0,0,M.w,M.h).data;
+  out=sx=sy=sn=cov=0;
+  for(let i=0;i<n;i++)if(M.mask[i]&&main[4*i+3]>127){cov++;sn++;sx+=i%M.w;sy+=(i/M.w)|0;if(!M.safe[i])out++}
+ }
  if(st.alpha){const q=out/Math.max(1,cov)*100;
   if(sn===0)L.push(['warn','Arte fora do gabarito','Nenhuma parte visível da arte está dentro da sangria.']);
   else if(q>.4)L.push(['warn','Elementos fora da área segura','Parte do desenho passa da linha amarela. Textos e detalhes importantes podem ser cortados ou dobrados.']);
@@ -1792,7 +1797,7 @@ const end=event=>{
  }
  const e=drag&&drag.k=='e',L=e&&drag.L;drag=null;board.classList.remove('drag');gl=[];if(L&&L.adj)bakeAdj(L,true);if(e)draw();else selUI()};board.addEventListener('pointerup',end);board.addEventListener('pointercancel',end);
 $('sc').oninput=e=>{const L=cur();if(layerLocked(L))return;pushH();L.s=bs(L)*e.target.value/100;draw()};
-$('textRotation').oninput=$('rt').oninput=e=>{const L=cur();if(layerLocked(L))return;pushH();L.rot=+e.target.value;draw()};
+$('textRotation').oninput=$('rt').oninput=e=>{const L=cur();if(layerLocked(L))return;pushH(false,'rotation');L.rot=+e.target.value;draw()};
 $('bCover').onclick=()=>{pushH(true);cover()};$('bFit').onclick=()=>{pushH(true);fit()};
 $('bCenter').onclick=()=>{pushH(true);const L=cur();L.cx=W/2;L.cy=H/2;draw()};
 function flipCurrentLayer(axis){
@@ -1927,6 +1932,7 @@ $('textSizeControl').onfocusout=e=>{if(!$('textSizeControl').contains(e.relatedT
 document.addEventListener('pointerdown',e=>{if(!$('textSizeControl').contains(e.target))showTextSizes(false)},true);
 window.addEventListener('resize',()=>showTextSizes(false));
 window.addEventListener('scroll',e=>{if(!sizeOptions.contains(e.target))showTextSizes(false)},true);
+$('textGradient').onclick=()=>setView('gradient');
 const TEXT_COLORS={tCol:['col','#111111'],tSkc:['skc','#ffffff'],tSkic:['skic','#2563eb'],tShc:['shc','#000000']};
 for(const [id,[key,fallback]] of Object.entries(TEXT_COLORS)){
  $(id).onclick=()=>openC($(id),()=>cur()[key]||fallback,c=>{cur()[key]=c});
@@ -2841,7 +2847,12 @@ patternGallery.onclick=e=>{
  if(!l){addPattern(id);return}
  if(layerLocked(l)||l.pattern===id)return;
  pushH(true);
- if(textileTiles[id])Object.assign(l,patternPalette(id),{size:18,angle:id==='coralCheck'?315:0});
+ const saved=l.patternSettings?.[id];
+ const {background,colors,size,angle}=l;
+ l.patternSettings={...l.patternSettings,[l.pattern]:{background,colors:[...colors],size,angle}};
+ delete l.patternSettings[id];
+ if(saved)Object.assign(l,{background:saved.background,colors:[...saved.colors],size:saved.size,angle:saved.angle});
+ else if(textileTiles[id]||textileTiles[l.pattern])Object.assign(l,patternPalette(id),{size:textileTiles[id]?18:5,angle:id==='coralCheck'?315:id==='pinstripe'?45:0});
  l.pattern=id;draw();
 };
 
@@ -2851,7 +2862,8 @@ function patternPreviews(layer){
  for(const card of patternGallery.querySelectorAll('[data-pattern]')){
   const pattern=card.dataset.pattern;
   card.disabled=!!layerLocked(layer);card.setAttribute('aria-pressed',String(layer?.pattern===pattern));
-  const colors=textileTiles[pattern]&&layer?.pattern!==pattern?patternPalette(pattern):palette||patternPalette(pattern);
+  const saved=layer?.patternSettings?.[pattern];
+  const colors=saved||(layer?.pattern!==pattern&&(textileTiles[pattern]||textileTiles[layer?.pattern])?patternPalette(pattern):palette||patternPalette(pattern));
   const key=JSON.stringify(colors);
   if(card.dataset.previewKey===key)continue;
   card.dataset.previewKey=key;
@@ -2920,7 +2932,9 @@ $('pPatternColors').onclick=e=>{
 };
 function objUI(){gradientUI();colorUI();patternUI();const L=st&&cur(),t=L&&L.t;$('oNone').hidden=t=='text';$('oT').hidden=t!='text';
  if(t=='text'){
-    $('tTxt').value=displayedText(L);
+  $('tCol').hidden=!!L.gradient;
+  $('textGradient').hidden=!L.gradient;
+  $('tTxt').value=displayedText(L);
   sizeInput.value=L.fs;fillFontList();
   const upper=L.textCase==='upper';
   $('tCase').classList.toggle('on',upper);
@@ -2931,12 +2945,13 @@ function objUI(){gradientUI();colorUI();patternUI();const L=st&&cur(),t=L&&L.t;$
   document.querySelectorAll('#tAl button').forEach(b=>b.classList.toggle('on',b.dataset.v==L.al));
  }
  $('eInfo').textContent=isImg(L)?'Camada: '+(L===st?'Arte':L.name)+(layerLocked(L)?' (bloqueada)':''):'Selecione uma camada de imagem em Posição.'}
-const tset=(k,v,force=false)=>{const L=st&&cur();if(!L||layerLocked(L)||L.t!='text')return;pushH(force);L[k]=v;draw()};
+const tset=(k,v,force=false)=>{const L=st&&cur();if(!L||layerLocked(L)||L.t!='text')return;if(L[k]===v)return;pushH(force||['b','i','al'].includes(k),'text:'+k);L[k]=v;draw()};
+$('tTxt').onblur=()=>{hT=0};
 $('tTxt').oninput=e=>{
  const layer=st&&cur();
  if(layer?.t!=='text'||layerLocked(layer))return;
  const field=e.target;
- pushH();
+ pushH(false,'typing');
  if(layer.textCase==='lower')layer.textCase='original';
  layer.txt=field.value;
  if(layer.textCase==='upper'&&!e.isComposing){
@@ -2975,6 +2990,85 @@ function loadLocalFont(name){
  return load;
 }
 const importedFonts=new Map();
+const fontChecks=new Map(),fontProbe=document.createElement('canvas').getContext('2d');
+function availableFont(name){
+ if(importedFonts.has(name)||localFontAliases.has(name))return true;
+ if(!fontChecks.has(name)){
+  // Uma fonte ausente usa a família de reserva. Compare mais de uma.
+  const sample='WWW iii Áçã 0123456789 mM@',family='"'+CSS.escape(name)+'",';
+  const found=['monospace','serif','sans-serif'].some(base=>{
+   fontProbe.font='64px '+base;
+   const ref=fontProbe.measureText(sample);
+   fontProbe.font='64px '+family+base;
+   const test=fontProbe.measureText(sample);
+   return test.width!==ref.width||test.actualBoundingBoxAscent!==ref.actualBoundingBoxAscent;
+  });
+  fontChecks.set(name,found);
+ }
+ return fontChecks.get(name);
+}
+function missingFonts(docs){
+ const names=new Set();
+ for(const doc of docs)if(doc)for(const l of layerStack(doc)){
+  if(l.t==='text'&&l.ff&&!availableFont(l.ff))names.add(l.ff);
+ }
+ return [...names];
+}
+function fontMessage(names){
+ return (names.length===1?'Fonte não encontrada':'Fontes não encontradas')+' neste navegador · '+names.join(', ')+'. Uma fonte substituta pode alterar o tamanho e o encaixe do texto.';
+}
+function showFontNotice(id,docs){
+ const box=$(id),names=missingFonts(docs),key=JSON.stringify(names);
+ if(box.dataset.names===key)return;
+ box.dataset.names=key;box.hidden=!names.length;box.replaceChildren();
+ if(!names.length)return;
+ const title=document.createElement('strong');
+ title.textContent=names.length===1?'Fonte não encontrada':'Fontes não encontradas';
+ box.append(title,'O texto pode mudar de tamanho. Selecione o arquivo original de cada fonte antes de imprimir.');
+ for(const name of names){
+  const button=document.createElement('button');
+  button.type='button';button.textContent='Importar · '+name;
+  button.onclick=()=>{const input=$('recoverFont');input.dataset.family=name;input.click()};
+  box.append(button);
+ }
+}
+function sheetFontNotice(){showFontNotice('fontSheetNotice',pieces.map(pc=>pc.src))}
+async function redrawFonts(names){
+ const uses=doc=>doc&&layerStack(doc).some(l=>l.t==='text'&&names.has(l.ff));
+ fillFontList();
+ if(uses(st)){
+  const dirty=st.dirty;draw();st.dirty=dirty;objUI();
+ }
+ sheetFontNotice();
+ const version=cutRevision;
+ const entries=[...pieces,...SU.flatMap(s=>s.pc),...SR.flatMap(s=>s.pc)];
+ const updated=new Map();
+ for(const pc of entries){
+  const src=pc.src;
+  if(updated.has(src)||!uses(src))continue;
+  const url=await renderPiece(src,2);
+  if(version!==cutRevision){URL.revokeObjectURL(url);return}
+  updated.set(src,url);btProjectUrls.push(url);
+ }
+ if(!updated.size)return;
+ for(const pc of [...pieces,...SU.flatMap(s=>s.pc),...SR.flatMap(s=>s.pc)]){
+  if(updated.has(pc.src))pc.url=updated.get(pc.src);
+ }
+ renderAll();
+}
+async function installFont(file,label){
+ const family='GabaritoFonte'+(++localFontSerial);
+ const face=await new FontFace(family,await file.arrayBuffer()).load();
+ document.fonts.add(face);importedFonts.set(label,family);
+}
+$('recoverFont').onchange=async e=>{
+ const input=e.target,file=input.files[0],name=input.dataset.family;input.value='';
+ if(!file||!name)return;
+ try{
+  await installFont(file,name);await redrawFonts(new Set([name]));
+  toast('Fonte carregada nesta sessão · '+name);
+ }catch{toast('Não foi possível carregar '+name+'. Confira o arquivo da fonte.')}
+};
 function syncFontList(name){
  const list=$('fonts');list.value=name||'';if(list.selectedIndex<0)list.value='';
 }
@@ -3010,7 +3104,8 @@ async function selectFont(name){
   if(request!==fontSelection)return;
   fontStatus(name+' carregada.');
   if(st!==doc||cur()!==target||target.ff!==previous||layerLocked(target)||mode!=='edit')return;
-  if(previous===name){draw();return}
+  await redrawFonts(new Set([name]));
+  if(previous===name||request!==fontSelection||cur()!==target)return;
  }else if(!$('fontStatus').hidden){
   $('fontStatus').hidden=true;
  }
@@ -3036,7 +3131,11 @@ $('bFonts').onclick=async()=>{
   fillFontList();
   fontStatus(systemFonts.length?systemFonts.length+' famílias disponíveis em Escolher na lista.':'Nenhuma fonte foi disponibilizada pelo navegador. '+fallback);
   const current=cur()?.ff;
-  if(localFontFaces.has(current)&&!localFontAliases.has(current))await selectFont(current);
+  const needed=missingFonts([st,...pieces.map(pc=>pc.src)]).filter(n=>localFontFaces.has(n));
+  const loaded=new Set();
+  for(const n of needed){try{await loadLocalFont(n);loaded.add(n)}catch{}}
+  if(loaded.size)await redrawFonts(loaded);
+  if(localFontFaces.has(current)&&!localFontAliases.has(current)&&cur()?.ff===current)await selectFont(current);
  }catch(error){
   const reason=error.name==='NotAllowedError'?'O acesso às fontes foi recusado. Confira a permissão de fontes locais do navegador.':error.name==='SecurityError'?'A página bloqueou o acesso à lista de fontes.':'Não foi possível consultar as fontes do sistema.';
   fontStatus(reason+' '+fallback);
@@ -3048,22 +3147,22 @@ $('fontFile').onchange=async e=>{
  if(!files.length)return;
  const request=++fontSelection,target=cur(),previous=target?.ff,button=$('bFontFile');
  button.disabled=true;
+ const added=new Set(),absent=missingFonts([st,...pieces.map(pc=>pc.src)]);
  let imported=0,rejected=0,last='';
  try{
   for(const file of files){
    if(!/\.(?:ttf|otf|woff2?)$/i.test(file.name)){rejected++;continue}
    const stem=file.name.replace(/\.[^.]+$/,'').trim()||'Fonte importada';
-   let label=stem,n=2;
-   while(importedFonts.has(label)||systemFonts.includes(label)||FF.includes(label)){label=stem+' ('+n+')';n++}
-   const family='GabaritoFonte'+(importedFonts.size+1);
+   const restore=absent.find(name=>name.toLowerCase()===stem.toLowerCase()&&!added.has(name));
+   let label=restore||stem,n=2;
+   if(!restore)while(importedFonts.has(label)||systemFonts.includes(label)||FF.includes(label)){label=stem+' ('+n+')';n++}
    try{
-    const face=await new FontFace(family,await file.arrayBuffer()).load();
-    document.fonts.add(face);importedFonts.set(label,family);
+    await installFont(file,label);added.add(label);
     last=label;imported++;
    }catch{rejected++}
   }
-  fillFontList();
-  if(imported&&request===fontSelection&&cur()===target&&target?.ff===previous)applyFont(last);
+  if(imported)await redrawFonts(added);
+  if(imported&&!absent.some(name=>added.has(name))&&request===fontSelection&&cur()===target&&target?.ff===previous)applyFont(last);
   fontStatus((imported?imported+' fonte(s) importada(s) para esta sessão.':'Nenhuma fonte foi importada.')+(rejected?' '+rejected+' arquivo(s) incompatível(is) ou inválido(s).':''));
  }finally{button.disabled=false}
 };
@@ -3074,7 +3173,7 @@ $('file').onchange=e=>{loadMany(e.target.files);e.target.value=''};
 $('fileEdit').onchange=e=>{loadIntoEditor(e.target.files);e.target.value=''};
 
 ['dragover','drop'].forEach(t=>$('stage').addEventListener(t,e=>{e.preventDefault();if(t=='drop'){const f=mode==='edit'&&st&&hit(bpt(e));if(frameItem(f)){fillFrame(f,e.dataTransfer.files[0]);return}(mode=='edit'?loadIntoEditor:loadMany)(e.dataTransfer.files)}}));
-addEventListener('keydown',e=>{if(workspaceBlocked()||e.ctrlKey||e.metaKey||mode!='edit'||!st||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)&&e.target.type!='range')return;const L=cur();if(!L)return;const b=bs(L),m=e.shiftKey?2:.5,k=e.key;
+addEventListener('keydown',e=>{if(workspaceBlocked()||e.ctrlKey||e.metaKey||mode!='edit'||!st||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const L=cur();if(!L)return;const b=bs(L),m=e.shiftKey?2:.5,k=e.key;
  if(st.multi?.length||activeGroupId()){
   const offsets={ArrowLeft:[-m,0],ArrowRight:[m,0],ArrowUp:[0,-m],ArrowDown:[0,m]};
   const offset=offsets[k];
@@ -3124,7 +3223,14 @@ pages=[np_()];
 const count=id=>pages.reduce((s,p)=>s+p.filter(x=>x===id).length,0),total=()=>pages.reduce((s,p)=>s+p.filter(Boolean).length,0);
 function addTo(id){for(let p=0;p<pages.length;p++){const i=pages[p].indexOf(null);if(i>=0){pages[p][i]=id;fresh.add(p+'-'+i);return}}const n=np_();n[0]=id;pages.push(n);fresh.add((pages.length-1)+'-0')}
 function removeOne(id){for(let p=pages.length-1;p>=0;p--){const i=pages[p].lastIndexOf(id);if(i>=0){pages[p][i]=null;return true}}return false}
-const trim=()=>{while(pages.length>1&&pages[pages.length-1].every(x=>!x))pages.pop()};
+function occupiedPages(list){
+ const used=list.filter(pg=>pg.some(Boolean));
+ return used.length?used:[list[0]];
+}
+function trim(){
+ const used=occupiedPages(pages);
+ if(used.length!==pages.length){fresh.clear();psel=null;pages=used}
+}
 function setCopies(id,n){let c=count(id);while(c<n){addTo(id);c++}while(c>n&&removeOne(id))c--;trim()}
 function syncLinkedCopies(id=editId){
  if(id==null)return;
@@ -3140,21 +3246,34 @@ function hasRoom(extra,arts=0){
  toast('Limite do arquivo atingido. Divida a produção em mais de um arquivo.');
  return false;
 }
+function printable(doc){
+ return hasDesign(doc)&&(doc.bg||layerStack(doc).some(l=>layerVisible(doc,l)&&l.op!==0&&groupStyle(doc,l.groupId)?.op!==0&&!l.emptyFrame&&(l.t!=='text'||/\S/u.test(l.txt||''))));
+}
 function syncFoot(){
  if(!editId&&copies<1)copies=1;
  $('cn').title='De '+(editId?0:1)+' a '+Math.max(copies,MAX_COPIES)+' cópias';
  $('cm').disabled=copies<=(editId?0:1);
  $('cpl').disabled=copies>=MAX_COPIES;
- $('cn').value=copies;$('bSend').textContent=editId?'Atualizar na folha':'Enviar para impressão';$('bSend').disabled=!hasDesign(st);$('bSendNew').hidden=!editId;$('bSendNew').disabled=!hasDesign(st)}
-function renderPiece(s,k=5){return new Promise((r,reject)=>{const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');
+ $('cn').value=copies;$('bSend').textContent=editId?'Atualizar na folha':'Enviar para impressão';$('bSend').disabled=!printable(st);$('bSendNew').hidden=!editId;$('bSendNew').disabled=!printable(st)}
+function renderPiece(s,k=5,checkInk=false){return new Promise((r,reject)=>{const c=document.createElement('canvas');c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');
  x.imageSmoothingQuality='high';x.scale(k,k);x.clip(new Path2D(P.mask));drawDoc(x,s);
+ if(checkInk){
+  const pixels=x.getImageData(0,0,c.width,c.height).data;
+  let i=3;while(i<pixels.length&&!pixels[i])i+=4;
+  if(i>=pixels.length)return r(null);
+ }
  c.toBlob(b=>b?r(URL.createObjectURL(b)):reject(new Error('Não foi possível gerar a prévia.')),'image/png')})}
 async function send(asNew){
- if(!hasDesign(st))return toast('Adicione uma camada ou um fundo primeiro.');
+ if(!printable(st))return toast('Adicione conteúdo visível dentro do gabarito.');
  const existing=!asNew&&editId&&pieces.find(p=>p.id===editId);
  if(!existing&&copies>MAX_COPIES)return toast('Para uma nova arte, escolha até '+MAX_COPIES+' cópias.');
  if(!hasRoom(existing?copies-count(editId):Math.max(1,copies),existing?0:1))return;
- const url=await renderPiece(st),src={...cl(st),dirty:false};pushS();let pc=!asNew&&editId&&pieces.find(p=>p.id==editId);
+ const revision=btRevision,src={...cl(st),dirty:false};
+ let url;
+ try{url=await renderPiece(src,5,true)}catch{return toast('Não foi possível preparar a arte. Tente novamente.')}
+ if(!url)return toast('Nenhuma arte visível dentro do gabarito.');
+ if(revision!==btRevision||mode!=='edit'){URL.revokeObjectURL(url);return toast('A edição mudou. Confira a arte e envie novamente.')}
+ pushS();let pc=!asNew&&editId&&pieces.find(p=>p.id==editId);
  if(!pc)copies=Math.max(1,copies);
  if(pc){pc.url=url;pc.src=src}else{let nm=(st.name||'Arte').replace(/\.[^.]+$/,''),n=nm,i=2;while(pieces.some(p=>p.name==n))n=nm+' '+i++;pc={id:++uid,name:n,url,src};pieces.push(pc);editId=pc.id}
  setCopies(pc.id,copies);st.dirty=false;psel=null;setMode('print');toast(!copies?'Arte atualizada. A quantidade continua em zero.':copies+(copies>1?' cópias enviadas':' cópia enviada')+' para a folha')}
@@ -3167,6 +3286,7 @@ function updateSheetCount(){const t=total(),n=pages.length;$('bd').textContent=t
  $('sumP').textContent=t?`${t} cópia${t>1?'s':''} em ${n} folha${n>1?'s':''}`:'Folha vazia';
 }
 function renderPieces(){
+ sheetFontNotice();
  updateSheetCount();
  $('pieces').innerHTML=pieces.length?pieces.map(pc=>{const c=count(pc.id);return `<div class="pc" data-id="${pc.id}"><img src="${pc.url}" alt=""><div class="pi"><input class="nm" value="${esc(pc.name)}" data-a="name" aria-label="Nome da arte"><div class="cp"><button data-a="minus"${c?'':' disabled'} aria-label="Menos uma cópia">−</button><input class="copyCount" inputmode="numeric" title="De 0 a ${Math.max(c,MAX_COPIES)} cópias" aria-label="Cópias de ${esc(pc.name)}" value="${c}"><button data-a="plus"${c>=MAX_COPIES?' disabled':''} aria-label="Mais uma cópia">+</button><span class="lbl">cópias</span></div></div><div class="pb"><button data-a="edit" title="Editar no gabarito"><svg class="i" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button><button data-a="del" title="Remover arte"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></button></div></div>`}).join(''):`<div class="empty">Nenhuma arte na folha ainda.<br>Monte uma arte no gabarito e envie para cá.</div>`}
 const renderAll=()=>{renderSheets();renderPieces()};
@@ -3231,7 +3351,7 @@ $('pieces').onclick=e=>{const b=e.target.closest('button[data-a]'),c=e.target.cl
  if(a==='plus'&&(count(id)>=MAX_COPIES||!hasRoom(1)))return;
  if(a!='edit')pushS();
  if(a=='plus'){addTo(id);syncLinkedCopies(id)}else if(a=='minus'){removeOne(id);trim();psel=null;syncLinkedCopies(id)}
- else if(a=='del'){pages.forEach(pg=>pg.forEach((x,i)=>{if(x===id)pg[i]=null}));trim();pieces=pieces.filter(q=>q.id!=id);if(editId==id){editId=null;syncFoot()}psel=null}
+ else if(a=='del'){pages.forEach(pg=>pg.forEach((x,i)=>{if(x===id)pg[i]=null}));trim();pieces=pieces.filter(q=>q.id!=id);if(editId==id){if(st)detachedArt.set(st,id);editId=null;syncFoot()}psel=null}
  else if(a=='edit'){if(st&&st.dirty)return toast('Envie a arte atual ou use Nova arte no gabarito antes de editar outra.');
   pushH(true);st=cl(pc.src);editId=id;base=st.img?Math.max(W/st.iw,H/st.ih):1;copies=count(id);
   lsig='';
@@ -3403,9 +3523,10 @@ function encodeBmp(canvas,dpi){
  return new Blob(parts,{type:'image/bmp'});
 }
 async function doExport(){
+ if(outputDialog.open)return;
  if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');
  const dpi=outputDpi,q=+$('xq').value,v=$('xpg').value,idx=v=='all'?pages.map((_,i)=>i):[+v],btn=$('bGo'),nm='botton-coracao-'+(CM=='man'?'manual':'silhouette'),L=[];btn.disabled=true;
- try{for(const i of idx){btn.textContent=`Gerando folha ${i+1}…`;await new Promise(r=>setTimeout(r,30));const c=drawPage(pages[i],dpi);if(CM=='sil'&&X.marks&&X.f!='pdf')drawMarks(c,dpi);
+ try{beginOutput('Gerando o arquivo…');for(const i of idx){$('outputStep').textContent='Folha '+(i+1)+' de '+pages.length;btn.textContent=`Gerando folha ${i+1}…`;await new Promise(r=>setTimeout(r,30));const c=drawPage(pages[i],dpi);if(CM=='sil'&&X.marks&&X.f!='pdf')drawMarks(c,dpi);
    if(X.f=='pdf')L.push(X.c=='cmyk'?{w:c.width,h:c.height,cs:'DeviceCMYK',f:'FlateDecode',d:await cmykFlate(c)}:{w:c.width,h:c.height,cs:'DeviceRGB',f:'DCTDecode',d:await u8(await toBlob(c,'image/jpeg',q))});
    else if(X.f==='bmp'){const bitmap=encodeBmp(c,dpi);btn.textContent='Salvando…';await saveFile(bitmap,`${nm}-folha-${i+1}-${dpi}dpi.bmp`)}
    else{const png=X.f=='png',mt=png?'image/png':'image/jpeg',b=await toBlob(c,mt,q);if(!b)throw{};let u=await u8(b);u=png?pngDpi(u,dpi):jpgDpi(u,dpi);
@@ -3413,7 +3534,7 @@ async function doExport(){
    c.width=c.height=1;}
   if(X.f=='pdf'){btn.textContent='Salvando…';await saveFile(pdf(L,CM=='sil'&&X.marks,X.c=='cmyk'),`${nm}-${dpi}dpi-${X.c}.pdf`)}}
  catch(e){toast(e&&e.code=='declined'?'Salvamento cancelado.':e&&e.code=='too_large'?'Arquivo grande demais. Tente uma resolução menor.':'Não foi possível gerar o arquivo. Tente uma resolução menor.')}
- finally{btn.disabled=false;btn.textContent='Exportar arquivo'}}
+ finally{outputDialog.close();btn.disabled=false;btn.textContent='Exportar arquivo'}}
 /* ===== MODO DE CORTE ===== */
 const MG=14.1732,GAP=.5669,BW=198.38,BH=180,SX=.4,SY=.38;
 function manLayout(){let b=null;for(const r of[0,1]){const w=r?BH:BW,h=r?BW:BH,c=Math.floor((A4W-2*MG+GAP)/(w+GAP)),n=Math.floor((A4H-2*MG+GAP)/(h+GAP));if(!b||c*n>b.c*b.n)b={r,w,h,c,n}}
@@ -3463,7 +3584,11 @@ function limitBitmapHistory(){
   if(pixels>48000000){U.splice(0,i+1);break}
  }
 }
-function pushH(force){btChanged();const n=Date.now(),q=force||n-hT>=500;hT=n;if(!q)return;U.push(snapE());if(U.length>100)U.shift();limitBitmapHistory();R.length=0;histUI()}
+let historyTarget=null,historyKey='';
+function pushH(force,key=''){
+ btChanged();
+ const n=Date.now(),target=st&&cur()?layerId(cur()):null,q=force||target!==historyTarget||key!==historyKey||n-hT>=500;
+ historyTarget=target;historyKey=key;hT=n;if(!q)return;U.push(snapE());if(U.length>100)U.shift();limitBitmapHistory();R.length=0;histUI()}
 function pushS(){btChanged();SU.push(snapS());if(SU.length>100)SU.shift();SR.length=0;histUI()}
 function linkedPiece(id,list=pieces){
  return list.some(pc=>pc.id===id)?id:null;
@@ -3473,9 +3598,24 @@ function applyE(s){btChanged();
  base=st?.img?Math.max(W/st.iw,H/st.ih):1;
  draw();objUI();
 }
-function applyS(s){btChanged();pages=s.p.map(a=>a.slice());pieces=s.pc;editId=linkedPiece(s.e);syncLinkedCopies();psel=null;fresh.clear();renderAll();syncFoot()}
-function undo(){const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!u.length)return toast('Nada para desfazer.');r.push(ed?snapE():snapS());(ed?applyE:applyS)(u.pop());histUI()}
-function redo(){const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!r.length)return toast('Nada para refazer.');u.push(ed?snapE():snapS());(ed?applyE:applyS)(r.pop());histUI()}
+const detachedArt=new WeakMap();
+function applyS(s){
+ btChanged();
+ const previous=pieces.find(pc=>pc.id===editId);
+ pages=s.p.map(a=>a.slice());pieces=s.pc;
+ // A troca de folha não deve substituir uma edição pendente nem vincular outra arte.
+ if(editId==null&&st)editId=linkedPiece(detachedArt.get(st));
+ const linked=pieces.find(pc=>pc.id===editId);
+ if(previous&&!linked){if(st)detachedArt.set(st,editId);editId=null}
+ else if(linked && !st?.dirty && previous?.src!==linked.src){
+  st=cl(linked.src);lsig='';
+  base=st.img?Math.max(W/st.iw,H/st.ih):1;
+  draw();objUI();st.dirty=false;
+ }
+ syncLinkedCopies();psel=null;fresh.clear();renderAll();syncFoot();
+}
+function undo(){hT=0;const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!u.length)return toast('Nada para desfazer.');r.push(ed?snapE():snapS());(ed?applyE:applyS)(u.pop());histUI()}
+function redo(){hT=0;const ed=mode=='edit',u=ed?U:SU,r=ed?R:SR;if(!r.length)return toast('Nada para refazer.');u.push(ed?snapE():snapS());(ed?applyE:applyS)(r.pop());histUI()}
 $('bUndo').onclick=undo;$('bRedo').onclick=redo;
 addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||workspaceBlocked())return;
  const el=e.target;if(el&&(el.tagName=='TEXTAREA'||(el.tagName=='INPUT'&&el.type=='text')))return;
@@ -3534,11 +3674,6 @@ async function renderPdfPage(f,stage){const B='https://cdnjs.cloudflare.com/ajax
   return await new Promise((resolve,reject)=>c.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha ao preparar a imagem.')),'image/png'));
  }finally{await task.destroy()}
 }
-async function load(f,options){
- if(!f)return;
- try{await loadRaster(await toRaster(f),options)}
- catch(e){toast(e?.msg||'Não foi possível abrir esse arquivo.')}
-}
 /* fundo da arte e conta-gotas */
 let pick=false,pickColor=null;
 function setPick(on,receive=null){pick=on;pickColor=on?receive:null;board.style.cursor=on?'var(--picker-cursor)':'';const button=$('bDrop');button.classList.toggle('on',on);button.setAttribute('aria-pressed',String(on));if(on)toast('Clique na arte para pegar uma cor. Esc cancela.')}
@@ -3573,7 +3708,7 @@ function designColors(doc){
   if(layer.t==='grad'&&!layer.gradient)colors.push(layer.c1,layer.fade?null:layer.c2);
   if(layer.t==='element'){if(layer.elFilled)colors.push(layer.elFill);if(layer.elWidth)colors.push(layer.elStroke)}
   if(layer.t==='text'){
-   colors.push(layer.col);
+   if(!layer.gradient)colors.push(layer.col);
    if(layer.sk)colors.push(layer.skc||'#ffffff');
    if(layer.ski)colors.push(layer.skic||'#2563eb');
    if(layer.shb||layer.shd)colors.push(layer.shc||'#000000');
@@ -3671,7 +3806,7 @@ function cDraw(){const w=cv.width,h=cv.height;cx.fillStyle='hsl('+HS.h+',100%,50
  g=cx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');cx.fillStyle=g;cx.fillRect(0,0,w,h);
  const x=HS.s*w,y=(1-HS.v)*h;cx.beginPath();cx.arc(x,y,8.5,0,7);cx.lineWidth=1;cx.strokeStyle='rgba(0,0,0,.4)';cx.stroke();cx.beginPath();cx.arc(x,y,7,0,7);cx.lineWidth=2.5;cx.strokeStyle='#fff';cx.stroke();
  const hx=hsHex();$('cprev').style.background=hx;if(document.activeElement!==$('chex'))$('chex').value=hx.toUpperCase();$('chue').value=HS.h}
-function cApply(){if(!cS||(!st&&cB.id!=='bgc'))return;const color=hsHex();if(cG()===color)return;if(cB.id==='bgc'){cS(color);return}pushH(!hasDesign(st));cS(color);if(cB.id!=='bgc')cB.style.background=color;draw()}
+function cApply(){if(!cS||(!st&&cB.id!=='bgc'))return;const color=hsHex();if(cG()===color)return;if(cB.id==='bgc'){cS(color);return}pushH(!hasDesign(st),'color');cS(color);if(cB.id!=='bgc')cB.style.background=color;draw()}
 function cSync(){const g=cG&&cG();if(g&&!cp.hidden){if(g.toLowerCase()!==hsHex())HS=hexHsv(g);cDraw()}}
 function cSw(){
  const b=c=>`<button type="button" class="sw2" data-c="${c}" style="background:${c}" aria-label="${c.toUpperCase()}" title="${c.toUpperCase()}"></button>`;
@@ -3686,7 +3821,7 @@ $('chue').oninput=e=>{HS.h=+e.target.value;cDraw();cApply()};
 $('chex').oninput=e=>{let v=e.target.value.trim();if(v[0]!='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){HS=hexHsv(v);cDraw();cApply()}};
 $('cswatches').onclick=e=>{const b=e.target.closest('[data-c]');if(b){HS=hexHsv(b.dataset.c);cDraw();cApply()}};
 let cG=null,cS=null,cB=null;
-function openC(btn,g,s){if(!st&&btn.id!=='bgc')return;if(!cp.hidden&&cB===btn)return closeC();cG=g;cS=s;cB=btn;$('cDrop').disabled=!hasDesign(st);cSw();const v=g();if(v)HS=hexHsv(v);cp.hidden=false;cDraw();
+function openC(btn,g,s){hT=0;if(!st&&btn.id!=='bgc')return;if(!cp.hidden&&cB===btn)return closeC();cG=g;cS=s;cB=btn;$('cDrop').disabled=!hasDesign(st);cSw();const v=g();if(v)HS=hexHsv(v);cp.hidden=false;cDraw();
  const r=btn.getBoundingClientRect(),w=cp.offsetWidth,h=cp.offsetHeight;cp.style.left=Math.max(8,Math.min(r.left,innerWidth-w-8))+'px';cp.style.top=(r.top-h-8>8?r.top-h-8:Math.min(r.bottom+8,innerHeight-h-8))+'px'}
 $('cDrop').onclick=()=>{
  const anchor=cB,read=cG,write=cS,doc=st;
@@ -3725,7 +3860,19 @@ const panEnd=()=>{pan=null;stg.classList.remove('panning')};stg.addEventListener
 const MKI='<svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="6" height="6" stroke="none"/><path d="M17 4h7v7M4 17v7h7" fill="none" stroke-width="2"/></svg>',
  SCI='<svg viewBox="0 0 28 28" aria-hidden="true"><circle cx="7" cy="7" r="3" fill="none" stroke-width="2"/><circle cx="7" cy="21" r="3" fill="none" stroke-width="2"/><path d="M9.5 9l14 11M9.5 19l14-11" fill="none" stroke-width="2"/></svg>';
 let printPage=null;
-function askPrint(page=null){if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');const sil=CM=='sil';
+const outputDialog=$('projectLoading').cloneNode(true);
+outputDialog.id='outputProgress';
+outputDialog.querySelector('h2').id='outputTitle';
+outputDialog.querySelector('span').id='outputStep';
+outputDialog.setAttribute('aria-labelledby','outputTitle');
+outputDialog.setAttribute('aria-describedby','outputStep');
+outputDialog.oncancel=e=>e.preventDefault();
+document.body.appendChild(outputDialog);
+function beginOutput(title){
+ $('outputTitle').textContent=title;$('outputStep').textContent='';
+ outputDialog.showModal();
+}
+function askPrint(page=null){if(outputDialog.open)return;if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');const sil=CM=='sil';
  if(page!=null&&!pages[page]?.some(Boolean))return toast('A folha selecionada está vazia.');
  printPage=page;
  $('pt').textContent=page!=null?'Imprimir folha '+(page+1):pages.length>1?'Imprimir todas as folhas ('+pages.length+')':'Imprimir folha';
@@ -3755,11 +3902,12 @@ function hintOnce(sel,key,ms){if(seenHint[key])return;try{if(localStorage.getIte
   setTimeout(()=>b.classList.remove('hint'),ms||10000)},900)}
 /* imprimir direto, sem exportar */
 async function printSheets(dpi,o={}){
+ if(outputDialog.open)return;
  if(!total())return toast('A folha está vazia. Envie uma arte do gabarito primeiro.');
  const host=$('printhost'),btns=[$('bPrint'),$('bPrintM')],urls=[];btns.forEach(b=>b.disabled=true);
- try{host.innerHTML='';
+ try{beginOutput('Preparando a impressão…');host.innerHTML='';
   const indices=o.page==null?pages.map((_,i)=>i):[o.page];
-  for(const i of indices){toast('Preparando a folha '+(i+1)+' de '+pages.length+'…');await new Promise(r=>setTimeout(r,30));
+  for(const i of indices){$('outputStep').textContent='Folha '+(i+1)+' de '+pages.length;await new Promise(r=>setTimeout(r,30));
    const c=drawPage(pages[i],dpi,!!o.cut);if(o.marks)drawMarks(c,dpi);
    const u=URL.createObjectURL(await toBlob(c,'image/png'));c.width=c.height=1;urls.push(u);
    const d=document.createElement('div'),im=new Image();d.className='pgp';d.appendChild(im);host.appendChild(d);
@@ -3767,10 +3915,10 @@ async function printSheets(dpi,o={}){
    await new Promise((resolve,reject)=>{im.onload=resolve;im.onerror=reject;im.src=u})}
   let fired=false;addEventListener('beforeprint',()=>{fired=true},{once:true});
   const clean=()=>{host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u))};addEventListener('afterprint',clean,{once:true});
-  window.print();
+  outputDialog.close();window.print();
   setTimeout(()=>{if(!fired){removeEventListener('afterprint',clean);clean();toast('A impressão direta foi bloqueada nesta página. Use o app de computador ou o arquivo HTML, ou exporte o PDF.')}},500)}
  catch(e){host.innerHTML='';urls.forEach(u=>URL.revokeObjectURL(u));toast('Não foi possível preparar a impressão. Tente uma resolução menor.')}
- finally{btns.forEach(b=>b.disabled=false)}}
+ finally{outputDialog.close();btns.forEach(b=>b.disabled=false)}}
 $('bPrint').onclick=()=>askPrint();
 $('bPrintM').onclick=()=>{
  const value=$('xpg').value;
@@ -3837,13 +3985,10 @@ function loadMany(list){
   if(files.length!==1)return toast('Selecione um arquivo .btz por vez, separado das imagens.');
   return importProjectArt(files[0]);
  }
- if(files.length===1&&isArtFile(files[0])){
-  if(mode==='print')setMode('edit');
-  return load(files[0]);
- }
- return importSheetArt(files,Math.max(1,copies));
+ // Na folha, cada arquivo ocupa um espaço sem substituir a edição aberta.
+ return mode==='print'?importSheetArt(files,1):loadIntoEditor(files);
 }
-async function importSheetArt(files,quantity,fromSlots=false){
+async function importSheetArt(files,quantity,fromSlots=false,pasted=false){
  if(!files.length)return;
  if(slotButton.disabled)return toast('Aguarde a importação em andamento.');
  const revision=cutRevision,ready=[];
@@ -3888,6 +4033,7 @@ async function importSheetArt(files,quantity,fromSlots=false){
    return;
   }
   appendSheetArt(ready,quantity);
+  if(pasted)pastedResolutionWarning(ready[0].src);
   toast(`${ready.length} de ${files.length} artes adicionadas. ${pages.length} folha(s) A4.`+(failed?' '+firstError:''));
  }finally{
   if(dialog.open)dialog.close();
@@ -3899,7 +4045,7 @@ async function importSheetArt(files,quantity,fromSlots=false){
 function pasteImg(fs){const f=[...fs].find(isArtFile);if(!f)return false;
  const n=f.name&&!/^image\.(png|jpe?g|gif|webp)$/i.test(f.name)?f.name:'Arte colada.png';
  const file=new File([f],f.type==='image/svg+xml'?'Arte colada.svg':n,{type:f.type});
- if(mode=='edit')loadIntoEditor([file],{pasted:true});else{setMode('edit');load(file,{pasted:true})}return true}
+ if(mode=='edit')loadIntoEditor([file],{pasted:true});else importSheetArt([file],1,false,true);return true}
 addEventListener('paste',e=>{if(workspaceBlocked())return;const el=e.target;
  if(el&&(el.tagName=='TEXTAREA'||el.isContentEditable||(el.tagName=='INPUT'&&el.type!='range'&&el.type!='checkbox')))return;
  const cd=e.clipboardData;if(!cd)return;let fs=[...cd.files];if(!fs.length)fs=[...cd.items].filter(i=>i.kind=='file').map(i=>i.getAsFile()).filter(Boolean);
@@ -4477,7 +4623,7 @@ async function btArchive(file){
  };
 }
 const btHash=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
-const btFields='t id name iw ih s cx cy rot fx fy alpha bg b0 vis lock op bm stretchX stretchY groupId artIndex col txt ff fs b i al arc tracking leading textCase sk skc ski skic sha shb shc shd c1 c2 ang kind fade gradient shape elDash elFill elFilled elStroke elWidth frameShape frameUnit cropX cropY cropZoom emptyFrame adj pattern colors background size angle'.split(' ');
+const btFields='t id name iw ih s cx cy rot fx fy alpha bg b0 vis lock op bm stretchX stretchY groupId artIndex col txt ff fs b i al arc tracking leading textCase sk skc ski skic sha shb shc shd c1 c2 ang kind fade gradient shape elDash elFill elFilled elStroke elWidth frameShape frameUnit cropX cropY cropZoom emptyFrame adj pattern colors background size angle patternSettings'.split(' ');
 const btPlain=l=>Object.fromEntries(btFields.filter(k=>l[k]!==undefined).map(k=>[k,structuredClone(l[k])]));
 let btSaved=true,btFilename='',btBusy=false;
 let btRevision=0;function btChanged(){btRevision++;btSaved=false;scheduleDraft()}
@@ -4522,7 +4668,7 @@ async function btPack(name,projectKey=recentKey,{thumbnail=true}={}){
   const url=await renderPiece(preview,256/W);
   try{entries.set('thumb.png',new Uint8Array(await (await fetch(url)).arrayBuffer()))}finally{URL.revokeObjectURL(url)}
  }
- json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.13.6',savedAt:new Date().toISOString(),name});
+ json('manifest.json',{projectKey,arts:Object.values(modes).reduce((n,m)=>n+m.arts.length,0),sheets:Object.values(modes).reduce((n,m)=>n+m.pages.length,0),thumbnail:preview?'thumb.png':null,format:'gabarito-btz',formatVersion:1,savedWith:'0.13.10',savedAt:new Date().toISOString(),name});
  json('project.json',{cut:CM,view:mode,modes,patterns:defs,marks:X.marks,cutline:X.cutline,palette:savedColors});
  return btZip(entries);
 }
@@ -4533,13 +4679,19 @@ function btValidate(l,base){
  btCheck(l&&typeof l==='object'&&(base?!l.t:btTypes.has(l.t)));
  if(!base||l.id!=null)btCheck(/^L\d{1,9}$/.test(l.id));
  for(const [k,v] of Object.entries(l)){
-  if(['groups','ov','gradient','colors','adj'].includes(k))continue;
+  if(['groups','ov','gradient','colors','adj','patternSettings'].includes(k))continue;
   btCheck(v===null||typeof v==='boolean'||typeof v==='string'&&v.length<=65536||typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=1e8);
  }
  for(const k of 'iw ih s cx cy rot fx fy b0 op stretchX stretchY groupId artIndex fs arc tracking leading sk ski shb shd sha ang elWidth frameUnit cropX cropY cropZoom size angle'.split(' '))if(l[k]!=null)btCheck(typeof l[k]==='number'&&Number.isFinite(l[k]));
  for(const k of ['col','background','bg','c1','c2','elFill','elStroke','skc','skic','shc'])if(l[k]!=null)btCheck(btColor(l[k]));
  if(l.t==='grad'&&!l.gradient)btCheck(btColor(l.c1)&&btColor(l.c2));
  if(l.t==='text')btCheck(typeof l.txt==='string'&&typeof l.ff==='string'&&l.fs>0&&l.fs<=2000);
+ if(l.patternSettings!=null){
+  btCheck(l.t==='pattern'&&typeof l.patternSettings==='object'&&!Array.isArray(l.patternSettings)&&Object.keys(l.patternSettings).length<=64);
+  for(const [id,v] of Object.entries(l.patternSettings)){
+   btCheck(patternNames.has(id)&&v&&btColor(v.background)&&Number.isFinite(v.size)&&v.size>=2&&v.size<=60&&Number.isFinite(v.angle)&&Math.abs(v.angle)<=360&&Array.isArray(v.colors)&&v.colors.length>0&&v.colors.length<=64&&v.colors.every(btColor));
+  }
+ }
  if(l.t==='pattern')btCheck(/^[a-zA-Z]\w{0,63}$/.test(l.pattern)&&l.size>=2&&l.size<=60&&Array.isArray(l.colors)&&l.colors.length>0&&l.colors.length<=64&&l.colors.every(btColor));
  if(l.gradient)btCheck(['lin','rad','linear','radial'].includes(l.gradient.kind)&&Array.isArray(l.gradient.stops)&&l.gradient.stops.length>=2&&l.gradient.stops.every(p=>btColor(p.color)&&Number.isFinite(p.at)&&p.at>=0&&p.at<=100&&Number.isFinite(p.opacity)));
  if(l.t==='img')btCheck(l.asset);
@@ -4621,7 +4773,7 @@ async function btUnpack(file,importCut=null){
   if(l.img&&l.adj)bakeAdj(l,true);
   if(l.t==='element'&&!Object.hasOwn(ELEMENTS,l.shape)){warnings.add('Elemento substituído');l.shape=Object.keys(ELEMENTS)[0]}
   if(l.frameShape&&!frameItem(l)){warnings.add('Moldura ausente');delete l.frameShape}
-  if(l.t==='text'&&!importedFonts.has(l.ff)&&!FF.includes(l.ff)&&!systemFonts.includes(l.ff))warnings.add('Confira a fonte '+l.ff);
+
   if(l.t==='pattern'&&l.pattern in Object.prototype)throw Error('Padrão inválido.');
   if(l.t==='pattern'&&!tiles[l.pattern]&&!patternNames.has(l.pattern)){warnings.add('Estampa ausente');l.pattern='dots'}
   return l;
@@ -4657,7 +4809,7 @@ async function btUnpack(file,importCut=null){
    btCheck(btInt(s.copies,20000)&&s.copies>0);
    if(s.zeroCopies===true&&s.editing!=null)s.copies=0;
    const st=await doc(s.draft);if(st)st.dirty=!!s.draftChanged;
-   worlds[cut]={st,pieces,pages:s.pages,editId:s.editing,uid:Math.max(0,...ids),copies:s.copies,base:st?.img?Math.max((cut==='sil'?207.702:199.181)/st.iw,(cut==='sil'?189.254:180.756)/st.ih):1};
+   worlds[cut]={st,pieces,pages:occupiedPages(s.pages),editId:s.editing,uid:Math.max(0,...ids),copies:s.copies,base:st?.img?Math.max((cut==='sil'?207.702:199.181)/st.iw,(cut==='sil'?189.254:180.756)/st.ih):1};
   }
   if(importCut){
    const source=worlds[importCut];
@@ -4667,6 +4819,8 @@ async function btUnpack(file,importCut=null){
    source.st=null;
    btCheck(source.pieces.length,'O arquivo não contém artes para este modo de corte.');
   }
+  const absent=missingFonts(Object.values(worlds).flatMap(state=>[state.st,...state.pieces.map(pc=>pc.src)]));
+  if(absent.length)warnings.add(fontMessage(absent)+' Use Importar ao lado do nome da fonte em Gabarito ou Impressão.');
   // Só os recursos temporários e as dimensões de desenho mudam durante cada renderização síncrona.
   for(const [cut,state] of Object.entries(worlds))for(const pc of [...state.pieces,...(state.st?[{src:state.st,draft:true}]:[])]){
    const w=W,h=H,mask=P.mask,prior={};let thumb;
@@ -4900,6 +5054,7 @@ $('btFile').onchange=e=>{const file=e.target.files[0];e.target.value='';btOpen(f
 document.addEventListener('dragover',e=>{if(e.dataTransfer?.types.includes('Files'))e.preventDefault()});
 document.addEventListener('drop',e=>{const f=e.dataTransfer?.files[0];if(f&&/\.btz$/i.test(f.name)){e.preventDefault();e.stopImmediatePropagation();btOpen(f)}},true);
 document.addEventListener('keydown',e=>{
+ if(outputDialog.open){e.preventDefault();e.stopImmediatePropagation();return}
  if(projectImport.open||loadingDialog.open||$('replaceDialog').open||btDialog.open||leaveDialog.open||$('createStep').open){e.stopImmediatePropagation();return}
  if((e.ctrlKey||e.metaKey)&&!e.altKey&&['s','o'].includes(e.key.toLowerCase())){
   e.preventDefault();e.stopImmediatePropagation();

@@ -2,7 +2,7 @@
 
 Ferramenta gratuita para montar artes de bottons de coração e preparar folhas A4 para impressão e corte. Feita para a comunidade de produtores de bottons e materiais personalizados.
 
-**Versão atual · Beta 0.13.6**  
+**Versão atual · Beta 0.13.10**  
 **Compatibilidade ·** Prensa manual Mecolour, série DC 108, com matriz de coração de **57 × 53 mm**.
 
 ![Folha A4 organizada com seis bottons e duas artes diferentes, painel de peças e botões de resolução](docs/imagens/folha-a4.webp)
@@ -14,7 +14,7 @@ Ferramenta gratuita para montar artes de bottons de coração e preparar folhas 
 1. Abra o app pelo GitHub Pages e clique em **＋ Novo botton**. Dê um nome ao arquivo e escolha **Corte pela Silhouette** (com sangria) ou **Corte manual** (com aproveitamento da folha para tesoura).
 2. Em **Arte → Carregar arte**, abra uma imagem, SVG ou PDF. Também dá para colar uma imagem com `Ctrl + V` ou começar do zero com texto, cor ou padrão.
 3. Posicione a arte e acompanhe as guias. Deixe o assunto principal dentro da área segura e, no modo Silhouette, estenda o fundo até a sangria.
-4. Escolha a quantidade de cópias digitando o número ou usando os botões **−** e **+**. Clique em **Enviar para impressão**. Na aba **Impressão**, confira a disposição das peças na folha e escolha **600 dpi (padrão)** ou **800 dpi (qualidade)**.
+4. Escolha a quantidade de cópias digitando o número ou usando os botões **−** e **+**. Clique em **Enviar para impressão**. O envio exige conteúdo visível na composição. Na aba **Impressão**, confira a disposição das peças na folha e escolha **600 dpi (padrão)** ou **800 dpi (qualidade)**.
 5. Para conferir a escala antes de gastar material, clique em **Folha de teste**. Imprima o PDF em tamanho real (100%) e meça a régua impressa, que deve ter **50 mm**.
 6. Use **Imprimir** para impressão direta ou **Exportar** para baixar a folha. Para continuar editando outro dia, escolha **Arquivo → Salvar** e guarde o arquivo `.btz`.
 
@@ -54,7 +54,7 @@ A versão 0.11.5 já permitia importar artes, ajustar o encaixe, escolher o cort
 | Alinhar ou espelhar | Use **Alinhar e distribuir** para escolher a referência de alinhamento. O menu flutuante da seleção dá acesso rápido a duplicar, bloquear e espelhar na horizontal ou vertical. |
 | Compor um texto | Em **Texto**, ajuste fonte, tamanho, espaçamento entre letras e linhas, curvatura, contornos e sombra. Dê dois cliques no texto sobre o gabarito para editar diretamente ou use a caixa de texto lateral. |
 | Alternar maiúsculas e minúsculas | Na ferramenta **Texto**, use o ícone de caixa alta. Quando marcado, o texto fica em maiúsculas. Ao desmarcá-lo, o texto é convertido em minúsculas e você pode digitar novamente as maiúsculas desejadas. |
-| Criar fundos | Em **Cor**, escolha uma cor, use o conta-gotas ou reutilize cores do design. Em **Degradê**, ajuste as paradas de cor e o ângulo. Em **Padrões**, escolha uma miniatura e ajuste cores, tamanho e rotação. |
+| Criar fundos | Em **Cor**, escolha uma cor, use o conta-gotas ou reutilize cores do design. Em **Degradê**, ajuste as paradas de cor e o ângulo. Em **Padrões**, escolha uma miniatura e ajuste cores, tamanho e rotação. Cada camada memoriza os ajustes de cada estampa visitada, inclusive ao salvar e reabrir o arquivo. |
 | Usar formas e molduras | **Elementos** insere formas com preenchimento e contorno. **Molduras** recebe uma imagem dentro da forma. Arraste a imagem até a moldura e dê dois cliques para ajustar o enquadramento. |
 | Recortar ou retocar uma imagem | Selecione uma imagem desbloqueada e abra **Cortar imagem**. Escolha corte livre, quadrado (1:1) ou proporcional à imagem. Arraste as alças para redimensionar, arraste o centro para mover e clique em **Aplicar corte**. Para apagar trechos manualmente, use **Borracha**. |
 
@@ -81,11 +81,15 @@ Em **Texto**, clique em **Carregar fontes do sistema** e autorize o acesso quand
 
 A disponibilidade desse recurso depende do navegador e das permissões da página. Se a listagem de fontes locais estiver indisponível, use **Importar arquivo de fonte**, que aceita TTF, OTF, WOFF e WOFF2. Essa alternativa também é útil em navegadores como Firefox e Zen Browser. As fontes importadas manualmente ficam disponíveis durante a sessão. Guarde os arquivos de fonte para poder carregá-los novamente, se necessário.
 
+Ao abrir um arquivo `.btz`, o app avisa quais fontes não foram encontradas no navegador. Em **Arte** ou **Impressão**, use **Importar** ao lado de cada nome e selecione o arquivo original da fonte. A prévia e as miniaturas da folha são atualizadas automaticamente. O `.btz` guarda a referência à fonte e não incorpora o arquivo de fonte. Antes de imprimir, confira o tamanho e o encaixe do texto. A detecção depende das fontes disponíveis ao navegador.
+
 ### Lotes, impressão e arquivos de corte
 
 **Já tem várias artes prontas?** Use **Arte → Importar artes em lote** e selecione os arquivos de uma vez. Cada arquivo ocupa um espaço. O app cria as folhas A4 necessárias e mostra o progresso do lote. Ao importar um PDF, a primeira página é usada como arte.
 
 **Quer reunir artes editáveis de projetos diferentes?** Em **Arte** ou **Impressão**, clique em **Importar de outro arquivo**, selecione um arquivo `.btz`, marque as artes desejadas nas miniaturas e clique em **Adicionar à folha**. Cada arte selecionada entra com uma cópia no próximo espaço livre. Use projetos compatíveis com o modo de corte atual. As artes já existentes são preservadas, e as importadas podem ser reeditadas pela aba **Impressão**.
+
+Na aba **Impressão**, também é possível colar ou arrastar imagens diretamente para a folha. Cada arquivo entra com uma cópia no próximo espaço disponível e a edição aberta permanece preservada. Ao colar SVG, o vetor é mantido quando está disponível no navegador.
 
 Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−** e **+** ou digitando diretamente no número de cópias. Confirme com Enter ou clique fora do campo. Uma arte nova começa com pelo menos uma cópia. Uma arte já adicionada pode ficar com zero cópias, mantendo suas camadas disponíveis para edição. O limite de novas cópias é de 999 por arte. Clique em uma peça na folha e depois em outro espaço para trocar sua posição. Na seção **Resolução**, clique no botão desejado. A escolha é sincronizada com a impressão direta, a folha de teste e a exportação, e fica memorizada no navegador.
 
@@ -94,7 +98,7 @@ Na aba **Impressão**, ajuste as quantidades por peça usando os botões **−**
 | **600 dpi (padrão)** | 4961 × 7016 | Produção de bottons em alta qualidade. |
 | **800 dpi (qualidade)** | 6614 × 9354 | Artes detalhadas com resolução de origem suficiente. |
 
-Em **Exportar**, escolha a folha, o formato e a resolução. O botão **Imprimir agora** respeita a seleção de folhas dessa janela.
+Em **Exportar**, escolha a folha, o formato e a resolução. O botão **Imprimir agora** respeita a seleção de folhas dessa janela. Durante a preparação, o app mostra o progresso e suspende temporariamente as alterações na folha. Páginas totalmente vazias são removidas do lote, preservando os espaços livres das páginas ocupadas.
 
 ![Janela Exportar folha com formatos PNG, JPEG, BMP e PDF, marcas da Silhouette e exportação de contornos em SVG](docs/imagens/exportar-folha.webp)
 
@@ -234,25 +238,20 @@ Aplicação gratuita, desenvolvida e voltada para a comunidade.
 
 ## Últimas atualizações
 
-### Beta 0.13.6 — Estabilidade e qualidade de imagem
+### Beta 0.13.10 — Padrões e revisão geral
 
-- **Arquivos e rascunhos** — novas tentativas automáticas de carregamento em caso de falha temporária na leitura de imagens, com identificação da camada afetada se o problema persistir.
-- **Padrões** — correção da aplicação duplicada da opacidade. O controle agora corresponde à transparência de toda a camada, inclusive nos xadrezes. A aparência de padrões semitransparentes em arquivos antigos pode mudar sobre fundos coloridos.
-- **Resolução** — análise da qualidade das camadas de imagem visíveis em composições, com avisos que acompanham a escolha entre 600 e 800 dpi.
-- **Visualização** — correção da sobreposição esmaecida no interior do coração, melhorando a fidelidade da prévia.
-- **Ajustes e borracha** — preservação da resolução original até 32 megapixels e 8.192 pixels por lado, processamento dos ajustes em faixas e controle do consumo de memória do histórico de edição.
+- Cada camada de padrão memoriza as cores, o fundo, o tamanho e o ângulo de cada estampa visitada. Ao retornar à estampa, seus ajustes são recuperados.
+- As configurações permanecem no arquivo `.btz`, no histórico de edição e em camadas duplicadas, que podem ser ajustadas independentemente.
+- Revisão das ferramentas de arte, camadas, ajustes, cor, texto, padrões, degradê, elementos, molduras, corte e borracha, além de importação, salvamento e exportação de folhas A4.
 
-A validação utilizou uma composição real com 13 camadas e 10 imagens distintas, criada em uma beta anterior. Foram conferidos a abertura, a recuperação de rascunhos, os arquivos salvos e a exportação em 600 e 800 dpi. Os testes preservaram as imagens originais do arquivo e confirmaram a reabertura das camadas editáveis.
+### Beta 0.13.9 — Fontes e correções de edição
 
-### Beta 0.13.5 — Revisão de funcionamento e interface
+- Aviso com os nomes das fontes ausentes ao abrir arquivos, recuperação individual e atualização da prévia e das miniaturas após carregar a fonte original.
+- Correção do histórico de texto e dos atalhos de setas nos controles de efeitos e de cor.
+- A ferramenta **Texto** oferece acesso à edição do degradê ativo e a paleta de cores do design considera os preenchimentos em uso.
+- Bloqueio do envio de composições sem conteúdo visível e melhoria da análise de cobertura da sangria e da área de corte.
 
-- Correção de vínculos entre a arte em edição e as peças da folha, incluindo recuperação de arquivos antigos afetados pelo problema.
-- Correção da quantidade de cópias ao atualizar artes, remover peças ou usar o histórico. Artes existentes podem permanecer com zero cópias sem perder a edição.
-- Ajuste da impressão direta para respeitar a folha escolhida em **Exportar**, com indicação do alcance da impressão na confirmação.
-- Proteção contra atalhos de edição enquanto janelas de diálogo estiverem abertas e reforço do bloqueio de camadas.
-- Correção da seleção de peças após a remoção de folhas vazias.
-- Melhorias no histórico de desfazer e refazer ao editar textos, nomes de peças e quantidades.
-- Sincronização dos avisos de resolução com a escolha de 600 ou 800 dpi e validação dos limites de quantidade.
-- Revisão das dicas sobre SVG, PDF, guias de corte, atalhos e nomes dos controles de bloqueio.
+As melhorias das versões 0.13.7 e 0.13.8 também estão incorporadas. O histórico da impressão acompanha as edições das peças importadas, folhas totalmente vazias são removidas, a preparação da saída protege o lote contra mudanças simultâneas e a colagem ou o arraste de imagens na folha não substitui a composição em edição.
 
-As correções foram verificadas nos modos de corte pela Silhouette e manual. Os testes automatizados das duas builds foram realizados em Chromium no Linux. A validação de desempenho em computadores modestos e a conferência física das novas versões ainda estão pendentes.
+Os testes automatizados foram realizados em Chromium no Linux, com arquivos de teste e cópias de composições reais. Foram verificadas a reabertura dos arquivos, a edição em camadas e a saída A4 a 600 e 800 dpi. A validação em outros navegadores, em computadores modestos e na produção física continua pendente. No editor de degradê, preencha o campo de opacidade com o valor desejado antes de sair, pois deixá-lo vazio pode aplicar 0%.
+
